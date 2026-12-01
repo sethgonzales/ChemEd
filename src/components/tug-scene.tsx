@@ -9,6 +9,7 @@ import {
 } from '~/constants/mr-g-sprite';
 import { REFEREE_PALETTE, refereeOutfit } from '~/constants/referee-outfit';
 import {
+  ARM_SCALE,
   broSprite,
   HAND,
   SPRITE_HEIGHT,
@@ -30,7 +31,7 @@ const ROPE_HALF = 18; // art px from the pair to each fist
 const PULL_TILT = 8; // degrees a bro leans back while pulling
 const FALL_TILT = 22; // degrees the robbed bro staggers back
 const BRO_TOP = GROUND - SPRITE_HEIGHT;
-const ROPE_Y = BRO_TOP + HAND.y + 0.5; // through the middle of the fists
+const ROPE_Y = BRO_TOP + HAND.y; // through the middle of the fists
 
 // Mr. G on a referee's stand, high enough that the rope passes under him
 const MR_G_SCALE = 0.8;
@@ -63,14 +64,20 @@ function TuggingBro({
   const sprite = broSprite(bro, side === 'left' ? 'right' : 'left');
   // each bro's fist sits a rope's half-length out from where they're pulled to
   const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
-  const x = side === 'left' ? fist - SPRITE_WIDTH : fist;
+  const x = side === 'left' ? fist - HAND.x : fist - (SPRITE_WIDTH - HAND.x);
   const tileX =
     x + (side === 'left' ? TILE.x : SPRITE_WIDTH - TILE.x - TILE.width);
   const rotate = side === 'left' ? -tilt : tilt;
   return (
     <g transform={`rotate(${rotate} ${x + SPRITE_WIDTH / 2} ${GROUND})`}>
       <g transform={`translate(${x} ${BRO_TOP})`}>
-        <PixelRuns rows={sprite.rows} palette={sprite.palette} />
+        <PixelRuns {...sprite.body} />
+      </g>
+      {/* the arm, at twice the body's pixel density */}
+      <g
+        transform={`translate(${x + sprite.arm.x} ${BRO_TOP + sprite.arm.y}) scale(${ARM_SCALE})`}
+      >
+        <PixelRuns rows={sprite.arm.rows} palette={sprite.arm.palette} />
       </g>
       <text
         x={tileX + TILE.width / 2}

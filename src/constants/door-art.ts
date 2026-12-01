@@ -4,7 +4,7 @@
 // and Mr. G, and fits within ART_WIDTH × ART_HEIGHT.
 
 import { broBySymbol } from '~/constants/bros';
-import { broSprite, HAND } from '~/utils/bro-sprite';
+import { broSprite, flatSprite, HAND } from '~/utils/bro-sprite';
 
 export const ART_WIDTH = 48;
 export const ART_HEIGHT = 36;
@@ -12,15 +12,16 @@ export const ART_HEIGHT = 36;
 export type DoorArt = { rows: string[]; palette: Record<string, string> };
 
 const ROPE_GAP = 4; // pixels of rope between the two bros' fists
-const DOOR_REACH = 6; // shorter arms than in the game, so both bros fit
+const DOOR_REACH = 16; // arm pixels: shorter arms than in the game, so both fit
 
 /**
  * Tug of Bonds: the game's own sodium and fluorine sprites, side by side,
  * tugging on a rope whose pair of electrons already leans toward fluorine
  */
 function tugDoor(): DoorArt {
-  const na = broSprite(broBySymbol('Na'), 'right', DOOR_REACH);
-  const f = broSprite(broBySymbol('F'), 'left', DOOR_REACH);
+  // flattened to the door's density, arms and all
+  const na = flatSprite(broSprite(broBySymbol('Na'), 'right', DOOR_REACH));
+  const f = flatSprite(broSprite(broBySymbol('F'), 'left', DOOR_REACH));
   // each sprite's letters, renamed so the two bros keep their own colours
   const outline = { k: 'k', p: 'k', L: 'k', f: 'k', e: 'w' };
   const naLetters: Record<string, string> = {
@@ -43,7 +44,7 @@ function tugDoor(): DoorArt {
   const rows = na.rows.map(
     (row, y) =>
       recolor(row, naLetters) +
-      (y === HAND.y ? rope : '.'.repeat(ROPE_GAP)) +
+      (y === Math.floor(HAND.y) ? rope : '.'.repeat(ROPE_GAP)) +
       recolor(f.rows[y], fLetters),
   );
   return {

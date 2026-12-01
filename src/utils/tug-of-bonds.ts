@@ -27,9 +27,9 @@ const WALK_OFF = 2; // where a thief ends up with the pair (lean units)
 const STUMBLE = 0.4; // how far the robbed bro staggers back (lean units)
 const HAIR = 0.05; // the most a nonpolar pair leans (lean units)
 
-// Arms, in art pixels thick: the weakest puller's to the strongest's
-const ARM_MIN = 1;
-const ARM_MAX = 6;
+// Upper arms, in arm pixels thick: the weakest puller's to the strongest's
+const ARM_MIN = 3;
+const ARM_MAX = 8;
 const EN_LOWEST = 0.79; // Cs, the least electronegative with a Pauling value
 const EN_HIGHEST = 3.98; // F
 
@@ -90,7 +90,7 @@ export function tugScene(a: string, b: string, t: number) {
     : { pair, left: pair, right: robbed, letGo: true };
 }
 
-/** How thick a bro's arms are, in art pixels: electronegativity is muscle */
+/** How thick a bro's upper arm is, in arm pixels: electronegativity is muscle */
 export const armWidth = (en: number) =>
   ARM_MIN +
   Math.round(
