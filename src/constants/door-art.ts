@@ -4,62 +4,64 @@
 // and Mr. G, and fits within ART_WIDTH × ART_HEIGHT.
 
 import { broBySymbol } from '~/constants/bros';
-import { broSprite, flatSprite, HAND_Y } from '~/utils/bro-sprite';
 
 export const ART_WIDTH = 48;
 export const ART_HEIGHT = 36;
 
 export type DoorArt = { rows: string[]; palette: Record<string, string> };
 
-const ROPE_GAP = 4; // pixels of rope between the two bros' fists
-
 /**
- * Tug of Bonds: the game's own sodium and fluorine sprites, side by side,
- * tugging on a rope whose pair of electrons already leans toward fluorine
+ * Tug of Bonds, drawn abstract: a big atom and a small one (sodium's and
+ * fluorine's colours) on a taut rope, its pair of electrons pulled past the
+ * dashed centre line toward the small one, which streaks with the harder pull
  */
 function tugDoor(): DoorArt {
-  // flattened to the door's density, arms and all
-  const na = flatSprite(broSprite(broBySymbol('Na'), 'right'));
-  const f = flatSprite(broSprite(broBySymbol('F'), 'left'));
-  // each sprite's letters, renamed so the two bros keep their own colours
-  const outline = { k: 'k', p: 'k', L: 'k', f: 'k', e: 'w' };
-  const naLetters: Record<string, string> = {
-    ...outline,
-    B: 'B',
-    A: 'A',
-    H: 'H',
-  };
-  const fLetters: Record<string, string> = {
-    ...outline,
-    B: 'G',
-    A: 'M',
-    H: 'N',
-  };
-  const recolor = (row: string, letters: Record<string, string>) =>
-    [...row].map((p) => (p === '.' ? '.' : letters[p])).join('');
-
-  // the pair already leaning toward fluorine
-  const rope = 'rere';
-  const rows = na.rows.map(
-    (row, y) =>
-      recolor(row, naLetters) +
-      (y === Math.floor(HAND_Y) ? rope : '.'.repeat(ROPE_GAP)) +
-      recolor(f.rows[y], fLetters),
+  const [width, height, rope, middle] = [48, 24, 11, 24];
+  const grid = Array.from({ length: height }, () =>
+    Array<string>(width).fill('.'),
   );
+  const put = (x: number, y: number, p: string) => (grid[y][x] = p);
+  // the centre line, dashed, behind everything
+  for (let y = 1; y < height - 1; y++) if (y % 3 !== 1) put(middle, y, 'd');
+  // the rope, twisted
+  for (let x = 10; x < 39; x++) put(x, rope, x % 3 ? 'r' : 'R');
+  // an atom: lit from the top left, shaded at the bottom right
+  const atom = (cx: number, r: number, [body, light, shade]: string[]) => {
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const [u, v] = [(x + 0.5 - cx) / r, (y + 0.5 - (rope + 0.5)) / r];
+        if (u * u + v * v > 1) continue;
+        const lit = (u + 0.4) ** 2 + (v + 0.4) ** 2 < 0.1;
+        put(x, y, u + v > 0.85 ? shade : lit ? light : body);
+      }
+  };
+  atom(9.5, 7.5, ['L', 'l', 'D']);
+  atom(39, 5, ['G', 'g', 'H']);
+  // the pair, two electrons on the rope, past the middle
+  for (const x of [28, 31])
+    for (const [dx, dy] of [
+      [0, -1],
+      [1, -1],
+      [0, 0],
+      [1, 0],
+    ])
+      put(x + dx, rope + dy, 'e');
+  // motion streaks behind the small atom, for its harder pull
+  for (const y of [rope - 4, rope, rope + 4]) for (let x = 45; x < 48; x++) put(x, y, 's');
   return {
-    rows: [...rows, 'g'.repeat(rows[0].length)],
+    rows: grid.map((r) => r.join('')),
     palette: {
-      B: na.palette.B,
-      A: na.palette.A,
-      H: na.palette.H,
-      G: f.palette.B,
-      M: f.palette.A,
-      N: f.palette.H,
-      k: na.palette.k,
-      w: '#ffffff', // eyes
+      L: broBySymbol('Na').color,
+      l: '#ede9fe',
+      D: '#8b5cf6',
+      G: broBySymbol('F').color,
+      g: '#d9f99d',
+      H: '#65a30d',
       r: '#a16207', // the rope
+      R: '#854d0e',
       e: '#facc15', // the pair of electrons
-      g: '#57534e', // the ground
+      d: '#a8a29e', // the centre line
+      s: '#e7e5e4', // motion streaks
     },
   };
 }

@@ -74,7 +74,7 @@ A central bro holds several ropes at once, one per bond, and lone pairs are bros
 - **H₂O**: bent by oxygen's lone pairs, so the pulls don't cancel: a polar molecule. (The app already cites water's H–O–H angle, 104.4776°, from NIST CCCBDB.)
 - Electron geometry vs molecular geometry, from linear to octahedral.
 
-This overlaps with the open **Molecular Geometry and Hybridization** item in `TODO.md`; decide whether they merge.
+Decided (1 Dec 2026): part 2 does not merge with the **Molecular Geometry and Hybridization** item in `TODO.md`. That stays its own simulation; this is a game mode of Tug of Bonds.
 
 ## Still to do
 
@@ -86,4 +86,3 @@ This overlaps with the open **Molecular Geometry and Hybridization** item in `TO
 ## Open questions
 
 - Roster size: is 16 right?
-- Whether part 2 merges with the Molecular Geometry simulation.

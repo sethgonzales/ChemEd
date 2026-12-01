@@ -58,19 +58,6 @@ describe('door art', () => {
     },
   );
 
-  it('draws two bros tugging on a rope with a pair of electrons, skinny arms against big ones', () => {
-    const rows = DOOR_ART.tug.rows;
-    expect(clusters(rows, 'e')).toHaveLength(2);
-    expect(clusters(rows, 'r').length).toBeGreaterThan(0);
-    const thick = (letter: string) =>
-      Math.max(
-        ...[...rows[0]].map(
-          (_, x) => rows.filter((r) => r[x] === letter).length,
-        ),
-      );
-    expect(thick('M')).toBeGreaterThan(thick('A')); // fluorine's arm, then sodium's
-  });
-
   it('draws water with exactly two lone pairs on oxygen: four electron dots', () => {
     expect(clusters(DOOR_ART.lewis.rows, 'e')).toHaveLength(4);
   });
@@ -232,5 +219,43 @@ describe('electrochemistry door', () => {
 describe('dungeon door', () => {
   it('has a pair of eyes glowing in the dark', () => {
     expect(clusters(DOOR_ART.dungeon.rows, 'Y')).toHaveLength(2);
+  });
+});
+
+describe('tug door', () => {
+  const { rows } = DOOR_ART.tug;
+  const count = (letters: string) =>
+    [...rows.join('')].filter((p) => letters.includes(p)).length;
+  const centre = () => {
+    // the dashed centre line's column
+    const xs = rows.flatMap((r) =>
+      [...r].flatMap((p, x) => (p === 'd' ? [x] : [])),
+    );
+    return xs[0];
+  };
+
+  it('draws two atoms on a rope, abstract, with no bros: a big one and a small one', () => {
+    expect(count('rR')).toBeGreaterThan(10); // the rope, both strands
+    expect(count('LlD')).toBeGreaterThan(count('GgH') * 1.5); // left, right
+    expect(clusters(rows, 'w')).toHaveLength(0); // no eyes
+  });
+
+  it('pulls the pair of electrons past the dashed centre line toward the small atom', () => {
+    const pair = clusters(rows, 'e');
+    expect(pair).toHaveLength(2);
+    for (const e of pair) expect(e.x).toBeGreaterThan(centre());
+    // dashed: a gap between dashes
+    const column = rows.map((r) => r[centre()]);
+    expect(column.filter((p) => p === 'd').length).toBeGreaterThan(3);
+    expect(column.join('')).toMatch(/d\.+d/);
+  });
+
+  it('shows the small atom pulling harder, with motion streaks behind it', () => {
+    const streaks = (side: 'left' | 'right') =>
+      rows
+        .flatMap((r) => [...r].map((p, x) => [p, x] as const))
+        .filter(([p, x]) => p === 's' && (side === 'left' ? x < 24 : x >= 24))
+        .length;
+    expect(streaks('right')).toBeGreaterThan(streaks('left'));
   });
 });
