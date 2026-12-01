@@ -27,7 +27,7 @@ A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bon
 | N | 3.04 | 5 |
 | Cl | 3.16 | 5 |
 | O | 3.44 | 5 |
-| F | 3.98 | 6, the only one: the super chad |
+| F | 3.98 | 6, the only one |
 
 - Arm width is worked out from EN (`armWidth`), so a new element gets the right arms automatically.
 - **Mr. G is the referee**, in a black and white striped shirt (`src/constants/referee-outfit.ts`), up on a lifeguard's chair on the middle line, like his part in Balloon Riser. He makes the calls; his corner tips stay off this page (`IN_GAME_PAGES`).
@@ -38,7 +38,7 @@ A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bon
 1. **Pick two bros.** They line up on either side of the rope, the pair of electrons in the middle.
 2. **Call it.** Before Go, the student calls the bond: nonpolar, polar or ionic. This is the learning loop; the animation is the reveal. (Calling which way the pair moves could come later.)
 3. **Go.** A back and forth struggle, then the rope settles.
-4. **Verdict.** Mr. G gives ΔEN, the bond type, which way the pair went and whether the call was right. The winner is crowned **Chad** (fluorine: **Super Chad**) and the loser **Beta**; a draw is a draw. Then the bros' lines.
+4. **Verdict.** Mr. G gives ΔEN, the bond type, which way the pair went and whether the call was right. The winner wears a crown; a draw is a draw. Then the bros have their say: on wide screens in speech bubbles by them, Mr. G's verdict in a column at the bottom right; on phones, under the scene.
 
 ## Where the rope ends up
 

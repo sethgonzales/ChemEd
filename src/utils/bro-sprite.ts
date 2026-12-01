@@ -125,7 +125,7 @@ function armMap(bro: Bro, at: Joints, spriteWidth: number) {
   const height = HIP * FINE;
   const r = armWidth(bro.en) / 2;
   const strength = armStrength(bro.en);
-  // extra bulk that only the very strongest get: the super chad stands out
+  // extra bulk that only the very strongest get: fluorine stands out
   const peak = strength ** 3;
   const [s, e, f] = [at.shoulder, at.elbow, at.fist].map(fine);
 

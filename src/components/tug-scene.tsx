@@ -23,6 +23,7 @@ import {
 } from '~/utils/bro-sprite';
 import TugBeach from '~/components/tug-beach';
 import { cn } from '~/utils/cn';
+import type { Quip } from '~/utils/tug-quips';
 import { ON_SKY } from '~/utils/on-sky';
 import { PIXEL } from '~/utils/pixel';
 import type { tugScene } from '~/utils/tug-of-bonds';
@@ -36,6 +37,8 @@ const MAX_SCALE = PIXEL * 1.5; // CSS px per art px, at most
 // art px more beach to the right, when Mr. G's words play on it: the scene
 // runs on sideways rather than growing taller
 const WORDS_ROOM = 50;
+const BUBBLE_GAP = 4; // art px from a bro's head up to their speech bubble
+const TAIL_IN = 4; // art px a bubble reaches past its bro's head, toward the middle
 const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
@@ -52,7 +55,6 @@ const MR_G_SCALE = 0.8;
 const STAND_TOP = ROPE_Y - 5;
 const STAND_HALF = 9;
 
-const LABEL_HALF = 22; // art px, half the widest crown label ("Super Chad")
 const INK = '#1f2937'; // outlines, so labels and electrons read on sky or sand
 
 const CROWN = {
@@ -60,14 +62,28 @@ const CROWN = {
   palette: { Y: '#facc15', y: '#ca8a04' },
 };
 
-export type Crown = 'Super Chad' | 'Chad' | 'Beta' | null;
+/** Where a bro stands, art px, pulled to `at` (lean units) */
+function placeBro(
+  bro: Bro,
+  side: 'left' | 'right',
+  at: number,
+  pose: 'stand' | 'pull' = 'stand',
+) {
+  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left', pose);
+  // each bro's fist sits a rope's half-length out from where they're pulled to
+  const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
+  const { width, hand, tile } = sprite; // each bro's size is its own
+  const x = side === 'left' ? fist - hand.x : fist - (width - hand.x);
+  const tileX = x + (side === 'left' ? tile.x : width - tile.x - tile.width);
+  return { sprite, x, tileX, tileTop: BRO_TOP + tile.y };
+}
 
 function TuggingBro({
   bro,
   side,
   at,
   tilt,
-  crown,
+  crowned,
   pose,
 }: {
   bro: Bro;
@@ -75,15 +91,10 @@ function TuggingBro({
   pose: 'stand' | 'pull';
   at: number; // lean units
   tilt: number; // degrees, leaning back away from the rope
-  crown: Crown;
+  crowned: boolean; // the winner
 }) {
-  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left', pose);
-  // each bro's fist sits a rope's half-length out from where they're pulled to
-  const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
-  const { width, hand, tile } = sprite; // each bro's size is its own
-  const x = side === 'left' ? fist - hand.x : fist - (width - hand.x);
-  const tileX = x + (side === 'left' ? tile.x : width - tile.x - tile.width);
-  const tileTop = BRO_TOP + tile.y;
+  const { sprite, x, tileX, tileTop } = placeBro(bro, side, at, pose);
+  const { width, tile } = sprite;
   const rotate = side === 'left' ? -tilt : tilt;
   return (
     <g transform={`rotate(${rotate} ${x + width / 2} ${GROUND})`}>
@@ -108,36 +119,12 @@ function TuggingBro({
       >
         {bro.symbol}
       </text>
-      {crown && (
-        <>
-          {crown !== 'Beta' && (
-            <g
-              transform={`translate(${tileX + tile.width / 2 - 3.5} ${tileTop - 5})`}
-            >
-              <PixelRuns {...CROWN} />
-            </g>
-          )}
-          <text
-            // kept inside the scene when its bro has walked to the edge
-            x={Math.min(
-              Math.max(tileX + tile.width / 2, LABEL_HALF),
-              WIDTH - LABEL_HALF,
-            )}
-            y={tileTop - (crown === 'Beta' ? 2 : 7)}
-            textAnchor="middle"
-            fontSize={4.5}
-            stroke={INK}
-            strokeWidth={0.8}
-            paintOrder="stroke"
-            className={
-              crown === 'Beta'
-                ? 'font-pixel fill-white'
-                : 'font-pixel fill-secondary-500'
-            }
-          >
-            {crown}
-          </text>
-        </>
+      {crowned && (
+        <g
+          transform={`translate(${tileX + tile.width / 2 - 3.5} ${tileTop - 5})`}
+        >
+          <PixelRuns {...CROWN} />
+        </g>
       )}
     </g>
   );
@@ -210,7 +197,8 @@ interface Props {
   right: Bro;
   scene: ReturnType<typeof tugScene>;
   pulling: boolean; // the bros lean back into it
-  crowns: [Crown, Crown];
+  crowned: [boolean, boolean]; // the winner wears a crown
+  quips?: Quip[]; // the bros' lines, in bubbles by them
   label: string; // what's happening, for screen readers
   refereeFrame: Frame; // Mr. G, talking or not
   flag: Flag;
@@ -252,12 +240,13 @@ export default function TugScene({
   right,
   scene,
   pulling,
-  crowns,
+  crowned,
   label,
   refereeFrame,
   flag,
   words,
   controls,
+  quips = [],
 }: Props) {
   const onSky = words != null || controls != null;
   const width = onSky ? WIDTH + WORDS_ROOM : WIDTH; // art px
@@ -305,7 +294,7 @@ export default function TugScene({
           at={scene.left}
           tilt={tiltOf('left')}
           pose={poseOf('left')}
-          crown={crowns[0]}
+          crowned={crowned[0]}
         />
         <TuggingBro
           bro={right}
@@ -313,7 +302,7 @@ export default function TugScene({
           at={scene.right}
           tilt={tiltOf('right')}
           pose={poseOf('right')}
-          crown={crowns[1]}
+          crowned={crowned[1]}
         />
         {/* the pair of electrons at the rope's middle, or once it's stolen,
             carried into the winner's hands: wholly theirs */}
@@ -347,6 +336,45 @@ export default function TugScene({
       >
         {controls}
       </div>
+      {(['left', 'right'] as const).map((side) => {
+        const said = quips.filter((q) => q.side === side);
+        if (!said.length) return null;
+        const bro = side === 'left' ? left : right;
+        const { sprite, tileX, tileTop } = placeBro(bro, side, scene[side]);
+        const head = tileX + sprite.tile.width / 2;
+        const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+        return (
+          // over the bro's head, reaching outward, clear of Mr. G
+          <div
+            key={side}
+            role="note"
+            aria-label={`${bro.name} says`}
+            className={cn(
+              'absolute z-10 flex w-max flex-col gap-1 rounded-sm bg-white/90 px-2 py-1.5 text-sm text-black shadow',
+              // a tail down to the bro
+              'after:absolute after:top-full after:border-6 after:border-transparent after:border-t-white/90',
+              side === 'left' ? 'after:right-2' : 'after:left-2',
+            )}
+            style={{
+              bottom: pct(HEIGHT - tileTop + BUBBLE_GAP, HEIGHT),
+              // no wider than the room out to the edge
+              ...(side === 'left'
+                ? {
+                    right: pct(width - head - TAIL_IN, width),
+                    maxWidth: `min(10rem, calc(${pct(head + TAIL_IN, width)} - 0.5rem))`,
+                  }
+                : {
+                    left: pct(head - TAIL_IN, width),
+                    maxWidth: `min(10rem, calc(${pct(width - head + TAIL_IN, width)} - 0.5rem))`,
+                  }),
+            }}
+          >
+            {said.map((q) => (
+              <p key={q.text}>{q.text}</p>
+            ))}
+          </div>
+        );
+      })}
       {/* Mr. G's words in a column on the extra beach at the bottom right,
           each on a panel to read */}
       <div

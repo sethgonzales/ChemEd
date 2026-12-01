@@ -3,22 +3,16 @@ import Button from '~/components/button';
 import Container from '~/components/container';
 import Dropdown, { DropdownItem } from '~/components/dropdown';
 import Stage from '~/components/stage';
-import TugScene, { type Crown } from '~/components/tug-scene';
+import TugScene from '~/components/tug-scene';
 import { BROS, broBySymbol, type Bro } from '~/constants/bros';
 import { COVALENT_RADIUS_SOURCE } from '~/constants/covalent-radius';
 import { ELECTRONEGATIVITY_SOURCE } from '~/constants/electronegativity';
-import {
-  DRAW_LINES,
-  FLUORINE_WINS,
-  IONIC_LINES,
-  IONIC_LINES_SOURCE,
-  lineFor,
-  POLAR_LINES,
-} from '~/constants/tug-lines';
+import { IONIC_LINES_SOURCE } from '~/constants/tug-lines';
 import { ARRIVE_PAUSE, useMusic } from '~/utils/music-player';
 import { useMissSound, useTreasureSound } from '~/utils/sounds';
 import { Said } from '~/components/typed-text';
 import { cn } from '~/utils/cn';
+import { quipsFor, type Quip } from '~/utils/tug-quips';
 import {
   BOND_NAMES,
   BOND_TYPE_SOURCES,
@@ -74,37 +68,25 @@ function BroPicker({
 }
 
 /** What each bro says once the rope settles */
+/** The bros' lines after a tug, one under another, for when there's no room by them */
 function Script({
+  quips,
   left,
   right,
-  seed,
 }: {
+  quips: Quip[];
   left: Bro;
   right: Bro;
-  seed: number;
 }) {
-  const { winner, loser } = outcome(left.symbol, right.symbol);
-  const type = bondType(left.symbol, right.symbol);
-  if (!winner || !loser) {
-    const l = lineFor(DRAW_LINES, seed);
-    return (
-      <dl className="flex flex-col gap-1 text-sm">
-        <Line who={left.name} said={l.left} />
-        <Line who={right.name} said={l.right} />
-      </dl>
-    );
-  }
-  const w = broBySymbol(winner);
-  const lo = broBySymbol(loser);
-  const l = lineFor(type === 'ionic' ? IONIC_LINES : POLAR_LINES, seed);
   return (
     <dl className="flex flex-col gap-1 text-sm">
-      <Line
-        who={w.name}
-        said={winner === 'F' ? lineFor(FLUORINE_WINS, seed) : l.winner}
-      />
-      <Line who={lo.name} said={l.loser} />
-      {l.after && <Line who={lo.name} said={l.after} />}
+      {quips.map((q) => (
+        <Line
+          key={q.text}
+          who={(q.side === 'left' ? left : right).name}
+          said={q.text}
+        />
+      ))}
     </dl>
   );
 }
@@ -193,16 +175,9 @@ export default function TugOfBonds() {
         ? { side: 'left' as const, winner: left.name }
         : { side: 'right' as const, winner: right.name }
       : null;
-  const crownOf = (s: string): Crown =>
-    phase !== 'done'
-      ? null
-      : s === winner
-        ? s === 'F'
-          ? 'Super Chad'
-          : 'Chad'
-        : s === loser
-          ? 'Beta'
-          : null;
+  const crowned = (s: string) => phase === 'done' && s === winner;
+  // the bros have their say once it's over
+  const quips = phase === 'done' && call ? quipsFor(a, b, seed) : [];
   const label =
     phase === 'ready'
       ? `${left.name} and ${right.name} line up on either side of the rope, a shared pair of electrons in the middle.`
@@ -231,8 +206,9 @@ export default function TugOfBonds() {
   const words = (
     <>
       <Referee lines={refereeSays(left, right, phase, call)} onSky={onSky} />
-      {phase === 'done' && call && (
-        <Script left={left} right={right} seed={seed} />
+      {/* on the sky, they're said in bubbles by the bros instead */}
+      {!onSky && quips.length > 0 && (
+        <Script quips={quips} left={left} right={right} />
       )}
     </>
   );
@@ -286,7 +262,8 @@ export default function TugOfBonds() {
       right={right}
       scene={scene}
       pulling={phase === 'tugging'}
-      crowns={[crownOf(a), crownOf(b)]}
+      crowned={[crowned(a), crowned(b)]}
+      quips={onSky ? quips : []}
       label={label}
       refereeFrame={phase === 'tugging' ? 'idle' : 'talk'}
       flag={flag}

@@ -97,7 +97,7 @@ describe('a bro’s sprite', () => {
     expect(muscle('O')).toBeLessThan(muscle('F'));
   });
 
-  it('makes fluorine, the super chad, clearly the most muscular: over twice as thick as sodium', () => {
+  it('makes fluorine clearly the most muscular: over twice as thick as sodium', () => {
     // average thickness, as arms are longer on a bigger bro
     const thickness = (symbol: string) => {
       const { rows } = sprite(symbol).arms.front;

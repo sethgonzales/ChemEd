@@ -77,8 +77,6 @@ describe('Tug of Bonds page', () => {
     expect(verdict).toHaveTextContent('Ionic');
     expect(verdict).toHaveTextContent('3.05');
     expect(verdict).toHaveTextContent(/called it/i);
-    expect(screen.getByText(/super chad/i)).toBeInTheDocument();
-    expect(screen.getByText(/beta/i)).toBeInTheDocument();
   });
 
   it('calls carbon and hydrogen a draw, and says when the call was wrong', async () => {
@@ -91,7 +89,6 @@ describe('Tug of Bonds page', () => {
     expect(verdict).toHaveTextContent('Nonpolar covalent');
     expect(verdict).toHaveTextContent('0.35');
     expect(verdict).toHaveTextContent(/not quite/i);
-    expect(screen.queryByText(/chad/i)).toBeNull();
   });
 
   it('crowns the stronger puller of a polar bond', async () => {
@@ -225,8 +222,23 @@ describe('Tug of Bonds, on a wide screen', () => {
     expect(
       within(ring).getByRole('button', { name: 'Rematch' }),
     ).toBeInTheDocument();
-    // the bros' trash talk after it
-    expect(within(ring).getAllByText('Sodium:').length).toBeGreaterThan(0);
+  });
+
+  it('has each bro say their lines in a bubble by them, not in Mr. G’s column', async () => {
+    const u = user();
+    render(<TugOfBonds />); // sodium on the left, fluorine on the right
+    await tug(u, 'Ionic');
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    const sodium = within(ring).getByRole('note', { name: 'Sodium says' });
+    const fluorine = within(ring).getByRole('note', { name: 'Fluorine says' });
+    // each reaching outward from its bro, clear of Mr. G in the middle
+    expect(parseFloat(sodium.style.right)).toBeGreaterThan(50);
+    expect(parseFloat(fluorine.style.left)).toBeGreaterThan(50);
+    const column = screen.getByRole('region', {
+      name: 'Mr. G, the referee',
+    }).parentElement!;
+    expect(column).not.toContainElement(sodium);
+    expect(column).not.toContainElement(fluorine);
   });
 
   it('keeps the scene its own height: the beach runs on sideways, with a strip for Mr. G’s words', () => {
