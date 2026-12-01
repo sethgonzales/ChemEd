@@ -54,6 +54,9 @@ function BroPicker({
     <Dropdown
       label={`${bro.name} (${bro.symbol})`}
       ariaLabel={`${side} bro: ${bro.name}`}
+      // in the bro's own colour, to stand apart from the call buttons
+      style={{ backgroundColor: bro.color }}
+      className="text-black hover:brightness-90"
       readable
       inline
     >

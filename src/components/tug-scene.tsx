@@ -31,12 +31,11 @@ import type { tugScene } from '~/utils/tug-of-bonds';
 // on a phone as on a desktop and nobody walks out of it.
 const WIDTH = 150; // art px
 const HEIGHT = 66; // art px
-// art px of extra beach, when the controls and words play on it: sky over
-// the top for the controls, sand under the bros for Mr. G's words
-const SKY_ROOM = 18;
-const SAND_ROOM = 26;
 const MIDDLE = WIDTH / 2;
-const MAX_WIDTH = WIDTH * PIXEL * 1.5; // CSS px
+const MAX_SCALE = PIXEL * 1.5; // CSS px per art px, at most
+// art px more beach to the right, when Mr. G's words play on it: the scene
+// runs on sideways rather than growing taller
+const WORDS_ROOM = 50;
 const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
@@ -261,7 +260,8 @@ export default function TugScene({
   controls,
 }: Props) {
   const onSky = words != null || controls != null;
-  const [above, below] = onSky ? [SKY_ROOM, SAND_ROOM] : [0, 0];
+  const width = onSky ? WIDTH + WORDS_ROOM : WIDTH; // art px
+  const maxWidth = width * MAX_SCALE;
   const lostIt = (side: 'left' | 'right') =>
     scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
   const tiltOf = (side: 'left' | 'right') => {
@@ -279,18 +279,18 @@ export default function TugScene({
   const electronsAt = pairAt + (winnerHand - pairAt) * scene.held;
   const svg = (
     <svg
-      viewBox={`0 ${-above} ${WIDTH} ${HEIGHT + above + below}`}
+      viewBox={`0 0 ${width} ${HEIGHT}`}
       shapeRendering="crispEdges"
       className="mx-auto block w-full"
-      style={{ maxWidth: MAX_WIDTH }}
+      style={{ maxWidth }}
     >
-      <TugBeach width={WIDTH} height={HEIGHT} above={above} below={below} />
+      <TugBeach width={width} height={HEIGHT} />
       {/* the middle line, drawn in the sand, where an equal share sits */}
       <line
         x1={MIDDLE}
         x2={MIDDLE}
         y1={STAND_TOP + 2}
-        y2={HEIGHT + below}
+        y2={HEIGHT}
         strokeWidth={0.5}
         strokeDasharray="1.5 1.5"
         stroke="#8a6a3a"
@@ -334,21 +334,29 @@ export default function TugScene({
   );
   if (!onSky) return svg;
   return (
-    <div className="relative mx-auto w-full" style={{ maxWidth: MAX_WIDTH }}>
+    <div className="relative mx-auto w-full" style={{ maxWidth }}>
       {svg}
-      {/* the controls across the sky, over Mr. G's head */}
+      {/* the controls in a row across the sky, over Mr. G's head */}
       <div
         role="group"
         aria-label="Your match"
         className={cn(
-          'absolute top-2 left-2 z-20 flex flex-col items-start gap-3 has-[[aria-expanded=true]]:z-40',
+          'absolute top-2 right-2 left-2 z-20 flex flex-wrap items-center gap-3 has-[[aria-expanded=true]]:z-40',
           ON_SKY,
         )}
       >
         {controls}
       </div>
-      {/* Mr. G's words on a panel of their own, to read, down on the sand */}
-      <div className="absolute right-2 bottom-2 z-20 flex w-[55%] flex-col gap-2 rounded-sm bg-primary-700/90 p-3 text-white">
+      {/* Mr. G's words in a column on the extra beach at the bottom right,
+          each on a panel to read */}
+      <div
+        style={{ width: `calc(${(WORDS_ROOM / width) * 100}% - 0.5rem)` }}
+        className={cn(
+          'absolute right-2 bottom-2 z-20 flex flex-col gap-1.5 text-sm',
+          ON_SKY,
+          '[&>*]:rounded-sm [&>*]:bg-white/85 [&>*]:px-2 [&>*]:py-1.5',
+        )}
+      >
         {words}
       </div>
     </div>

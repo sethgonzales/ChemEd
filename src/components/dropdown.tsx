@@ -4,6 +4,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
 } from 'react';
 import { IconChevronDown } from '@tabler/icons-react';
@@ -15,6 +16,7 @@ interface Props {
   label?: ReactNode; // the chosen option, or a faded placeholder
   children: ReactNode;
   className?: string;
+  style?: CSSProperties; // the button's, e.g. a colour to match what it picks
   closeOnClickAway?: boolean;
   ariaLabel?: string; // when the button's text alone doesn't say what it picks
   menuClassName?: string;
@@ -64,6 +66,7 @@ export default function Dropdown({
   closeOnClickAway = true,
   children,
   className,
+  style,
   ariaLabel,
   menuClassName,
   inline = false,
@@ -108,6 +111,7 @@ export default function Dropdown({
         type="button"
         aria-label={ariaLabel}
         aria-haspopup="true"
+        style={style}
         aria-expanded={isOpen}
         data-sound="none" // only choosing an option clicks
         onClick={(e) => {

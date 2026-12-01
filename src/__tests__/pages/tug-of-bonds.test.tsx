@@ -1,5 +1,6 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { broBySymbol } from '~/constants/bros';
 import TugOfBonds, { TUG_MS } from '~/pages/tug-of-bonds';
 
 const music: (string | null)[] = [];
@@ -228,22 +229,34 @@ describe('Tug of Bonds, on a wide screen', () => {
     expect(within(ring).getAllByText('Sodium:').length).toBeGreaterThan(0);
   });
 
-  it('puts the pickers, then the calls and Go, together at the top left', () => {
+  it('keeps the scene its own height: the beach runs on sideways, with a strip for Mr. G’s words', () => {
+    render(<TugOfBonds />);
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    const [x, y, width, height] = ring
+      .querySelector('svg[viewBox]')!
+      .getAttribute('viewBox')!
+      .split(' ')
+      .map(Number);
+    expect([x, y, height]).toEqual([0, 0, 66]);
+    expect(width).toBeGreaterThan(150 * 1.2);
+  });
+
+  it('puts the pickers, the calls and Go in one row at the top left, wrapping only when it must', () => {
     render(<TugOfBonds />);
     const controls = screen.getByRole('group', { name: 'Your match' });
     for (const name of [/^Left bro/, /^Right bro/, /^Ionic$/, /^Go!$/])
       expect(
         within(controls).getByRole('button', { name }),
       ).toBeInTheDocument();
-    expect(controls).toHaveClass('top-2', 'left-2');
+    expect(controls).toHaveClass('top-2', 'left-2', 'flex-wrap');
+    expect(controls).not.toHaveClass('flex-col');
   });
 
-  it('puts Mr. G’s words on a solid panel at the bottom right, white on dark to read', () => {
+  it('puts Mr. G’s words in a column at the bottom right, like Balloon Riser’s hints', () => {
     render(<TugOfBonds />);
     const words = screen.getByRole('region', { name: 'Mr. G, the referee' });
-    const panel = words.parentElement!;
-    expect(panel).toHaveClass('bottom-2', 'right-2', 'text-white');
-    expect(words.closest('.text-black')).toBeNull();
+    const column = words.parentElement!;
+    expect(column).toHaveClass('bottom-2', 'right-2', 'flex-col', 'text-black');
   });
 });
 
@@ -255,5 +268,21 @@ describe('Tug of Bonds, on a phone', () => {
       within(ring).queryByRole('button', { name: 'Go!' }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go!' })).toBeInTheDocument();
+  });
+});
+
+describe('Tug of Bonds’ pickers', () => {
+  it('wears each bro’s own colour, apart from the call buttons', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    const left = screen.getByRole('button', { name: /^Left bro/ });
+    expect(left).toHaveStyle({ backgroundColor: broBySymbol('Na').color });
+    await choose(u, 'Right', 'Chlorine');
+    expect(screen.getByRole('button', { name: /^Right bro/ })).toHaveStyle({
+      backgroundColor: broBySymbol('Cl').color,
+    });
+    expect(screen.getByRole('button', { name: 'Ionic' })).not.toHaveStyle({
+      backgroundColor: broBySymbol('Na').color,
+    });
   });
 });

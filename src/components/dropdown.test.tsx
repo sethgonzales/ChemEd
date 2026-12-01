@@ -14,6 +14,17 @@ function renderDropdown(closeOnClickAway?: boolean) {
 }
 
 describe('Dropdown', () => {
+  it('can colour its button, e.g. to match what it picks', () => {
+    render(
+      <Dropdown label="Sodium" style={{ backgroundColor: '#aabbcc' }}>
+        <DropdownItem onSelect={() => {}}>Sodium</DropdownItem>
+      </Dropdown>,
+    );
+    expect(screen.getByRole('button', { name: /Sodium/ })).toHaveStyle({
+      backgroundColor: '#aabbcc',
+    });
+  });
+
   it('is closed by default and toggles when its button is clicked', async () => {
     renderDropdown();
     expect(screen.queryByText('Option')).not.toBeInTheDocument();
