@@ -87,4 +87,4 @@ export const WET_LABS = ['/titrations', '/electrochemistry'];
 export const QUEST_PAGE = '/dungeon-quest';
 
 // games he plays a part in himself, so he leaves the corner empty there
-export const IN_GAME_PAGES = ['/balloon-riser'];
+export const IN_GAME_PAGES = ['/balloon-riser', '/tug-of-bonds'];

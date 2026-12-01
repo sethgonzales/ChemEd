@@ -84,4 +84,11 @@ export const GAMES: Simulation[] = [
     color: '#0ea5e9', // sky
     ready: true,
   },
+  {
+    title: 'Tug of Bonds',
+    path: '/tug-of-bonds',
+    art: 'tug',
+    color: '#84cc16', // lime, like fluorine
+    ready: true,
+  },
 ];

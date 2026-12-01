@@ -203,13 +203,33 @@ const ALL = {
   },
   openstaxIons: {
     topic:
-      'Ion charges: common polyatomic ions (Table 2.5) and the 1− and 2− anions of groups 17 and 16 (Figure 2.29)',
+      'Ion charges: common polyatomic ions (Table 2.5) and the 1− and 2− anions of groups 17 and 16 (Figure 2.29); a metal with a nonmetal is usually ionic, though aluminum chloride, AlCl₃, is not',
     author: 'Flowers, P., Theopold, K., Langley, R. and Robinson, W. R.',
     year: 2019,
     title: 'Chemistry 2e, section 2.6: Molecular and Ionic Compounds',
     publisher: 'OpenStax',
     url: 'https://openstax.org/books/chemistry-2e/pages/2-6-molecular-and-ionic-compounds',
     accessed: '2026-11-16',
+  },
+  openstaxIonic: {
+    topic:
+      'A main-group atom forming a cation tends to lose all its valence electrons, taking the electronic structure of the noble gas before it',
+    author: 'Flowers, P., Theopold, K., Langley, R. and Robinson, W. R.',
+    year: 2019,
+    title: 'Chemistry 2e, section 7.1: Ionic Bonding',
+    publisher: 'OpenStax',
+    url: 'https://openstax.org/books/chemistry-2e/pages/7-1-ionic-bonding',
+    accessed: '2026-12-01',
+  },
+  openstaxBonds: {
+    topic:
+      'Bond type from the electronegativity difference, a general guide with many exceptions (Figure 7.8): below 0.4 nonpolar covalent, 0.4 to 1.8 polar covalent, above 1.8 ionic; a metal with a nonmetal is often ionic even below 1.8 (MnI₂, 1.0)',
+    author: 'Flowers, P., Theopold, K., Langley, R. and Robinson, W. R.',
+    year: 2019,
+    title: 'Chemistry 2e, section 7.2: Covalent Bonding',
+    publisher: 'OpenStax',
+    url: 'https://openstax.org/books/chemistry-2e/pages/7-2-covalent-bonding',
+    accessed: '2026-12-01',
   },
   openstaxReactions: {
     topic:

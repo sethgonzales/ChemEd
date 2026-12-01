@@ -58,6 +58,19 @@ describe('door art', () => {
     },
   );
 
+  it('draws two bros tugging on a rope with a pair of electrons, skinny arms against big ones', () => {
+    const rows = DOOR_ART.tug.rows;
+    expect(clusters(rows, 'e')).toHaveLength(2);
+    expect(clusters(rows, 'r').length).toBeGreaterThan(0);
+    const thick = (letter: string) =>
+      Math.max(
+        ...[...rows[0]].map(
+          (_, x) => rows.filter((r) => r[x] === letter).length,
+        ),
+      );
+    expect(thick('M')).toBeGreaterThan(thick('A')); // fluorine's arm, then sodium's
+  });
+
   it('draws water with exactly two lone pairs on oxygen: four electron dots', () => {
     expect(clusters(DOOR_ART.lewis.rows, 'e')).toHaveLength(4);
   });

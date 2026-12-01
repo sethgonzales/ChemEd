@@ -1,0 +1,153 @@
+import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import TugOfBonds, { TUG_MS } from '~/pages/tug-of-bonds';
+
+const music: (string | null)[] = [];
+jest.mock('~/utils/music-player', () => ({
+  ...jest.requireActual('~/utils/music-player'),
+  useMusic: (place: string | null) => {
+    music.push(place);
+  },
+}));
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  music.length = 0;
+});
+afterEach(() => jest.useRealTimers());
+
+const user = () => userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+async function choose(u: ReturnType<typeof user>, side: string, name: string) {
+  await u.click(
+    screen.getByRole('button', { name: new RegExp(`^${side} bro`) }),
+  );
+  await u.click(
+    screen.getByRole('button', { name: new RegExp(`^${name} \\(`) }),
+  );
+}
+
+async function tug(u: ReturnType<typeof user>, call: string) {
+  await u.click(screen.getByRole('button', { name: call }));
+  await u.click(screen.getByRole('button', { name: 'Go!' }));
+  act(() => jest.advanceTimersByTime(TUG_MS + 100));
+}
+
+describe('Tug of Bonds page', () => {
+  it('plays its own theme', () => {
+    render(<TugOfBonds />);
+    expect(music[0]).toBe('tug');
+  });
+
+  it('puts Mr. G in the ring as the referee, asking for a call', () => {
+    render(<TugOfBonds />);
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    expect(
+      within(ring).getByRole('img', { name: /Mr\. G, in a referee’s shirt/ }),
+    ).toBeInTheDocument();
+    expect(
+      within(ring).getByRole('region', { name: 'Mr. G, the referee' }),
+    ).toHaveTextContent(/call it/i);
+  });
+
+  it('waits for the student to call the bond before Go', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    expect(screen.getByRole('button', { name: 'Go!' })).toBeDisabled();
+    await u.click(screen.getByRole('button', { name: 'Ionic' }));
+    expect(screen.getByRole('button', { name: 'Ionic' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('button', { name: 'Go!' })).toBeEnabled();
+  });
+
+  it('lets fluorine steal sodium’s electron: ionic, called right', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Right', 'Fluorine');
+    await tug(u, 'Ionic');
+    const verdict = screen.getByRole('status');
+    expect(verdict).toHaveTextContent('Ionic');
+    expect(verdict).toHaveTextContent('3.05');
+    expect(verdict).toHaveTextContent(/called it/i);
+    expect(screen.getByText(/super chad/i)).toBeInTheDocument();
+    expect(screen.getByText(/beta/i)).toBeInTheDocument();
+  });
+
+  it('calls carbon and hydrogen a draw, and says when the call was wrong', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Carbon');
+    await choose(u, 'Right', 'Hydrogen');
+    await tug(u, 'Polar covalent');
+    const verdict = screen.getByRole('status');
+    expect(verdict).toHaveTextContent('Nonpolar covalent');
+    expect(verdict).toHaveTextContent('0.35');
+    expect(verdict).toHaveTextContent(/not quite/i);
+    expect(screen.queryByText(/chad/i)).toBeNull();
+  });
+
+  it('crowns the stronger puller of a polar bond', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Oxygen');
+    await choose(u, 'Right', 'Fluorine');
+    await tug(u, 'Polar covalent');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      /fluorine gets more of the pair/i,
+    );
+  });
+
+  it('won’t tug two metals over one pair', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Right', 'Potassium');
+    await u.click(screen.getByRole('button', { name: 'Ionic' }));
+    expect(screen.getByRole('button', { name: 'Go!' })).toBeDisabled();
+    expect(screen.getByText(/two metals/i)).toBeInTheDocument();
+  });
+
+  it('raises the referee’s flag for a metal and a nonmetal under the line, and takes ionic as right', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Right', 'Hydrogen');
+    await tug(u, 'Ionic');
+    const verdict = screen.getByRole('status');
+    expect(verdict).toHaveTextContent('Polar covalent');
+    expect(verdict).toHaveTextContent(/called it/i);
+    expect(verdict).toHaveTextContent(/often ionic/i);
+  });
+
+  it('starts a rematch with the same bros', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await tug(u, 'Ionic');
+    await u.click(screen.getByRole('button', { name: 'Rematch' }));
+    expect(screen.queryByText(/ΔEN =/)).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent(/call it/i);
+    expect(screen.getByRole('button', { name: 'Go!' })).toBeDisabled();
+  });
+
+  it('describes the tug for screen readers', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Right', 'Fluorine');
+    await tug(u, 'Ionic');
+    expect(
+      screen.getByRole('img', { name: /fluorine walks off with the pair/i }),
+    ).toBeInTheDocument();
+  });
+
+  it('cites its electronegativities and the bond type guide', () => {
+    render(<TugOfBonds />);
+    expect(
+      screen.getByText(/Electronegativities of the elements/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Chemistry 2e, section 7.2/)).toBeInTheDocument();
+  });
+});

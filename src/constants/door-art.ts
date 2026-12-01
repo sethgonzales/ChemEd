@@ -3,10 +3,64 @@
 // the app's pixels (PIXEL), so the art shares the grid of the stone, corners
 // and Mr. G, and fits within ART_WIDTH × ART_HEIGHT.
 
+import { broBySymbol } from '~/constants/bros';
+import { broSprite, HAND } from '~/utils/bro-sprite';
+
 export const ART_WIDTH = 48;
 export const ART_HEIGHT = 36;
 
 export type DoorArt = { rows: string[]; palette: Record<string, string> };
+
+const ROPE_GAP = 8; // pixels of rope between the two bros' fists
+
+/**
+ * Tug of Bonds: the game's own sodium and fluorine sprites, side by side,
+ * tugging on a rope whose pair of electrons already leans toward fluorine
+ */
+function tugDoor(): DoorArt {
+  const na = broSprite(broBySymbol('Na'), 'right');
+  const f = broSprite(broBySymbol('F'), 'left');
+  // each sprite's letters, renamed so the two bros keep their own colours
+  const outline = { k: 'k', p: 'k', L: 'k', f: 'k', e: 'w' };
+  const naLetters: Record<string, string> = {
+    ...outline,
+    B: 'B',
+    A: 'A',
+    H: 'H',
+  };
+  const fLetters: Record<string, string> = {
+    ...outline,
+    B: 'G',
+    A: 'M',
+    H: 'N',
+  };
+  const recolor = (row: string, letters: Record<string, string>) =>
+    [...row].map((p) => (p === '.' ? '.' : letters[p])).join('');
+
+  const rope = 'r'.repeat(3) + 'e' + 'r' + 'e' + 'r'.repeat(ROPE_GAP - 6);
+  const rows = na.rows.map(
+    (row, y) =>
+      recolor(row, naLetters) +
+      (y === HAND.y ? rope : '.'.repeat(ROPE_GAP)) +
+      recolor(f.rows[y], fLetters),
+  );
+  return {
+    rows: [...rows, 'g'.repeat(rows[0].length)],
+    palette: {
+      B: na.palette.B,
+      A: na.palette.A,
+      H: na.palette.H,
+      G: f.palette.B,
+      M: f.palette.A,
+      N: f.palette.H,
+      k: na.palette.k,
+      w: '#ffffff', // eyes
+      r: '#a16207', // the rope
+      e: '#facc15', // the pair of electrons
+      g: '#57534e', // the ground
+    },
+  };
+}
 
 export const DOOR_ART = {
   // the periodic table itself, a 2 × 2 tile per element, with iron glowing
@@ -522,6 +576,7 @@ export const DOOR_ART = {
       c: '#e2e8f0', // clouds
     },
   },
+  tug: tugDoor(),
 } satisfies Record<string, DoorArt>;
 
 export type DoorArtName = keyof typeof DOOR_ART;

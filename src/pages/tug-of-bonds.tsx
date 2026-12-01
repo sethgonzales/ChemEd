@@ -1,0 +1,271 @@
+import { useState } from 'react';
+import Button from '~/components/button';
+import Container from '~/components/container';
+import Dropdown, { DropdownItem } from '~/components/dropdown';
+import Stage from '~/components/stage';
+import TugScene, { type Crown } from '~/components/tug-scene';
+import { BROS, broBySymbol, type Bro } from '~/constants/bros';
+import { ELECTRONEGATIVITY_SOURCE } from '~/constants/electronegativity';
+import {
+  DRAW_LINES,
+  FLUORINE_WINS,
+  IONIC_LINES,
+  IONIC_LINES_SOURCE,
+  lineFor,
+  POLAR_LINES,
+} from '~/constants/tug-lines';
+import { ARRIVE_PAUSE, useMusic } from '~/utils/music-player';
+import { useMissSound, useTreasureSound } from '~/utils/sounds';
+import { Said } from '~/components/typed-text';
+import {
+  BOND_NAMES,
+  BOND_TYPE_SOURCES,
+  bondType,
+  canTug,
+  outcome,
+  rightCalls,
+  tugScene,
+  type BondType,
+} from '~/utils/tug-of-bonds';
+import { refereeSays, type Call } from '~/utils/tug-referee';
+import { useFlightClock } from '~/utils/use-flight-clock';
+import { useMedia } from '~/utils/use-media';
+
+export const TUG_MS = 4000; // one tug, from Go to the verdict
+const QUICK_TUG_MS = 1200; // with reduced motion
+
+const CALLS = Object.keys(BOND_NAMES) as BondType[];
+
+function BroPicker({
+  side,
+  bro,
+  onPick,
+}: {
+  side: 'Left' | 'Right';
+  bro: Bro;
+  onPick: (symbol: string) => void;
+}) {
+  return (
+    <Dropdown
+      label={`${bro.name} (${bro.symbol})`}
+      ariaLabel={`${side} bro: ${bro.name}`}
+      readable
+      inline
+    >
+      {BROS.map((b) => (
+        <DropdownItem
+          key={b.symbol}
+          selected={b === bro}
+          onSelect={() => onPick(b.symbol)}
+        >
+          {`${b.name} (${b.symbol}) · ${b.en}`}
+        </DropdownItem>
+      ))}
+    </Dropdown>
+  );
+}
+
+/** What each bro says once the rope settles */
+function Script({
+  left,
+  right,
+  seed,
+}: {
+  left: Bro;
+  right: Bro;
+  seed: number;
+}) {
+  const { winner, loser } = outcome(left.symbol, right.symbol);
+  const type = bondType(left.symbol, right.symbol);
+  if (!winner || !loser) {
+    const l = lineFor(DRAW_LINES, seed);
+    return (
+      <dl className="flex flex-col gap-1 text-sm">
+        <Line who={left.name} said={l.left} />
+        <Line who={right.name} said={l.right} />
+      </dl>
+    );
+  }
+  const w = broBySymbol(winner);
+  const lo = broBySymbol(loser);
+  const l = lineFor(type === 'ionic' ? IONIC_LINES : POLAR_LINES, seed);
+  return (
+    <dl className="flex flex-col gap-1 text-sm">
+      <Line
+        who={w.name}
+        said={winner === 'F' ? lineFor(FLUORINE_WINS, seed) : l.winner}
+      />
+      <Line who={lo.name} said={l.loser} />
+      {l.after && <Line who={lo.name} said={l.after} />}
+    </dl>
+  );
+}
+
+function Line({ who, said }: { who: string; said: string }) {
+  return (
+    <div className="flex gap-2">
+      <dt className="font-semibold">{who}:</dt>
+      <dd>{said}</dd>
+    </div>
+  );
+}
+
+/** Mr. G's calls as referee, typed out as he says them */
+function Referee({ lines }: { lines: Call[] }) {
+  return (
+    <section
+      aria-label="Mr. G, the referee"
+      className="bg-primary-700 p-3 font-pixel"
+    >
+      <div role="status" className="flex flex-col gap-1.5">
+        {lines.map((l) => (
+          <p
+            key={l.text}
+            className={l.right ? 'font-semibold text-green-300' : undefined}
+          >
+            <Said>{l.text}</Said>
+          </p>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function TugOfBonds() {
+  useMusic('tug', false, ARRIVE_PAUSE);
+  const [left, setLeft] = useState(broBySymbol('Na'));
+  const [right, setRight] = useState(broBySymbol('F'));
+  const [call, setCall] = useState<BondType | null>(null);
+  const [run, setRun] = useState(0); // counts tugs, so each runs its own clock
+  const [phase, setPhase] = useState<'ready' | 'tugging' | 'done'>('ready');
+  const [seed, setSeed] = useState(0);
+
+  const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
+  const playTreasure = useTreasureSound();
+  const playMiss = useMissSound();
+  const t = useFlightClock(
+    phase === 'ready' ? null : `tug-${run}`,
+    reducedMotion ? QUICK_TUG_MS : TUG_MS,
+    () => {
+      setPhase('done');
+      if (call && rightCalls(left.symbol, right.symbol).includes(call))
+        playTreasure();
+      else playMiss();
+    },
+  );
+
+  const reset = () => {
+    setPhase('ready');
+    setCall(null);
+  };
+  const pick = (side: 'left' | 'right') => (symbol: string) => {
+    (side === 'left' ? setLeft : setRight)(broBySymbol(symbol));
+    reset();
+  };
+  const go = () => {
+    setSeed(Math.floor(Math.random() * 1000));
+    setRun((r) => r + 1);
+    setPhase('tugging');
+  };
+
+  const [a, b] = [left.symbol, right.symbol];
+  const allowed = canTug(a, b);
+  const scene = tugScene(
+    a,
+    b,
+    phase === 'ready' ? 0 : phase === 'done' ? 1 : t,
+  );
+  const { winner, loser } = outcome(a, b);
+  const crownOf = (s: string): Crown =>
+    phase !== 'done'
+      ? null
+      : s === winner
+        ? s === 'F'
+          ? 'Super Chad'
+          : 'Chad'
+        : s === loser
+          ? 'Beta'
+          : null;
+  const label =
+    phase === 'ready'
+      ? `${left.name} and ${right.name} line up on either side of the rope, a shared pair of electrons in the middle.`
+      : phase === 'tugging'
+        ? `${left.name} and ${right.name} tug on the rope.`
+        : bondType(a, b) === 'ionic'
+          ? `${broBySymbol(winner!).name} walks off with the pair, and ${broBySymbol(loser!).name} lets go.`
+          : winner
+            ? `The pair leans toward ${broBySymbol(winner).name}.`
+            : 'The pair stays in the middle.';
+
+  return (
+    <Container
+      game
+      header="Tug of Bonds"
+      description="Pick two atoms and call the bond. Their arms are their electronegativity: watch where the shared pair ends up."
+      backHref="/"
+      sources={[
+        ELECTRONEGATIVITY_SOURCE,
+        ...BOND_TYPE_SOURCES,
+        IONIC_LINES_SOURCE,
+      ]}
+    >
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <BroPicker side="Left" bro={left} onPick={pick('left')} />
+          <span className="font-pixel">vs</span>
+          <BroPicker side="Right" bro={right} onPick={pick('right')} />
+        </div>
+
+        <Stage label="The tug of war">
+          <TugScene
+            left={left}
+            right={right}
+            scene={scene}
+            pulling={phase === 'tugging'}
+            crowns={[crownOf(a), crownOf(b)]}
+            label={label}
+            refereeFrame={phase === 'tugging' ? 'idle' : 'talk'}
+          />
+          <Referee lines={refereeSays(left, right, phase, call)} />
+          {phase === 'done' && call && (
+            <Script left={left} right={right} seed={seed} />
+          )}
+        </Stage>
+
+        {phase === 'done' ? (
+          <div className="font-pixel">
+            <Button pressed onClick={reset}>
+              Rematch
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <p className="text-sm">Call it before the tug:</p>
+            <div
+              role="group"
+              aria-label="Your call"
+              className="flex flex-wrap gap-2 font-pixel"
+            >
+              {CALLS.map((c) => (
+                <Button
+                  key={c}
+                  pressed={call === c}
+                  disabled={phase === 'tugging'}
+                  onClick={() => setCall(c)}
+                >
+                  {BOND_NAMES[c]}
+                </Button>
+              ))}
+              <Button
+                disabled={!call || !allowed || phase === 'tugging'}
+                onClick={go}
+              >
+                Go!
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </Container>
+  );
+}

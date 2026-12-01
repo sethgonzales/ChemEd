@@ -54,16 +54,21 @@ export default function PixelArt({
       className={className}
       {...rest}
     >
-      {runs(rows, palette).map((r) => (
-        <rect
-          key={`${r.x}-${r.y}`}
-          x={r.x}
-          y={r.y}
-          width={r.width}
-          height={1}
-          fill={r.fill}
-        />
-      ))}
+      <PixelRuns rows={rows} palette={palette} />
     </svg>
   );
+}
+
+/** A pixel map's rectangles, one art pixel per unit, for drawing inside an SVG */
+export function PixelRuns({ rows, palette }: Pick<Props, 'rows' | 'palette'>) {
+  return runs(rows, palette).map((r) => (
+    <rect
+      key={`${r.x}-${r.y}`}
+      x={r.x}
+      y={r.y}
+      width={r.width}
+      height={1}
+      fill={r.fill}
+    />
+  ));
 }

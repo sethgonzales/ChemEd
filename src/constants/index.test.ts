@@ -41,6 +41,7 @@ describe('GAMES', () => {
     expect(GAMES.map((g) => [g.title, g.ready])).toEqual([
       ['Dungeon Quest', true],
       ['Balloon Riser', true],
+      ['Tug of Bonds', true],
     ]);
   });
 

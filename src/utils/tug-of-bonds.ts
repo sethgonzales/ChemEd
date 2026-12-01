@@ -1,0 +1,122 @@
+// Tug of Bonds: two atoms tug on a shared pair of electrons, each pulling with
+// its electronegativity. Pure functions, so a tug can be stepped and tested.
+
+import { broBySymbol } from '~/constants/bros';
+import { ELECTRONEGATIVITY } from '~/constants/electronegativity';
+import type { SourceId } from '~/constants/sources';
+
+// OpenStax Chemistry 2e, Figure 7.8: a general guide, not a sharp line; and
+// section 2.6 for the metal + nonmetal exceptions
+export const BOND_TYPE_SOURCES: SourceId[] = ['openstaxBonds', 'openstaxIons'];
+export const NONPOLAR_BELOW = 0.4; // ΔEN, Pauling
+export const IONIC_ABOVE = 1.8; // ΔEN, Pauling
+
+export type BondType = 'nonpolar' | 'polar' | 'ionic';
+
+export const BOND_NAMES: Record<BondType, string> = {
+  nonpolar: 'Nonpolar covalent',
+  polar: 'Polar covalent',
+  ionic: 'Ionic',
+};
+
+// The tug's timeline, as fractions of the whole tug
+export const STEAL_AT = 0.6; // the struggle ends: a steal, or the rope holds
+const TUGS = 3; // back-and-forth heaves in the struggle
+const WOBBLE = 0.25; // how far a heave swings the pair (lean units)
+const WALK_OFF = 2; // where a thief ends up with the pair (lean units)
+const STUMBLE = 0.4; // how far the robbed bro staggers back (lean units)
+const HAIR = 0.05; // the most a nonpolar pair leans (lean units)
+
+// Arms, in art pixels thick: the weakest puller's to the strongest's
+const ARM_MIN = 1;
+const ARM_MAX = 6;
+const EN_LOWEST = 0.79; // Cs, the least electronegative with a Pauling value
+const EN_HIGHEST = 3.98; // F
+
+/** The electronegativity difference, to the two places the values are given */
+export const deltaEN = (a: string, b: string) =>
+  Math.round(Math.abs(ELECTRONEGATIVITY[a] - ELECTRONEGATIVITY[b]) * 100) / 100;
+
+export function bondType(a: string, b: string): BondType {
+  const d = deltaEN(a, b);
+  if (d < NONPOLAR_BELOW) return 'nonpolar';
+  return d > IONIC_ABOVE ? 'ionic' : 'polar';
+}
+
+/** Who gets more of the pair: nobody, in a nonpolar bond */
+export function outcome(a: string, b: string) {
+  if (bondType(a, b) === 'nonpolar') return { winner: null, loser: null };
+  const aWins = ELECTRONEGATIVITY[a] > ELECTRONEGATIVITY[b];
+  return aWins ? { winner: a, loser: b } : { winner: b, loser: a };
+}
+
+/**
+ * How far a shared pair leans (0 to 1) for a ΔEN. It grows with ΔEN all the
+ * way, but the nonpolar range only twitches it a hair, so a bond the
+ * convention calls nonpolar reads as the draw it's called.
+ */
+function shareLean(d: number) {
+  if (d < NONPOLAR_BELOW) return (d / NONPOLAR_BELOW) * HAIR;
+  return (
+    HAIR + ((d - NONPOLAR_BELOW) / (IONIC_ABOVE - NONPOLAR_BELOW)) * (1 - HAIR)
+  );
+}
+
+const ease = (u: number) => u * u * (3 - 2 * u); // smoothstep
+const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
+
+/**
+ * The tug at time t (0 to 1). Positions are in lean units from the middle,
+ * positive toward the right-hand bro (b): a shared pair leans at most 1,
+ * where a bond's ΔEN reaches the ionic line, and only a stolen pair goes past.
+ */
+export function tugScene(a: string, b: string, t: number) {
+  const toward = Math.sign(ELECTRONEGATIVITY[b] - ELECTRONEGATIVITY[a]);
+  const ionic = bondType(a, b) === 'ionic';
+  const lean = ionic ? toward : toward * shareLean(deltaEN(a, b));
+
+  const u = clamp01(t / STEAL_AT);
+  const heave = WOBBLE * Math.sin(2 * Math.PI * TUGS * u) * (1 - u);
+  const struggle = lean * ease(u) + heave;
+  if (t < STEAL_AT || !ionic)
+    return { pair: struggle, left: struggle, right: struggle, letGo: false };
+
+  // the loser lets go: the winner walks off with the pair, the loser staggers
+  const v = ease(clamp01((t - STEAL_AT) / (1 - STEAL_AT)));
+  const pair = toward * (1 + (WALK_OFF - 1) * v);
+  const robbed = toward * (1 - STUMBLE * v);
+  return toward > 0
+    ? { pair, left: robbed, right: pair, letGo: true }
+    : { pair, left: pair, right: robbed, letGo: true };
+}
+
+/** How thick a bro's arms are, in art pixels: electronegativity is muscle */
+export const armWidth = (en: number) =>
+  ARM_MIN +
+  Math.round(
+    clamp01((en - EN_LOWEST) / (EN_HIGHEST - EN_LOWEST)) * (ARM_MAX - ARM_MIN),
+  );
+
+const isMetal = (s: string) => broBySymbol(s)?.metal ?? false;
+
+/** Two metals don't tug over one pair: they bond metallically */
+export const canTug = (a: string, b: string) => !(isMetal(a) && isMetal(b));
+
+// OpenStax 2.6: aluminum chloride, AlCl₃, is not ionic
+const NOT_IONIC = ['Al-Cl', 'Cl-Al'];
+
+/**
+ * Where ΔEN alone misleads. OpenStax (7.2) says a metal and a nonmetal are
+ * often ionic even under the line (MnI₂, ΔEN 1.0, is ionic), though not
+ * always (2.6: AlCl₃ isn't).
+ */
+export function exception(a: string, b: string) {
+  if (isMetal(a) === isMetal(b) || bondType(a, b) === 'ionic') return null;
+  return NOT_IONIC.includes(`${a}-${b}`) ? 'not ionic' : 'usually ionic';
+}
+
+/** The calls that count as right: ΔEN's, and ionic where that's usual */
+export const rightCalls = (a: string, b: string): BondType[] =>
+  exception(a, b) === 'usually ionic'
+    ? [bondType(a, b), 'ionic']
+    : [bondType(a, b)];

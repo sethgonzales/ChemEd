@@ -22,6 +22,8 @@ import { PERIODIC_LEVELS, periodicQuestion } from '~/utils/quest-periodic';
 import { REACTION_LEVELS, reactionQuestion } from '~/utils/quest-reactions';
 import { STATES_LEVELS, statesQuestion } from '~/utils/quest-states';
 import { TITRATION_LEVELS, titrationQuestion } from '~/utils/quest-titrations';
+import { TUG_LEVELS, tugQuestion } from '~/utils/quest-tug';
+import { BOND_TYPE_SOURCES } from '~/utils/tug-of-bonds';
 
 export interface QuestionSource {
   levels: Record<Course, [number, number]>; // easiest and hardest level asked
@@ -88,5 +90,10 @@ export const QUESTION_SOURCES: Record<string, QuestionSource> = {
     question: gasQuestion,
     // R and the atmosphere, 0 °C in kelvin, and mmHg to the atmosphere
     sources: ['codata', 'siBrochure', 'torr'],
+  },
+  '/tug-of-bonds': {
+    levels: TUG_LEVELS,
+    question: tugQuestion,
+    sources: [ELECTRONEGATIVITY_SOURCE, ...BOND_TYPE_SOURCES],
   },
 };

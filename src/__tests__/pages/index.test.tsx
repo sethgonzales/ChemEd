@@ -36,6 +36,12 @@ describe('Home page', () => {
     expect(push).toHaveBeenCalledWith('/balloon-riser');
   });
 
+  it('opens Tug of Bonds’ door', async () => {
+    render(<Home />);
+    await userEvent.click(screen.getByRole('button', { name: 'Tug of Bonds' }));
+    expect(push).toHaveBeenCalledWith('/tug-of-bonds');
+  });
+
   it('shows a card for every simulation', () => {
     render(<Home />);
     for (const { title, ready } of SIMULATIONS) {

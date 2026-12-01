@@ -96,6 +96,16 @@ describe('the soundtrack', () => {
     expect(balloon.voices.some((v) => v.instrument === 'pad')).toBe(false);
   });
 
+  it('pumps Tug of Bonds up like a gym: quick, with a kick on every beat', () => {
+    const tug = THEMES.tug;
+    expect(tug.bpm).toBeGreaterThanOrEqual(126);
+    const kick = parseVoice(
+      tug.voices.find((v) => v.instrument === 'kick')!.notes,
+    );
+    for (let beat = 0; beat < trackBeats(tug); beat++)
+      expect(kick.some((e) => e.beat === beat)).toBe(true);
+  });
+
   it('falls back to the dungeon theme for a place without one', () => {
     expect(themeFor('nowhere')).toBe(THEMES.dungeon);
     expect(themeFor('states')).toBe(THEMES.states);

@@ -1,0 +1,243 @@
+import { PixelRuns } from '~/components/pixel-art';
+import type { Bro } from '~/constants/bros';
+import {
+  PALETTE,
+  SPRITE_HEIGHT as MR_G_HEIGHT,
+  SPRITE_WIDTH as MR_G_WIDTH,
+  spriteRows,
+  type Frame,
+} from '~/constants/mr-g-sprite';
+import { REFEREE_PALETTE, refereeOutfit } from '~/constants/referee-outfit';
+import {
+  broSprite,
+  HAND,
+  SPRITE_HEIGHT,
+  SPRITE_WIDTH,
+  TILE,
+} from '~/utils/bro-sprite';
+import { PIXEL } from '~/utils/pixel';
+import type { tugScene } from '~/utils/tug-of-bonds';
+
+// The scene is drawn in art pixels and scaled to fit, so it's the same picture
+// on a phone as on a desktop and nobody walks out of it.
+const WIDTH = 140; // art px
+const HEIGHT = 60; // art px
+const MIDDLE = WIDTH / 2;
+const GROUND = 56; // y of the ground's surface
+const LEAN = 13; // art px per lean unit
+const ROPE_HALF = 18; // art px from the pair to each fist
+const PULL_TILT = 8; // degrees a bro leans back while pulling
+const FALL_TILT = 22; // degrees the robbed bro staggers back
+const BRO_TOP = GROUND - SPRITE_HEIGHT;
+const ROPE_Y = BRO_TOP + HAND.y + 0.5; // through the middle of the fists
+
+// Mr. G on a referee's stand, high enough that the rope passes under him
+const MR_G_SCALE = 0.8;
+const STAND_TOP = ROPE_Y - 5;
+const STAND_HALF = 9;
+
+const LABEL_HALF = 22; // art px, half the widest crown label ("Super Chad")
+
+const CROWN = {
+  rows: ['Y..Y..Y', 'YY.Y.YY', 'YYYYYYY', 'YyYyYyY'],
+  palette: { Y: '#facc15', y: '#ca8a04' },
+};
+
+export type Crown = 'Super Chad' | 'Chad' | 'Beta' | null;
+
+function TuggingBro({
+  bro,
+  side,
+  at,
+  tilt,
+  crown,
+}: {
+  bro: Bro;
+  side: 'left' | 'right';
+  at: number; // lean units
+  tilt: number; // degrees, leaning back away from the rope
+  crown: Crown;
+}) {
+  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left');
+  // each bro's fist sits a rope's half-length out from where they're pulled to
+  const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
+  const x = side === 'left' ? fist - SPRITE_WIDTH : fist;
+  const tileX =
+    x + (side === 'left' ? TILE.x : SPRITE_WIDTH - TILE.x - TILE.width);
+  const rotate = side === 'left' ? -tilt : tilt;
+  return (
+    <g transform={`rotate(${rotate} ${x + SPRITE_WIDTH / 2} ${GROUND})`}>
+      <g transform={`translate(${x} ${BRO_TOP})`}>
+        <PixelRuns rows={sprite.rows} palette={sprite.palette} />
+      </g>
+      <text
+        x={tileX + TILE.width / 2}
+        y={BRO_TOP + TILE.height - 2}
+        textAnchor="middle"
+        fontSize={6}
+        className="font-pixel"
+        fill="#111827"
+      >
+        {bro.symbol}
+      </text>
+      {crown && (
+        <>
+          {crown !== 'Beta' && (
+            <g transform={`translate(${tileX + 2.5} ${BRO_TOP - 5})`}>
+              <PixelRuns {...CROWN} />
+            </g>
+          )}
+          <text
+            // kept inside the scene when its bro has walked to the edge
+            x={Math.min(
+              Math.max(tileX + TILE.width / 2, LABEL_HALF),
+              WIDTH - LABEL_HALF,
+            )}
+            y={BRO_TOP - (crown === 'Beta' ? 2 : 7)}
+            textAnchor="middle"
+            fontSize={4.5}
+            className={
+              crown === 'Beta'
+                ? 'font-pixel fill-white/70'
+                : 'font-pixel fill-secondary-500'
+            }
+          >
+            {crown}
+          </text>
+        </>
+      )}
+    </g>
+  );
+}
+
+/** Mr. G on his stand above the middle line */
+function Referee({ frame }: { frame: Frame }) {
+  const w = MR_G_WIDTH * MR_G_SCALE;
+  const h = MR_G_HEIGHT * MR_G_SCALE;
+  return (
+    <>
+      {/* the stand: a platform on two legs */}
+      <g className="fill-amber-900">
+        <rect
+          x={MIDDLE - STAND_HALF}
+          y={STAND_TOP}
+          width={2 * STAND_HALF}
+          height={2}
+        />
+        {[-STAND_HALF + 1, STAND_HALF - 2].map((dx) => (
+          <rect
+            key={dx}
+            x={MIDDLE + dx}
+            y={STAND_TOP + 2}
+            width={1}
+            height={GROUND - STAND_TOP - 2}
+          />
+        ))}
+      </g>
+      <g role="img" aria-label="Mr. G, in a referee’s shirt">
+        <svg
+          x={MIDDLE - w / 2}
+          y={STAND_TOP - h}
+          width={w}
+          height={h}
+          viewBox={`0 0 ${MR_G_WIDTH} ${MR_G_HEIGHT}`}
+        >
+          <PixelRuns
+            rows={refereeOutfit(spriteRows(frame, false))}
+            palette={{ ...PALETTE, ...REFEREE_PALETTE }}
+          />
+        </svg>
+      </g>
+    </>
+  );
+}
+
+interface Props {
+  left: Bro;
+  right: Bro;
+  scene: ReturnType<typeof tugScene>;
+  pulling: boolean; // the bros lean back into it
+  crowns: [Crown, Crown];
+  label: string; // what's happening, for screen readers
+  refereeFrame: Frame; // Mr. G, talking or not
+}
+
+/** Two bros, a rope and the pair of electrons they tug on, Mr. G refereeing */
+export default function TugScene({
+  left,
+  right,
+  scene,
+  pulling,
+  crowns,
+  label,
+  refereeFrame,
+}: Props) {
+  const tiltOf = (side: 'left' | 'right') => {
+    const lostIt =
+      scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
+    if (lostIt) return FALL_TILT;
+    return pulling || scene.letGo ? PULL_TILT : 0;
+  };
+  const pairAt = MIDDLE + scene.pair * LEAN;
+  return (
+    <svg
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      shapeRendering="crispEdges"
+      className="mx-auto block w-full"
+      style={{ maxWidth: WIDTH * PIXEL }}
+    >
+      <rect
+        x={0}
+        y={GROUND}
+        width={WIDTH}
+        height={HEIGHT - GROUND}
+        className="fill-primary-800"
+      />
+      {/* the middle line, where an equal share sits */}
+      <line
+        x1={MIDDLE}
+        x2={MIDDLE}
+        y1={STAND_TOP + 2}
+        y2={GROUND}
+        strokeWidth={0.5}
+        strokeDasharray="1.5 1.5"
+        className="stroke-white/40"
+      />
+      <Referee frame={refereeFrame} />
+      <g role="img" aria-label={label}>
+        <TuggingBro
+          bro={left}
+          side="left"
+          at={scene.left}
+          tilt={tiltOf('left')}
+          crown={crowns[0]}
+        />
+        <TuggingBro
+          bro={right}
+          side="right"
+          at={scene.right}
+          tilt={tiltOf('right')}
+          crown={crowns[1]}
+        />
+        {/* the rope, and the shared pair of electrons at its middle */}
+        <rect
+          x={pairAt - ROPE_HALF}
+          y={ROPE_Y - 0.5}
+          width={2 * ROPE_HALF}
+          height={1}
+          className="fill-amber-700"
+        />
+        {[-3, 1].map((dx) => (
+          <rect
+            key={dx}
+            x={pairAt + dx}
+            y={ROPE_Y - 1}
+            width={2}
+            height={2}
+            className="fill-secondary-500"
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}

@@ -1,5 +1,5 @@
 import { SIMULATIONS } from './index';
-import { GENERAL_TIPS, PAGE_TIPS, WET_LABS } from './guide-tips';
+import { GENERAL_TIPS, IN_GAME_PAGES, PAGE_TIPS, WET_LABS } from './guide-tips';
 
 const PAGES = [
   '/',
@@ -25,6 +25,11 @@ describe('Mr. G page tips', () => {
 
   it('has general tips for pages without their own', () => {
     expect(GENERAL_TIPS.length).toBeGreaterThan(0);
+  });
+
+  it('leaves the corner empty in Tug of Bonds, where he’s the referee', () => {
+    expect(IN_GAME_PAGES).toContain('/tug-of-bonds');
+    expect(PAGE_TIPS['/tug-of-bonds']).toBeUndefined();
   });
 
   it('teaches the reaction types and how to predict them', () => {

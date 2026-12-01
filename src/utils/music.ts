@@ -442,6 +442,44 @@ const WRITTEN: Record<string, Track> = {
     ],
   },
 
+  // Tug of Bonds: E minor at gym tempo, a kick on every beat, driving bass
+  // eighths and a stabbing riff, like a workout playlist
+  tug: {
+    bpm: 132,
+    key: { tonic: 'E', scale: MINOR_LEADING },
+    voices: [
+      { instrument: 'kick', volume: 0.08, notes: repeat('E2:1', 32) },
+      {
+        instrument: 'bass',
+        volume: 0.07,
+        notes: bars(
+          even('E2 E2 E2 E2 E2 E2 G2 A2'),
+          even('E2 E2 E2 E2 E2 E2 D2 B1'),
+          even('C2 C2 C2 C2 C2 C2 D2 D2'),
+          even('B1 B1 B1 B1 B1 B1 D2 D#2'),
+          even('E2 E2 E2 E2 E2 E2 G2 A2'),
+          even('E2 E2 E2 E2 E2 E2 D2 B1'),
+          even('C2 C2 C2 C2 D2 D2 D2 D2'),
+          even('B1 B1 B1 B1 B1 B1 B1 B1'),
+        ),
+      },
+      {
+        instrument: 'lead',
+        volume: 0.03,
+        notes: bars(
+          'E4:0.5 -:0.5 E4:0.5 G4:0.5 -:0.5 A4:1 -:0.5',
+          'B4:0.5 -:0.5 A4:0.5 G4:0.5 E4:2',
+          'E4:0.5 -:0.5 E4:0.5 G4:0.5 -:0.5 A4:1 -:0.5',
+          'B4:0.5 D5:0.5 B4:0.5 A4:0.5 B4:2',
+          'E4:0.5 -:0.5 E4:0.5 G4:0.5 -:0.5 A4:1 -:0.5',
+          'B4:0.5 -:0.5 A4:0.5 G4:0.5 E4:2',
+          'C5:1 B4:1 A4:1 G4:1',
+          'F#4:1 G4:1 F#4:1 D#4:1',
+        ),
+      },
+    ],
+  },
+
   // Balloon Riser: F major, bouncy and carefree, like waiting on the launch
   // field: an oom-pah bass and plucked chords under a skipping tune
   balloon: {

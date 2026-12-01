@@ -1,0 +1,149 @@
+import { BROS } from '~/constants/bros';
+import {
+  armWidth,
+  bondType,
+  canTug,
+  deltaEN,
+  exception,
+  rightCalls,
+  outcome,
+  tugScene,
+  STEAL_AT,
+} from './tug-of-bonds';
+
+const T = Array.from({ length: 201 }, (_, i) => i / 200);
+
+describe('bond type from the electronegativity difference', () => {
+  it('works out ΔEN from the Pauling values, to two places', () => {
+    expect(deltaEN('Na', 'F')).toBe(3.05);
+    expect(deltaEN('F', 'Na')).toBe(3.05);
+    expect(deltaEN('C', 'H')).toBe(0.35);
+    expect(deltaEN('Cl', 'Cl')).toBe(0);
+  });
+
+  it('calls a small difference nonpolar, a middling one polar, a big one ionic', () => {
+    expect(bondType('C', 'H')).toBe('nonpolar');
+    expect(bondType('Cl', 'Cl')).toBe('nonpolar');
+    expect(bondType('O', 'H')).toBe('polar');
+    expect(bondType('F', 'O')).toBe('polar');
+    expect(bondType('Na', 'F')).toBe('ionic');
+    expect(bondType('K', 'Cl')).toBe('ionic');
+  });
+
+  it('keeps H–F polar: 1.78 is just under the ionic line', () => {
+    expect(deltaEN('H', 'F')).toBe(1.78);
+    expect(bondType('H', 'F')).toBe('polar');
+  });
+});
+
+describe('where the ΔEN guide falls short', () => {
+  it('has no tug between two metals', () => {
+    expect(canTug('Na', 'K')).toBe(false);
+    expect(canTug('Na', 'F')).toBe(true);
+    expect(canTug('Cl', 'Cl')).toBe(true);
+  });
+
+  it('flags a metal and a nonmetal under the ionic line, usually ionic all the same', () => {
+    expect(exception('Na', 'H')).toBe('usually ionic');
+    expect(exception('I', 'Mg')).toBe('usually ionic');
+    expect(rightCalls('Na', 'H')).toEqual(['polar', 'ionic']);
+  });
+
+  it('keeps aluminium chloride polar: it isn’t ionic', () => {
+    expect(exception('Al', 'Cl')).toBe('not ionic');
+    expect(rightCalls('Al', 'Cl')).toEqual(['polar']);
+  });
+
+  it('has nothing to flag in a clear-cut bond', () => {
+    for (const [a, b] of [
+      ['Na', 'F'],
+      ['O', 'H'],
+      ['C', 'H'],
+    ]) {
+      expect(exception(a, b)).toBeNull();
+      expect(rightCalls(a, b)).toEqual([bondType(a, b)]);
+    }
+  });
+});
+
+describe('the outcome', () => {
+  it('crowns the stronger puller in a steal', () => {
+    expect(outcome('Na', 'F')).toEqual({ winner: 'F', loser: 'Na' });
+    expect(outcome('F', 'Na')).toEqual({ winner: 'F', loser: 'Na' });
+  });
+
+  it('crowns the stronger puller of a polar bond too', () => {
+    expect(outcome('O', 'F')).toEqual({ winner: 'F', loser: 'O' });
+  });
+
+  it('calls a nonpolar bond a draw', () => {
+    expect(outcome('C', 'H')).toEqual({ winner: null, loser: null });
+  });
+});
+
+describe('the tug', () => {
+  const final = (a: string, b: string) => tugScene(a, b, 1).pair;
+
+  it('starts with the pair in the middle', () => {
+    expect(tugScene('Na', 'F', 0).pair).toBeCloseTo(0);
+  });
+
+  it('pulls back and forth before it settles', () => {
+    const pairs = T.filter((t) => t < STEAL_AT).map(
+      (t) => tugScene('O', 'F', t).pair,
+    );
+    let turns = 0;
+    for (let i = 2; i < pairs.length; i++)
+      if (
+        Math.sign(pairs[i] - pairs[i - 1]) !==
+        Math.sign(pairs[i - 1] - pairs[i - 2])
+      )
+        turns++;
+    expect(turns).toBeGreaterThanOrEqual(3);
+  });
+
+  it('leaves a nonpolar pair almost in the middle', () => {
+    expect(Math.abs(final('C', 'H'))).toBeLessThan(0.05);
+    expect(final('Cl', 'Cl')).toBeCloseTo(0);
+  });
+
+  it('leans a polar pair toward the more electronegative atom, more for a bigger difference', () => {
+    expect(final('O', 'F')).toBeGreaterThan(0); // toward F, on the right
+    expect(final('F', 'O')).toBeLessThan(0);
+    expect(final('H', 'F')).toBeGreaterThan(final('O', 'F'));
+    expect(final('H', 'F')).toBeLessThan(1);
+  });
+
+  it('keeps both bros on a covalent rope', () => {
+    for (const t of T) expect(tugScene('H', 'F', t).letGo).toBe(false);
+  });
+
+  it('has the loser let go in a steal, and the winner walk off with the pair', () => {
+    expect(tugScene('Na', 'F', STEAL_AT / 2).letGo).toBe(false);
+    const end = tugScene('Na', 'F', 1);
+    expect(end.letGo).toBe(true);
+    expect(end.pair).toBeGreaterThan(1); // past where any shared pair sits
+    expect(end.right).toBeGreaterThan(1); // F walks off right
+    expect(tugScene('F', 'Na', 1).pair).toBeLessThan(-1); // or left
+  });
+
+  it('moves the bros with the rope until a steal', () => {
+    const s = tugScene('O', 'F', 1);
+    expect(s.left).toBeCloseTo(s.pair);
+    expect(s.right).toBeCloseTo(s.pair);
+  });
+});
+
+describe('arms', () => {
+  it('grow with electronegativity, from skinny sodium to fluorine’s biggest', () => {
+    const widths = [...BROS]
+      .sort((a, b) => a.en - b.en)
+      .map((b) => armWidth(b.en));
+    for (let i = 1; i < widths.length; i++)
+      expect(widths[i]).toBeGreaterThanOrEqual(widths[i - 1]);
+    expect(armWidth(0.93)).toBeLessThan(armWidth(3.98));
+    const fluorine = armWidth(3.98);
+    expect(BROS.every((b) => armWidth(b.en) <= fluorine)).toBe(true);
+    expect(BROS.filter((b) => armWidth(b.en) === fluorine)).toHaveLength(1);
+  });
+});
