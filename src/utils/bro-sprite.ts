@@ -97,6 +97,8 @@ function armMap(bro: Bro, joints: typeof FRONT) {
   const height = BODY * FINE;
   const r = armWidth(bro.en) / 2;
   const strength = armStrength(bro.en);
+  // extra bulk that only the very strongest get: the super chad stands out
+  const peak = strength ** 3;
   const [s, e, f] = [joints.shoulder, joints.elbow, joints.fist].map(fine);
 
   // the bicep and the forearm's swell sit on the inside of the bend
@@ -109,7 +111,7 @@ function armMap(bro: Bro, joints: typeof FRONT) {
     ];
   };
   const upperLength = Math.hypot(e[0] - s[0], e[1] - s[1]);
-  const bicep = inside(s, e, r * 0.45);
+  const bicep = inside(s, e, r * (0.45 + 0.2 * peak));
   const swell = inside(e, f, -r * 0.2);
   const fist = Math.max(4, r * 0.7 + 2.5);
 
@@ -118,10 +120,17 @@ function armMap(bro: Bro, joints: typeof FRONT) {
   );
   const isArm = (p: Point) =>
     Math.hypot(p[0] - s[0], p[1] - s[1]) <= r * 1.05 || // the shoulder
-    inLimb(p, s, e, r * 1.05, r * 0.75) ||
-    inOval(p, bicep, s, e, upperLength * 0.3, r * (0.45 + 0.3 * strength)) ||
+    inLimb(p, s, e, r * (1.05 + 0.2 * peak), r * 0.75) ||
+    inOval(
+      p,
+      bicep,
+      s,
+      e,
+      upperLength * 0.3,
+      r * (0.45 + 0.3 * strength + 0.6 * peak),
+    ) ||
     inLimb(p, e, f, r * 0.75, r * 0.6) ||
-    inOval(p, swell, e, f, upperLength * 0.25, r * 0.75);
+    inOval(p, swell, e, f, upperLength * 0.25, r * (0.75 + 0.3 * peak));
   for (let y = 0; y < height; y++)
     for (let x = 0; x < width; x++) {
       const p: Point = [x + 0.5, y + 0.5];

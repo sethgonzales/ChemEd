@@ -61,6 +61,12 @@ describe('a bro’s sprite', () => {
     expect(muscle('O')).toBeLessThan(muscle('F'));
   });
 
+  it('makes fluorine, the super chad, clearly the most muscular: over three times sodium', () => {
+    const muscle = (s: string) => count(sprite(s).arms.front.rows, ARM);
+    expect(muscle('F')).toBeGreaterThan(muscle('Na') * 3);
+    expect(muscle('F')).toBeGreaterThan(muscle('O') * 1.25);
+  });
+
   it('keeps even fluorine’s arm strong, not monstrous: thinner than a third of the body', () => {
     for (const b of BROS) {
       const { rows } = broSprite(b, 'right').arms.front;
