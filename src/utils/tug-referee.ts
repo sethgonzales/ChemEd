@@ -50,7 +50,7 @@ export function refereeSays(
     polar: `${w} gets more of the pair, so it leans toward ${w}.`,
     ionic: `${w} walks off with the pair, and ${l} is left behind as a positive ion.`,
   }[type];
-  const flag = exception(a, b);
+  const ruling = exception(a, b);
   return [
     called
       ? { text: 'You called it!', right: true }
@@ -59,16 +59,16 @@ export function refereeSays(
       // larger minus smaller: the pixel font draws |…| bars like an I
       text: `${BOND_NAMES[type]}: ΔEN = ${Math.max(left.en, right.en)} − ${Math.min(left.en, right.en)} = ${deltaEN(a, b)}. ${what}`,
     },
-    ...(flag === 'usually ionic'
+    ...(ruling === 'metal and nonmetal'
       ? [
           {
-            text: 'My flag: by ΔEN this bond is polar, but a metal and a nonmetal are often ionic anyway, so ionic counts too.',
+            text: 'My ruling: ΔEN is under 1.8, but it’s a metal and a nonmetal, and that bond is ionic.',
           },
         ]
-      : flag === 'not ionic'
+      : ruling === 'not ionic'
         ? [
             {
-              text: 'My flag: a metal and a nonmetal, but aluminum chloride isn’t ionic. ΔEN gets this one right.',
+              text: 'My ruling: a metal and a nonmetal, but aluminum chloride isn’t ionic. ΔEN gets this one right.',
             },
           ]
         : []),

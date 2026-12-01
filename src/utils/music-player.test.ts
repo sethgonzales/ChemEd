@@ -103,6 +103,23 @@ describe('the music player', () => {
     expect(notesIn('finale')).toBeGreaterThan(notesIn(true));
   });
 
+  it('plays a guitar’s power chords: root and fifth together, distorted', () => {
+    playMusic('tug');
+    run(2);
+    expect(ctx.createWaveShaper).toHaveBeenCalled();
+    const hz = played();
+    const fifths = hz.filter((f) =>
+      hz.some((root) => Math.abs(f / root - 1.5) < 0.01),
+    );
+    expect(fifths.length).toBeGreaterThan(0);
+  });
+
+  it('plays a snare as a crack of noise', () => {
+    playMusic('tug');
+    run(2);
+    expect(ctx.createBufferSource).toHaveBeenCalled();
+  });
+
   it('gives slap bass and blips their wet, sliding pitch', () => {
     playMusic('reactions');
     run(2);

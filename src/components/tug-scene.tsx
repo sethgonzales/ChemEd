@@ -7,7 +7,12 @@ import {
   spriteRows,
   type Frame,
 } from '~/constants/mr-g-sprite';
-import { REFEREE_PALETTE, refereeOutfit } from '~/constants/referee-outfit';
+import {
+  FLAG_PAD,
+  raiseFlag,
+  REFEREE_PALETTE,
+  refereeOutfit,
+} from '~/constants/referee-outfit';
 import {
   ARM_SCALE,
   BACK_HAND,
@@ -34,10 +39,8 @@ const PULL_TILT = 8; // degrees a bro leans back while pulling
 const FALL_TILT = 22; // degrees the robbed bro staggers back
 const BRO_TOP = GROUND - SPRITE_HEIGHT;
 const ROPE_Y = BRO_TOP + HAND.y; // through the middle of the fists
-// how far a stolen rope's loose end droops, so even the whip's overshoot
-// (about 1.3 times this) stays above the sand
-const DROOP = (GROUND - 1 - ROPE_Y) / 1.3; // art px
-const REEL_IN = 0.35; // how much of the loose end the winner pulls in
+const SNAP_GAP = 6; // art px a snapped rope's ends spring apart
+const SNAP_DROP = 6; // art px its pieces fall as they fade
 
 // Mr. G on a referee's stand, high enough that the rope passes under him
 const MR_G_SCALE = 0.8;
@@ -133,8 +136,11 @@ function TuggingBro({
 }
 
 /** Mr. G on his stand above the middle line */
-function Referee({ frame }: { frame: Frame }) {
-  const w = MR_G_WIDTH * MR_G_SCALE;
+function Referee({ frame, flag }: { frame: Frame; flag: Flag }) {
+  const dressed = refereeOutfit(spriteRows(frame, false));
+  const rows = flag ? raiseFlag(dressed, flag.side) : dressed;
+  const pad = flag ? FLAG_PAD : 0;
+  const w = rows[0].length * MR_G_SCALE;
   const h = MR_G_HEIGHT * MR_G_SCALE;
   return (
     <>
@@ -166,23 +172,30 @@ function Referee({ frame }: { frame: Frame }) {
         height={2}
         fill="#dc2626"
       />
-      <g role="img" aria-label="Mr. G, in a referee’s shirt">
+      <g
+        role="img"
+        aria-label={
+          flag
+            ? `Mr. G, in a referee’s shirt, raising his flag for ${flag.winner}`
+            : 'Mr. G, in a referee’s shirt'
+        }
+      >
         <svg
           x={MIDDLE - w / 2}
           y={STAND_TOP - h}
           width={w}
           height={h}
-          viewBox={`0 0 ${MR_G_WIDTH} ${MR_G_HEIGHT}`}
+          viewBox={`0 0 ${MR_G_WIDTH + 2 * pad} ${MR_G_HEIGHT}`}
         >
-          <PixelRuns
-            rows={refereeOutfit(spriteRows(frame, false))}
-            palette={{ ...PALETTE, ...REFEREE_PALETTE }}
-          />
+          <PixelRuns rows={rows} palette={{ ...PALETTE, ...REFEREE_PALETTE }} />
         </svg>
       </g>
     </>
   );
 }
+
+// the winner Mr. G raises his flag for, on their side of the ring
+type Flag = { side: 'left' | 'right'; winner: string } | null;
 
 interface Props {
   left: Bro;
@@ -192,48 +205,30 @@ interface Props {
   crowns: [Crown, Crown];
   label: string; // what's happening, for screen readers
   refereeFrame: Frame; // Mr. G, talking or not
+  flag: Flag;
 }
 
 const ROPE_COLOR = '#7c3f12';
 
 /**
- * The rope: taut between both bros, or once it's stolen, taut to the winner
- * with the loose end whipping down and lying slack on the sand
+ * The rope: taut between both bros, or once it's stolen, snapped in two at
+ * the pair, its pieces dropping away as they fade (gone 0 to 1)
  */
-function Rope({
-  pairAt,
-  winner,
-  slack,
-}: {
-  pairAt: number;
-  winner: number; // -1 the left bro, 1 the right
-  slack: number;
-}) {
-  if (!slack)
-    return (
-      <rect
-        x={pairAt - ROPE_END}
-        y={ROPE_Y - 0.5}
-        width={2 * ROPE_END}
-        height={1}
-        fill={ROPE_COLOR}
-      />
-    );
-  const loose = Math.round(ROPE_END * (1 - REEL_IN * Math.min(1, slack)));
+function Rope({ pairAt, gone }: { pairAt: number; gone: number }) {
+  if (gone >= 1) return null;
+  const gap = gone * SNAP_GAP;
   return (
-    <g fill={ROPE_COLOR}>
-      <rect
-        x={winner > 0 ? pairAt : pairAt - ROPE_END}
-        y={ROPE_Y - 0.5}
-        width={ROPE_END}
-        height={1}
-      />
-      {Array.from({ length: loose }, (_, i) => (
+    <g
+      fill={ROPE_COLOR}
+      opacity={1 - gone}
+      transform={`translate(0 ${Math.round(gone * SNAP_DROP)})`}
+    >
+      {[-1, 1].map((side) => (
         <rect
-          key={i}
-          x={winner > 0 ? pairAt - i - 1 : pairAt + i}
-          y={ROPE_Y - 0.5 + Math.round(slack * DROOP * (i / loose) ** 2)}
-          width={1}
+          key={side}
+          x={side < 0 ? pairAt - ROPE_END - gap : pairAt + gap}
+          y={ROPE_Y - 0.5}
+          width={ROPE_END}
           height={1}
         />
       ))}
@@ -250,6 +245,7 @@ export default function TugScene({
   crowns,
   label,
   refereeFrame,
+  flag,
 }: Props) {
   const lostIt = (side: 'left' | 'right') =>
     scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
@@ -261,6 +257,11 @@ export default function TugScene({
   const poseOf = (side: 'left' | 'right') =>
     pulling && !lostIt(side) ? 'pull' : 'stand';
   const pairAt = MIDDLE + scene.pair * LEAN;
+  const winnerHand =
+    scene.pair > 0
+      ? MIDDLE + scene.right * LEAN + ROPE_HALF
+      : MIDDLE + scene.left * LEAN - ROPE_HALF;
+  const electronsAt = pairAt + (winnerHand - pairAt) * scene.held;
   return (
     <svg
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -279,14 +280,10 @@ export default function TugScene({
         strokeDasharray="1.5 1.5"
         stroke="#8a6a3a"
       />
-      <Referee frame={refereeFrame} />
+      <Referee frame={refereeFrame} flag={flag} />
       <g role="img" aria-label={label}>
         {/* the rope, behind the bros' fists, back to their back hands */}
-        <Rope
-          pairAt={pairAt}
-          winner={Math.sign(scene.pair)}
-          slack={scene.slack}
-        />
+        <Rope pairAt={pairAt} gone={scene.ropeGone} />
         <TuggingBro
           bro={left}
           side="left"
@@ -303,11 +300,12 @@ export default function TugScene({
           pose={poseOf('right')}
           crown={crowns[1]}
         />
-        {/* the shared pair of electrons at the rope's middle */}
+        {/* the pair of electrons at the rope's middle, or once it's stolen,
+            carried into the winner's hands: wholly theirs */}
         {[-3, 1].map((dx) => (
           <rect
             key={dx}
-            x={pairAt + dx}
+            x={electronsAt + dx}
             y={ROPE_Y - 1}
             width={2}
             height={2}

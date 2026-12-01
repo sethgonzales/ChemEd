@@ -114,16 +114,52 @@ describe('Tug of Bonds page', () => {
     expect(screen.getByText(/two metals/i)).toBeInTheDocument();
   });
 
-  it('raises the referee’s flag for a metal and a nonmetal under the line, and takes ionic as right', async () => {
+  it('calls any metal with a nonmetal ionic, even under the line: sodium and carbon', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Right', 'Carbon');
+    await tug(u, 'Ionic');
+    const verdict = screen.getByRole('status');
+    expect(verdict).toHaveTextContent(/^You called it!Ionic/);
+    expect(verdict).toHaveTextContent(/metal and a nonmetal/i);
+  });
+
+  it('marks a polar call on a metal and a nonmetal wrong', async () => {
     const u = user();
     render(<TugOfBonds />);
     await choose(u, 'Left', 'Sodium');
     await choose(u, 'Right', 'Hydrogen');
+    await tug(u, 'Polar covalent');
+    expect(screen.getByRole('status')).toHaveTextContent(/not quite/i);
+  });
+
+  it('lists the bros by name and symbol only, without their values', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await u.click(screen.getByRole('button', { name: /^Left bro/ }));
+    expect(
+      screen.getByRole('button', { name: 'Sodium (Na)' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/0\.93/)).not.toBeInTheDocument();
+  });
+
+  it('has Mr. G raise his flag for the winner, and keep it down for a draw', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    const flag = /raising his flag/i;
+    expect(screen.queryByRole('img', { name: flag })).not.toBeInTheDocument();
+    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Right', 'Fluorine');
     await tug(u, 'Ionic');
-    const verdict = screen.getByRole('status');
-    expect(verdict).toHaveTextContent('Polar covalent');
-    expect(verdict).toHaveTextContent(/called it/i);
-    expect(verdict).toHaveTextContent(/often ionic/i);
+    expect(
+      screen.getByRole('img', { name: /raising his flag for Fluorine/ }),
+    ).toBeInTheDocument();
+    await u.click(screen.getByRole('button', { name: 'Rematch' }));
+    await choose(u, 'Left', 'Carbon');
+    await choose(u, 'Right', 'Sulfur');
+    await tug(u, 'Nonpolar covalent');
+    expect(screen.queryByRole('img', { name: flag })).not.toBeInTheDocument();
   });
 
   it('starts a rematch with the same bros', async () => {

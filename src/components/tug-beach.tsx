@@ -36,6 +36,12 @@ const GLINTS = [
   [140, 39, 3],
 ];
 
+/** Half the width of each row of a pixel disc, top to bottom */
+export const discHalfWidths = (r: number) =>
+  Array.from({ length: 2 * r }, (_, i) =>
+    Math.round(Math.sqrt(r * r - (i - r + 0.5) ** 2)),
+  );
+
 /** A pixel disc */
 function Disc({
   cx,
@@ -48,21 +54,20 @@ function Disc({
   r: number;
   fill: string;
 }) {
-  const rows = [];
-  for (let y = -r; y < r; y++) {
-    const half = Math.floor(Math.sqrt(r * r - (y + 0.5) ** 2));
-    rows.push(
-      <rect
-        key={y}
-        x={cx - half}
-        y={cy + y}
-        width={2 * half}
-        height={1}
-        fill={fill}
-      />,
-    );
-  }
-  return <>{rows}</>;
+  return (
+    <>
+      {discHalfWidths(r).map((half, i) => (
+        <rect
+          key={i}
+          x={cx - half}
+          y={cy - r + i}
+          width={2 * half}
+          height={1}
+          fill={fill}
+        />
+      ))}
+    </>
+  );
 }
 
 function Cloud({ x, y }: { x: number; y: number }) {

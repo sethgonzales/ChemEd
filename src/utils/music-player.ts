@@ -25,8 +25,15 @@ const PLUCK = 0.12; // s a plucked note rings
 const BELL = 1.2; // s a bell rings, over the notes after it
 const SLAP = 0.22; // s a slapped note thumps
 const SLIDE = 0.06; // s a slap or blip slides into its note
+const DRIVE = 20; // how hard the guitar's distortion clips
+const GUITAR_TONE = 2400; // Hz, rolling off the distortion's fizz
+const SNARE = 0.16; // s a snare cracks
+const SNARE_TONE = 1800; // Hz, the noise above this is the snare's crack
 
-const WAVES: Record<Exclude<Instrument, 'kick'>, OscillatorType> = {
+const WAVES: Record<
+  Exclude<Instrument, 'kick' | 'guitar' | 'snare'>,
+  OscillatorType
+> = {
   lead: 'square',
   bass: 'triangle',
   slap: 'triangle',
@@ -35,6 +42,74 @@ const WAVES: Record<Exclude<Instrument, 'kick'>, OscillatorType> = {
   bell: 'sine',
   pad: 'sawtooth',
 };
+
+// soft clipping: a signal driven into this curve flattens at the top, which
+// is what makes an overdriven guitar sound gritty
+let driveCurve: Float32Array | null = null;
+function drive() {
+  if (!driveCurve) {
+    driveCurve = new Float32Array(1024);
+    for (let i = 0; i < driveCurve.length; i++) {
+      const x = (i * 2) / driveCurve.length - 1;
+      driveCurve[i] = ((1 + DRIVE) * x) / (1 + DRIVE * Math.abs(x));
+    }
+  }
+  return driveCurve;
+}
+
+/** A power chord, the root with a fifth and an octave above, overdriven */
+function powerChord(
+  ctx: AudioContext,
+  out: AudioNode,
+  hz: number,
+  volume: number,
+  t: number,
+  length: number,
+) {
+  const shaper = ctx.createWaveShaper();
+  shaper.curve = drive() as Float32Array<ArrayBuffer>;
+  const tone = ctx.createBiquadFilter();
+  tone.type = 'lowpass';
+  tone.frequency.setValueAtTime(GUITAR_TONE, t);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(volume, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + length * 0.9);
+  shaper.connect(tone).connect(gain).connect(out);
+  for (const ratio of [1, 1.5, 2]) {
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(hz * ratio, t);
+    osc.connect(shaper);
+    osc.start(t);
+    osc.stop(t + length);
+  }
+}
+
+// a burst of white noise, made once per audio context
+const noise = new WeakMap<AudioContext, AudioBuffer>();
+function snare(ctx: AudioContext, out: AudioNode, volume: number, t: number) {
+  if (!noise.has(ctx)) {
+    const buffer = ctx.createBuffer(
+      1,
+      Math.ceil(ctx.sampleRate * SNARE),
+      ctx.sampleRate,
+    );
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    noise.set(ctx, buffer);
+  }
+  const src = ctx.createBufferSource();
+  src.buffer = noise.get(ctx)!;
+  const crack = ctx.createBiquadFilter();
+  crack.type = 'highpass';
+  crack.frequency.setValueAtTime(SNARE_TONE, t);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(volume, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + SNARE);
+  src.connect(crack).connect(gain).connect(out);
+  src.start(t);
+  src.stop(t + SNARE);
+}
 
 /** One note on an instrument, into `out` */
 function sound(
@@ -46,6 +121,9 @@ function sound(
   t: number,
   length: number, // s
 ) {
+  if (instrument === 'guitar')
+    return powerChord(ctx, out, hz, volume, t, length);
+  if (instrument === 'snare') return snare(ctx, out, volume, t);
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   if (instrument === 'kick') {

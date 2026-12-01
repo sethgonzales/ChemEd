@@ -1,5 +1,5 @@
 import { spriteRows } from './mr-g-sprite';
-import { REFEREE_PALETTE, refereeOutfit } from './referee-outfit';
+import { FLAG_PAD, raiseFlag, refereeOutfit } from './referee-outfit';
 
 describe('Mr. G’s referee outfit', () => {
   const idle = spriteRows('idle', false);
@@ -8,8 +8,7 @@ describe('Mr. G’s referee outfit', () => {
   it('swaps his lab coat and flannel for a striped shirt', () => {
     const shirt = dressed.join('');
     for (const coat of ['C', 'c', 'R', 'r']) expect(shirt).not.toContain(coat);
-    for (const stripe of Object.keys(REFEREE_PALETTE))
-      expect(shirt).toContain(stripe);
+    for (const stripe of ['W', 'X']) expect(shirt).toContain(stripe);
   });
 
   it('stripes it black and white, column by column', () => {
@@ -27,4 +26,35 @@ describe('Mr. G’s referee outfit', () => {
     );
     expect(dressed.slice(0, 16)).toEqual(idle.slice(0, 16));
   });
+
+  describe.each(['left', 'right'] as const)(
+    'raising his flag to the %s',
+    (side) => {
+      const raised = raiseFlag(dressed, side);
+      const width = dressed[0].length;
+      const xs = (letter: string) =>
+        raised.flatMap((row) =>
+          [...row].flatMap((p, x) => (p === letter ? [x] : [])),
+        );
+
+      it('flies the flag out to that side of him', () => {
+        const flag = xs('Y');
+        expect(flag.length).toBeGreaterThan(0);
+        for (const x of flag)
+          if (side === 'left') expect(x).toBeLessThan(FLAG_PAD);
+          else expect(x).toBeGreaterThanOrEqual(FLAG_PAD + width);
+      });
+
+      it('holds it up high, above his shoulders', () => {
+        const top = raised.findIndex((row) => row.includes('Y'));
+        expect(top).toBeLessThan(dressed.findIndex((r) => r.includes('W')));
+      });
+
+      it('takes that hand off his side: it’s up with the flag', () => {
+        const hands = (rows: string[]) =>
+          rows.slice(20).join('').split('S').length - 1;
+        expect(hands(raised)).toBe(hands(dressed) - 1);
+      });
+    },
+  );
 });

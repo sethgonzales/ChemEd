@@ -58,7 +58,7 @@ function BroPicker({
           selected={b === bro}
           onSelect={() => onPick(b.symbol)}
         >
-          {`${b.name} (${b.symbol}) · ${b.en}`}
+          {`${b.name} (${b.symbol})`}
         </DropdownItem>
       ))}
     </Dropdown>
@@ -176,6 +176,13 @@ export default function TugOfBonds() {
     phase === 'ready' ? 0 : phase === 'done' ? 1 : t,
   );
   const { winner, loser } = outcome(a, b);
+  // Mr. G's flag goes up for the winner once it's over
+  const flag =
+    phase === 'done' && winner
+      ? winner === a
+        ? { side: 'left' as const, winner: left.name }
+        : { side: 'right' as const, winner: right.name }
+      : null;
   const crownOf = (s: string): Crown =>
     phase !== 'done'
       ? null
@@ -225,6 +232,7 @@ export default function TugOfBonds() {
             crowns={[crownOf(a), crownOf(b)]}
             label={label}
             refereeFrame={phase === 'tugging' ? 'idle' : 'talk'}
+            flag={flag}
           />
           <Referee lines={refereeSays(left, right, phase, call)} />
           {phase === 'done' && call && (

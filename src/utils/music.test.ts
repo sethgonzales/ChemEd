@@ -96,14 +96,40 @@ describe('the soundtrack', () => {
     expect(balloon.voices.some((v) => v.instrument === 'pad')).toBe(false);
   });
 
-  it('pumps Tug of Bonds up like a gym: quick, with a kick on every beat', () => {
+  describe('Tug of Bonds’ theme: hard rock for a prize fight', () => {
     const tug = THEMES.tug;
-    expect(tug.bpm).toBeGreaterThanOrEqual(126);
-    const kick = parseVoice(
-      tug.voices.find((v) => v.instrument === 'kick')!.notes,
-    );
-    for (let beat = 0; beat < trackBeats(tug); beat++)
-      expect(kick.some((e) => e.beat === beat)).toBe(true);
+    const voice = (i: string) => tug.voices.find((v) => v.instrument === i)!;
+
+    it('drives at a rock tempo, in a minor key', () => {
+      expect(tug.bpm).toBeGreaterThanOrEqual(110);
+      expect(tug.bpm).toBeLessThanOrEqual(140);
+      expect(tug.key.scale[2]).toBe(3); // a minor third
+    });
+
+    it('chugs power chords on a distorted guitar, carried by the bass', () => {
+      expect(voice('guitar')).toBeDefined();
+      expect(voice('bass')).toBeDefined();
+      expect(voice('guitar').volume).toBeGreaterThanOrEqual(
+        voice('bass').volume,
+      );
+    });
+
+    it('keeps a rock backbeat: kick on one and three, snare on two and four', () => {
+      const beats = (i: string) =>
+        parseVoice(voice(i).notes).map((e) => e.beat);
+      for (let bar = 0; bar < trackBeats(tug); bar += 4) {
+        expect(beats('kick')).toEqual(expect.arrayContaining([bar, bar + 2]));
+        expect(beats('snare')).toEqual(
+          expect.arrayContaining([bar + 1, bar + 3]),
+        );
+        expect(beats('snare')).not.toContain(bar);
+      }
+    });
+
+    it('isn’t bouncy or sweet: no bells or plucks', () => {
+      for (const i of ['bell', 'pluck', 'blip'])
+        expect(tug.voices.some((v) => v.instrument === i)).toBe(false);
+    });
   });
 
   it('falls back to the dungeon theme for a place without one', () => {

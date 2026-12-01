@@ -26,6 +26,7 @@ const WOBBLE = 0.25; // how far a heave swings the pair (lean units)
 const WALK_OFF = 2; // where a thief ends up with the pair (lean units)
 const STUMBLE = 1.2; // how far the robbed bro staggers back (lean units)
 const HAIR = 0.05; // the most a nonpolar pair leans (lean units)
+const BREAK = 0.3; // of the steal, for the snapped rope to fall away
 
 // Upper arms, in arm pixels thick: the weakest puller's to the strongest's
 const ARM_MIN = 4;
@@ -37,10 +38,28 @@ const EN_HIGHEST = 3.98; // F
 export const deltaEN = (a: string, b: string) =>
   Math.round(Math.abs(ELECTRONEGATIVITY[a] - ELECTRONEGATIVITY[b]) * 100) / 100;
 
-export function bondType(a: string, b: string): BondType {
+/** The bond type ΔEN alone gives, by the guide's cutoffs */
+function byDifference(a: string, b: string): BondType {
   const d = deltaEN(a, b);
   if (d < NONPOLAR_BELOW) return 'nonpolar';
   return d > IONIC_ABOVE ? 'ionic' : 'polar';
+}
+
+const isMetal = (s: string) => broBySymbol(s)?.metal ?? false;
+const metalAndNonmetal = (a: string, b: string) => isMetal(a) !== isMetal(b);
+
+// OpenStax 2.6: aluminum chloride, AlCl₃, is not ionic
+const NOT_IONIC = ['Al-Cl', 'Cl-Al'];
+
+/**
+ * The bond type. A metal with a nonmetal is ionic, as OpenStax 2.6 has it
+ * ("usually"), even under ΔEN's line, except aluminum chloride, which 2.6
+ * says isn't; otherwise ΔEN decides.
+ */
+export function bondType(a: string, b: string): BondType {
+  if (metalAndNonmetal(a, b) && !NOT_IONIC.includes(`${a}-${b}`))
+    return 'ionic';
+  return byDifference(a, b);
 }
 
 /** Who gets more of the pair: nobody, in a nonpolar bond */
@@ -85,19 +104,20 @@ export function tugScene(a: string, b: string, t: number) {
       left: struggle,
       right: struggle,
       letGo: false,
-      slack: 0,
+      ropeGone: 0,
+      held: 0,
     };
 
-  // the loser lets go: the winner yanks the pair away, the loser stumbles
-  // back, and the loose end of the rope whips down, overshooting, then lies
-  // slack (slack: 0 taut, 1 lying loose)
+  // the rope snaps: its pieces fall away and vanish (ropeGone 0 to 1), the
+  // winner yanks back with the pair now wholly in their hands (held 0 to 1),
+  // and the loser stumbles back
   const v = clamp01((t - STEAL_AT) / (1 - STEAL_AT));
   const pair = toward * (1 + (WALK_OFF - 1) * snap(v));
   const robbed = toward * (1 - STUMBLE * snap(v));
-  const slack = 1 - (1 - v) ** 3 * Math.cos(3 * Math.PI * v);
+  const after = { letGo: true, ropeGone: clamp01(v / BREAK), held: snap(v) };
   return toward > 0
-    ? { pair, left: robbed, right: pair, letGo: true, slack }
-    : { pair, left: pair, right: robbed, letGo: true, slack };
+    ? { pair, left: robbed, right: pair, ...after }
+    : { pair, left: pair, right: robbed, ...after };
 }
 
 /** How strong a bro is, 0 (the least electronegative) to 1 (fluorine) */
@@ -108,26 +128,20 @@ export const armStrength = (en: number) =>
 export const armWidth = (en: number) =>
   ARM_MIN + Math.round(armStrength(en) * (ARM_MAX - ARM_MIN));
 
-const isMetal = (s: string) => broBySymbol(s)?.metal ?? false;
-
 /** Two metals don't tug over one pair: they bond metallically */
 export const canTug = (a: string, b: string) => !(isMetal(a) && isMetal(b));
 
-// OpenStax 2.6: aluminum chloride, AlCl₃, is not ionic
-const NOT_IONIC = ['Al-Cl', 'Cl-Al'];
-
 /**
- * Where ΔEN alone misleads. OpenStax (7.2) says a metal and a nonmetal are
- * often ionic even under the line (MnI₂, ΔEN 1.0, is ionic), though not
- * always (2.6: AlCl₃ isn't).
+ * Where ΔEN alone would mislead: a metal and a nonmetal under the line,
+ * ionic all the same (OpenStax 7.2: MnI₂, ΔEN 1.0, is ionic), or aluminum
+ * chloride, which isn't (2.6)
  */
 export function exception(a: string, b: string) {
-  if (isMetal(a) === isMetal(b) || bondType(a, b) === 'ionic') return null;
-  return NOT_IONIC.includes(`${a}-${b}`) ? 'not ionic' : 'usually ionic';
+  if (!metalAndNonmetal(a, b) || byDifference(a, b) === 'ionic') return null;
+  return bondType(a, b) === 'ionic' ? 'metal and nonmetal' : 'not ionic';
 }
 
-/** The calls that count as right: ΔEN's, and ionic where that's usual */
-export const rightCalls = (a: string, b: string): BondType[] =>
-  exception(a, b) === 'usually ionic'
-    ? [bondType(a, b), 'ionic']
-    : [bondType(a, b)];
+/** The call that counts as right */
+export const rightCalls = (a: string, b: string): BondType[] => [
+  bondType(a, b),
+];

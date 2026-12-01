@@ -43,13 +43,17 @@ describe('where the ΔEN guide falls short', () => {
     expect(canTug('Cl', 'Cl')).toBe(true);
   });
 
-  it('flags a metal and a nonmetal under the ionic line, usually ionic all the same', () => {
-    expect(exception('Na', 'H')).toBe('usually ionic');
-    expect(exception('I', 'Mg')).toBe('usually ionic');
-    expect(rightCalls('Na', 'H')).toEqual(['polar', 'ionic']);
+  it('calls a metal with a nonmetal ionic, even under the ionic line', () => {
+    expect(deltaEN('Na', 'C')).toBeLessThan(1.8);
+    expect(bondType('Na', 'C')).toBe('ionic');
+    expect(bondType('I', 'Mg')).toBe('ionic');
+    expect(exception('Na', 'H')).toBe('metal and nonmetal');
+    expect(rightCalls('Na', 'H')).toEqual(['ionic']);
+    expect(tugScene('Na', 'C', 1).letGo).toBe(true); // carbon steals it
   });
 
   it('keeps aluminium chloride polar: it isn’t ionic', () => {
+    expect(bondType('Al', 'Cl')).toBe('polar');
     expect(exception('Al', 'Cl')).toBe('not ionic');
     expect(rightCalls('Al', 'Cl')).toEqual(['polar']);
   });
@@ -146,14 +150,19 @@ describe('the tug', () => {
     );
   });
 
-  it('leaves the stolen rope slack, and whips it as it goes', () => {
-    expect(tugScene('Na', 'F', STEAL_AT / 2).slack).toBe(0);
-    expect(tugScene('O', 'F', 1).slack).toBe(0); // a shared rope stays taut
-    const slack = T.filter((t) => t >= STEAL_AT).map(
-      (t) => tugScene('Na', 'F', t).slack,
-    );
-    expect(slack[slack.length - 1]).toBeCloseTo(1);
-    expect(Math.max(...slack)).toBeGreaterThan(1); // the whip overshoots
+  it('snaps the rope in a steal: it breaks, then vanishes', () => {
+    expect(tugScene('Na', 'F', STEAL_AT / 2).ropeGone).toBe(0);
+    expect(tugScene('O', 'F', 1).ropeGone).toBe(0); // a shared rope holds
+    const breaking = tugScene('Na', 'F', intoSteal(0.1)).ropeGone;
+    expect(breaking).toBeGreaterThan(0);
+    expect(breaking).toBeLessThan(1);
+    expect(tugScene('Na', 'F', 1).ropeGone).toBe(1);
+  });
+
+  it('hands the pair over to the winner: fully transferred, in their hands', () => {
+    expect(tugScene('Na', 'F', STEAL_AT / 2).held).toBe(0);
+    expect(tugScene('O', 'F', 1).held).toBe(0); // a shared pair stays shared
+    expect(tugScene('Na', 'F', 1).held).toBe(1);
   });
 
   it('moves the bros with the rope until a steal', () => {

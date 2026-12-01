@@ -14,7 +14,9 @@ export type Instrument =
   | 'pluck'
   | 'bell'
   | 'pad'
-  | 'kick';
+  | 'kick'
+  | 'guitar' // overdriven power chords: the root, a fifth and an octave
+  | 'snare';
 
 export interface Voice {
   instrument: Instrument;
@@ -442,39 +444,57 @@ const WRITTEN: Record<string, Track> = {
     ],
   },
 
-  // Tug of Bonds: E minor at gym tempo, a kick on every beat, driving bass
-  // eighths and a stabbing riff, like a workout playlist
+  // Tug of Bonds: hard rock for a prize fight, in E minor. A rock backbeat
+  // (kick on one and three, snare on two and four), palm-muted power chords
+  // chugging on a driven guitar, the bass doubling it, and a pentatonic lead
+  // only in the second half, like a ring walk-out
   tug: {
-    bpm: 132,
-    key: { tonic: 'E', scale: MINOR_LEADING },
+    bpm: 120,
+    key: { tonic: 'E', scale: MINOR },
     voices: [
-      { instrument: 'kick', volume: 0.08, notes: repeat('E2:1', 32) },
+      {
+        instrument: 'kick',
+        volume: 0.09,
+        notes: repeat('E2:1 -:1 E2:0.5 E2:0.5 -:1', 8),
+      },
+      { instrument: 'snare', volume: 0.05, notes: repeat('-:1 E3:1', 16) },
+      {
+        instrument: 'guitar',
+        volume: 0.05,
+        notes: bars(
+          even('E2 E2 E2 E2') + ' G2:1 A2:1',
+          even('E2 E2 E2 E2') + ' A2:1 G2:1',
+          even('E2 E2 E2 E2') + ' G2:1 A2:1',
+          'C3:1.5 B2:1.5 A2:1',
+          even('C3 C3 C3 C3 D3 D3 D3 D3'),
+          even('E3 E3 E3 E3 E3 E3 D3 D3'),
+          even('C3 C3 C3 C3 D3 D3 D3 D3'),
+          'B2:2 B2:1 -:1',
+        ),
+      },
       {
         instrument: 'bass',
-        volume: 0.07,
+        volume: 0.05,
         notes: bars(
-          even('E2 E2 E2 E2 E2 E2 G2 A2'),
-          even('E2 E2 E2 E2 E2 E2 D2 B1'),
-          even('C2 C2 C2 C2 C2 C2 D2 D2'),
-          even('B1 B1 B1 B1 B1 B1 D2 D#2'),
-          even('E2 E2 E2 E2 E2 E2 G2 A2'),
-          even('E2 E2 E2 E2 E2 E2 D2 B1'),
+          even('E2 E2 E2 E2 E2 E2 E2 E2'),
+          even('E2 E2 E2 E2 E2 E2 E2 E2'),
+          even('E2 E2 E2 E2 E2 E2 E2 E2'),
+          'C2:1.5 B1:1.5 A1:1',
           even('C2 C2 C2 C2 D2 D2 D2 D2'),
-          even('B1 B1 B1 B1 B1 B1 B1 B1'),
+          even('E2 E2 E2 E2 E2 E2 D2 D2'),
+          even('C2 C2 C2 C2 D2 D2 D2 D2'),
+          'B1:2 B1:1 -:1',
         ),
       },
       {
         instrument: 'lead',
-        volume: 0.03,
+        volume: 0.025,
         notes: bars(
-          'E4:0.5 -:0.5 E4:0.5 G4:0.5 -:0.5 A4:1 -:0.5',
-          'B4:0.5 -:0.5 A4:0.5 G4:0.5 E4:2',
-          'E4:0.5 -:0.5 E4:0.5 G4:0.5 -:0.5 A4:1 -:0.5',
-          'B4:0.5 D5:0.5 B4:0.5 A4:0.5 B4:2',
-          'E4:0.5 -:0.5 E4:0.5 G4:0.5 -:0.5 A4:1 -:0.5',
-          'B4:0.5 -:0.5 A4:0.5 G4:0.5 E4:2',
-          'C5:1 B4:1 A4:1 G4:1',
-          'F#4:1 G4:1 F#4:1 D#4:1',
+          '-:16',
+          'E4:0.5 G4:0.5 A4:1 B4:1 A4:0.5 G4:0.5',
+          'E4:2 D4:1 E4:1',
+          'G4:0.5 A4:0.5 B4:1 D5:1 B4:1',
+          'A4:1 G4:1 E4:2',
         ),
       },
     ],

@@ -46,13 +46,13 @@ All from ΔEN, the difference in Pauling electronegativity, as pure functions in
 
 - **Cutoffs**: OpenStax Chemistry 2e, Figure 7.8 (`openstaxBonds`): below 0.4 nonpolar covalent, 0.4 to 1.8 polar covalent, above 1.8 ionic. OpenStax calls the table "just a general guide, however, with many exceptions". The other figures seen (0.5 and 2.0 on Wikipedia's Chemical polarity page) have no citation there, so they weren't used.
 - **Covalent**: the pair leans toward the stronger puller, more for a bigger ΔEN. The lean is a drawing choice, not a measured quantity: the nonpolar range is squeezed into a hair's lean so a bond the convention calls nonpolar reads as a draw, while the order of leans still follows ΔEN.
-- **Ionic**: the stronger bro rips the rope away and walks off with the pair; the loser staggers back.
+- **Ionic**: the rope snaps and vanishes; the pair ends up in the stronger bro's hands, wholly transferred, and the loser stumbles back. Mr. G raises his flag on the winner's side (for any winner, ionic or polar).
 - **Near-draws**: C–H (ΔEN 0.35) is nonpolar by the guide; the pair twitches a hair toward carbon. Truly even pairs: C–S (0.03) and P–H (0.01). (All from the cited Pauling values.)
 
 ### Where ΔEN alone misleads
 
 - **Two metals**: no tug; Mr. G asks for a nonmetal on one side. (A game rule, so it states no fact about metallic bonding.)
-- **A metal and a nonmetal under 1.8** (e.g. Na–H, Mg–I): OpenStax 7.2 says "bonding between a metal and a nonmetal is often ionic", with MnI₂ (ΔEN 1.0) as an ionic example. The rope shows polar by ΔEN; Mr. G flags it, and calling it ionic counts too.
+- **A metal and a nonmetal under 1.8** (e.g. Na–H, Mg–I): OpenStax 7.2 says "bonding between a metal and a nonmetal is often ionic", with MnI₂ (ΔEN 1.0) as an ionic example. The game treats every metal with a nonmetal as ionic (OpenStax 2.6: "usually"), so the rope is stolen and only ionic is the right call; Mr. G explains that ΔEN is under the line but it's a metal and a nonmetal. Aluminum chloride is the one exception kept (below).
 - **Al–Cl** (ΔEN 1.55): OpenStax 2.6 says aluminum chloride, AlCl₃, "is not ionic", so polar is the only right call.
 - **H–F** (ΔEN 1.78 with the CRC values): just under the 1.8 line, so it's polar, and fluorine nearly steals the rope. (OpenStax quotes HF at 1.9 from older values and calls it an exception; with our values it isn't one.)
 - **The loser's ion**: OpenStax 7.1 (`openstaxIonic`): a main-group atom forming a cation "tends to lose all of its valence electrons, thus assuming the electronic structure of the noble gas that precedes it". That's what backs the "noble gas shell underneath" line. Nothing checked says the cation is "more stable" on its own, so the game doesn't say so.

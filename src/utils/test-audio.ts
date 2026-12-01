@@ -36,6 +36,12 @@ export function mockAudioContext() {
     createGain: jest.fn(node),
     createBiquadFilter: jest.fn(node),
     createDelay: jest.fn(node),
+    createWaveShaper: jest.fn(() => ({ ...node(), curve: null })),
+    createBufferSource: jest.fn(() => ({ ...node(), buffer: null })),
+    createBuffer: jest.fn((_channels: number, length: number) => ({
+      getChannelData: () => new Float32Array(length),
+    })),
+    sampleRate: 44100,
   };
   const AudioContext = jest.fn(() => ctx);
   Object.assign(globalThis, { AudioContext });
