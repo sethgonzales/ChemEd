@@ -100,23 +100,37 @@ describe('the soundtrack', () => {
     const tug = THEMES.tug;
     const voice = (i: string) => tug.voices.find((v) => v.instrument === i)!;
 
-    it('drives at a rock tempo, in a minor key', () => {
+    const played = (i: string) =>
+      parseVoice(voice(i).notes).filter((e) => e.note !== '-');
+
+    it('drives at a rock tempo, in hair rock’s key: a major third and a flat seventh', () => {
       expect(tug.bpm).toBeGreaterThanOrEqual(110);
       expect(tug.bpm).toBeLessThanOrEqual(140);
-      expect(tug.key.scale[2]).toBe(3); // a minor third
+      expect(tug.key.scale).toContain(4); // a major third
+      expect(tug.key.scale).toContain(10); // a flat seventh
     });
 
-    it('chugs power chords on a distorted guitar, carried by the bass', () => {
-      expect(voice('guitar')).toBeDefined();
-      expect(voice('bass')).toBeDefined();
-      expect(voice('guitar').volume).toBeGreaterThanOrEqual(
-        voice('bass').volume,
-      );
+    it('rings out big power chords on a distorted guitar, over a driving bass', () => {
+      const chords = played('guitar');
+      const held = chords.reduce((sum, e) => sum + e.beats, 0) / chords.length;
+      expect(held).toBeGreaterThanOrEqual(1.5); // held, not chugged
+      const bass = played('bass');
+      expect(bass.every((e) => e.beats === 0.5)).toBe(true); // straight eighths
     });
 
-    it('keeps a rock backbeat: kick on one and three, snare on two and four', () => {
-      const beats = (i: string) =>
-        parseVoice(voice(i).notes).map((e) => e.beat);
+    it('moves E, D, A: arena rock’s I, flat VII, IV', () => {
+      const roots = new Set(played('guitar').map((e) => e.note[0]));
+      for (const r of ['E', 'D', 'A']) expect(roots.has(r)).toBe(true);
+    });
+
+    it('has no lead melody, which on a square wave sounds more East than arena', () => {
+      expect(tug.voices.some((v) => v.instrument === 'lead')).toBe(false);
+    });
+
+    it('keeps a straight rock backbeat: kick on one and three, snare on two and four', () => {
+      const beats = (i: string) => played(i).map((e) => e.beat);
+      const bars = trackBeats(tug) / 4;
+      expect(beats('kick')).toHaveLength(2 * bars); // nothing bouncing between
       for (let bar = 0; bar < trackBeats(tug); bar += 4) {
         expect(beats('kick')).toEqual(expect.arrayContaining([bar, bar + 2]));
         expect(beats('snare')).toEqual(

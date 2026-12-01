@@ -107,6 +107,13 @@ const even = (notes: string, beats = 0.5) =>
     .map((n) => `${n}:${beats}`)
     .join(' ');
 const bars = (...b: string[]) => b.join(' ');
+// one note played in straight eighths for a number of beats
+const eighths = (note: string, beats: number) =>
+  even(
+    Array(beats * 2)
+      .fill(note)
+      .join(' '),
+  );
 // a whole bar of each note
 const wholes = (notes: string) => even(notes, 4);
 
@@ -114,6 +121,7 @@ const wholes = (notes: string) => even(notes, 4);
 const MINOR = [0, 2, 3, 5, 7, 8, 10];
 const MINOR_LEADING = [...MINOR, 11]; // with the raised 7th at cadences
 const DORIAN = [0, 2, 3, 5, 7, 9, 10];
+const MIXOLYDIAN = [0, 2, 4, 5, 7, 9, 10]; // major, with a flat seventh: arena rock
 const PHRYGIAN_DOMINANT = [0, 1, 4, 5, 7, 8, 10]; // the sound of the desert
 const WHOLE_TONE = [0, 2, 4, 6, 8, 10]; // even steps, nowhere to land
 
@@ -444,57 +452,42 @@ const WRITTEN: Record<string, Track> = {
     ],
   },
 
-  // Tug of Bonds: hard rock for a prize fight, in E minor. A rock backbeat
-  // (kick on one and three, snare on two and four), palm-muted power chords
-  // chugging on a driven guitar, the bass doubling it, and a pentatonic lead
-  // only in the second half, like a ring walk-out
+  // Tug of Bonds: hair rock for a prize fight. Big overdriven power chords
+  // left to ring, moving E, D, A (I, flat VII, IV), over straight eighths on
+  // the bass and a plain backbeat: kick on one and three, snare on two and
+  // four. No melody on top: the riff is the tune.
   tug: {
     bpm: 120,
-    key: { tonic: 'E', scale: MINOR },
+    key: { tonic: 'E', scale: MIXOLYDIAN },
     voices: [
-      {
-        instrument: 'kick',
-        volume: 0.09,
-        notes: repeat('E2:1 -:1 E2:0.5 E2:0.5 -:1', 8),
-      },
-      { instrument: 'snare', volume: 0.05, notes: repeat('-:1 E3:1', 16) },
+      { instrument: 'kick', volume: 0.09, notes: repeat('E2:1 -:1', 16) },
+      { instrument: 'snare', volume: 0.06, notes: repeat('-:1 E3:1', 16) },
       {
         instrument: 'guitar',
-        volume: 0.05,
+        volume: 0.06,
         notes: bars(
-          even('E2 E2 E2 E2') + ' G2:1 A2:1',
-          even('E2 E2 E2 E2') + ' A2:1 G2:1',
-          even('E2 E2 E2 E2') + ' G2:1 A2:1',
-          'C3:1.5 B2:1.5 A2:1',
-          even('C3 C3 C3 C3 D3 D3 D3 D3'),
-          even('E3 E3 E3 E3 E3 E3 D3 D3'),
-          even('C3 C3 C3 C3 D3 D3 D3 D3'),
-          'B2:2 B2:1 -:1',
+          'E2:2 D3:1 A2:1',
+          'E2:4',
+          'E2:2 D3:1 A2:1',
+          'A2:2 B2:2',
+          'A2:2 D3:2',
+          'E2:2 D3:1 A2:1',
+          'A2:2 B2:2',
+          'E2:3 -:1',
         ),
       },
       {
         instrument: 'bass',
         volume: 0.05,
         notes: bars(
-          even('E2 E2 E2 E2 E2 E2 E2 E2'),
-          even('E2 E2 E2 E2 E2 E2 E2 E2'),
-          even('E2 E2 E2 E2 E2 E2 E2 E2'),
-          'C2:1.5 B1:1.5 A1:1',
-          even('C2 C2 C2 C2 D2 D2 D2 D2'),
-          even('E2 E2 E2 E2 E2 E2 D2 D2'),
-          even('C2 C2 C2 C2 D2 D2 D2 D2'),
-          'B1:2 B1:1 -:1',
-        ),
-      },
-      {
-        instrument: 'lead',
-        volume: 0.025,
-        notes: bars(
-          '-:16',
-          'E4:0.5 G4:0.5 A4:1 B4:1 A4:0.5 G4:0.5',
-          'E4:2 D4:1 E4:1',
-          'G4:0.5 A4:0.5 B4:1 D5:1 B4:1',
-          'A4:1 G4:1 E4:2',
+          eighths('E2', 2) + ' ' + eighths('D2', 1) + ' ' + eighths('A1', 1),
+          eighths('E2', 4),
+          eighths('E2', 2) + ' ' + eighths('D2', 1) + ' ' + eighths('A1', 1),
+          eighths('A1', 2) + ' ' + eighths('B1', 2),
+          eighths('A1', 2) + ' ' + eighths('D2', 2),
+          eighths('E2', 2) + ' ' + eighths('D2', 1) + ' ' + eighths('A1', 1),
+          eighths('A1', 2) + ' ' + eighths('B1', 2),
+          eighths('E2', 3) + ' -:1',
         ),
       },
     ],
