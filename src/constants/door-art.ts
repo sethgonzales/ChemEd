@@ -11,15 +11,16 @@ export const ART_HEIGHT = 36;
 
 export type DoorArt = { rows: string[]; palette: Record<string, string> };
 
-const ROPE_GAP = 8; // pixels of rope between the two bros' fists
+const ROPE_GAP = 4; // pixels of rope between the two bros' fists
+const DOOR_REACH = 6; // shorter arms than in the game, so both bros fit
 
 /**
  * Tug of Bonds: the game's own sodium and fluorine sprites, side by side,
  * tugging on a rope whose pair of electrons already leans toward fluorine
  */
 function tugDoor(): DoorArt {
-  const na = broSprite(broBySymbol('Na'), 'right');
-  const f = broSprite(broBySymbol('F'), 'left');
+  const na = broSprite(broBySymbol('Na'), 'right', DOOR_REACH);
+  const f = broSprite(broBySymbol('F'), 'left', DOOR_REACH);
   // each sprite's letters, renamed so the two bros keep their own colours
   const outline = { k: 'k', p: 'k', L: 'k', f: 'k', e: 'w' };
   const naLetters: Record<string, string> = {
@@ -37,7 +38,8 @@ function tugDoor(): DoorArt {
   const recolor = (row: string, letters: Record<string, string>) =>
     [...row].map((p) => (p === '.' ? '.' : letters[p])).join('');
 
-  const rope = 'r'.repeat(3) + 'e' + 'r' + 'e' + 'r'.repeat(ROPE_GAP - 6);
+  // the pair already leaning toward fluorine
+  const rope = 'rere';
   const rows = na.rows.map(
     (row, y) =>
       recolor(row, naLetters) +

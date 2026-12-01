@@ -2,10 +2,10 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import opentype from 'opentype.js';
 
-// Pixelify Sans draws its 5 exactly like an S, and its 7 like a wide 1; our
-// copy redraws both
+// Pixelify Sans draws its 5 exactly like an S, its 7 like a wide 1 and its T
+// with ends that step down like a rounded top; our copy redraws all three
 const WEIGHTS = [400, 500, 600, 700];
-const REDRAWN = '57';
+const REDRAWN = '57T';
 const load = (weight: number) => {
   const file = readFileSync(join(__dirname, `pixelify-sans-${weight}.woff`));
   return opentype.parse(
@@ -49,6 +49,25 @@ describe.each(WEIGHTS)('the pixel font at weight %i', (weight) => {
     const { box, from, to } = edge(font, '7', 'bottom');
     expect(from).toBeGreaterThan(box.x1);
     expect(to).toBeLessThan(box.x2);
+  });
+
+  it('gives the T a flat bar across its full width, not ends that step down', () => {
+    const { box, from, to } = edge(font, 'T', 'top');
+    expect(from).toBe(box.x1);
+    expect(to).toBe(box.x2);
+    // under the bar, only the stem: no corners hanging down at the ends
+    const stem = edge(font, 'T', 'bottom');
+    const glyph = font.charToGlyph('T');
+    const barBottom = Math.min(
+      ...(glyph.path.commands as { x?: number; y?: number }[])
+        .filter((c) => c.x === box.x1)
+        .map((c) => c.y!),
+    );
+    for (const c of glyph.path.commands as { x?: number; y?: number }[])
+      if (c.y !== undefined && c.y < barBottom) {
+        expect(c.x).toBeGreaterThanOrEqual(stem.from);
+        expect(c.x).toBeLessThanOrEqual(stem.to);
+      }
   });
 
   it('leaves every other character as it was', () => {

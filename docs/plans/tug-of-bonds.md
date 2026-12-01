@@ -8,7 +8,7 @@ It's a game, so it's in `GAMES` (`src/constants/index.ts`), plays in its own sce
 
 ## The bros
 
-A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bonding, each drawn in pixel art (`src/utils/bro-sprite.ts`) with stick legs (they all skip leg day) and arms sized by their **Pauling electronegativity**, from `ELECTRONEGATIVITY` in `src/constants/electronegativity.ts` (cited as `paulingEN`):
+A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bonding, each drawn in pixel art (`src/utils/bro-sprite.ts`) as a round body with long, outlined arms (a bicep, an elbow, a forearm and a fist) sized by their **Pauling electronegativity**, from `ELECTRONEGATIVITY` in `src/constants/electronegativity.ts` (cited as `paulingEN`), and stick legs (they all skip leg day). The tug happens on a beach (`src/components/tug-beach.tsx`), a place of its own like Balloon Riser's sky:
 
 | Element | EN | Arms (art px) |
 |---|---|---|
@@ -30,7 +30,7 @@ A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bon
 | F | 3.98 | 6, the only one: the super chad |
 
 - Arm width is worked out from EN (`armWidth`), so a new element gets the right arms automatically.
-- **Mr. G is the referee**, in a black and white striped shirt (`src/constants/referee-outfit.ts`), standing on the middle line in the scene, like his part in Balloon Riser. He makes the calls; his corner tips stay off this page (`IN_GAME_PAGES`).
+- **Mr. G is the referee**, in a black and white striped shirt (`src/constants/referee-outfit.ts`), up on a lifeguard's chair on the middle line, like his part in Balloon Riser. He makes the calls; his corner tips stay off this page (`IN_GAME_PAGES`).
 - Each bro gets lines of their own (see Dialogue). Personalities per bro are still to write.
 
 ## A round

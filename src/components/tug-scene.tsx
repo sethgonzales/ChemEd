@@ -15,15 +15,16 @@ import {
   SPRITE_WIDTH,
   TILE,
 } from '~/utils/bro-sprite';
+import TugBeach from '~/components/tug-beach';
 import { PIXEL } from '~/utils/pixel';
 import type { tugScene } from '~/utils/tug-of-bonds';
 
 // The scene is drawn in art pixels and scaled to fit, so it's the same picture
 // on a phone as on a desktop and nobody walks out of it.
-const WIDTH = 140; // art px
-const HEIGHT = 60; // art px
+const WIDTH = 150; // art px
+const HEIGHT = 66; // art px
 const MIDDLE = WIDTH / 2;
-const GROUND = 56; // y of the ground's surface
+const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
 const PULL_TILT = 8; // degrees a bro leans back while pulling
@@ -37,6 +38,7 @@ const STAND_TOP = ROPE_Y - 5;
 const STAND_HALF = 9;
 
 const LABEL_HALF = 22; // art px, half the widest crown label ("Super Chad")
+const INK = '#1f2937'; // outlines, so labels and electrons read on sky or sand
 
 const CROWN = {
   rows: ['Y..Y..Y', 'YY.Y.YY', 'YYYYYYY', 'YyYyYyY'],
@@ -72,9 +74,9 @@ function TuggingBro({
       </g>
       <text
         x={tileX + TILE.width / 2}
-        y={BRO_TOP + TILE.height - 2}
+        y={BRO_TOP + TILE.height - 2.5}
         textAnchor="middle"
-        fontSize={6}
+        fontSize={5.5}
         className="font-pixel"
         fill="#111827"
       >
@@ -96,9 +98,12 @@ function TuggingBro({
             y={BRO_TOP - (crown === 'Beta' ? 2 : 7)}
             textAnchor="middle"
             fontSize={4.5}
+            stroke={INK}
+            strokeWidth={0.8}
+            paintOrder="stroke"
             className={
               crown === 'Beta'
-                ? 'font-pixel fill-white/70'
+                ? 'font-pixel fill-white'
                 : 'font-pixel fill-secondary-500'
             }
           >
@@ -116,14 +121,8 @@ function Referee({ frame }: { frame: Frame }) {
   const h = MR_G_HEIGHT * MR_G_SCALE;
   return (
     <>
-      {/* the stand: a platform on two legs */}
-      <g className="fill-amber-900">
-        <rect
-          x={MIDDLE - STAND_HALF}
-          y={STAND_TOP}
-          width={2 * STAND_HALF}
-          height={2}
-        />
+      {/* a lifeguard's chair: white legs and rungs, a red platform */}
+      <g fill="#f8fafc">
         {[-STAND_HALF + 1, STAND_HALF - 2].map((dx) => (
           <rect
             key={dx}
@@ -133,7 +132,23 @@ function Referee({ frame }: { frame: Frame }) {
             height={GROUND - STAND_TOP - 2}
           />
         ))}
+        {[STAND_TOP + 8, STAND_TOP + 14].map((y) => (
+          <rect
+            key={y}
+            x={MIDDLE - STAND_HALF + 1}
+            y={y}
+            width={2 * STAND_HALF - 2}
+            height={1}
+          />
+        ))}
       </g>
+      <rect
+        x={MIDDLE - STAND_HALF}
+        y={STAND_TOP}
+        width={2 * STAND_HALF}
+        height={2}
+        fill="#dc2626"
+      />
       <g role="img" aria-label="Mr. G, in a referee’s shirt">
         <svg
           x={MIDDLE - w / 2}
@@ -184,24 +199,18 @@ export default function TugScene({
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       shapeRendering="crispEdges"
       className="mx-auto block w-full"
-      style={{ maxWidth: WIDTH * PIXEL }}
+      style={{ maxWidth: WIDTH * PIXEL * 1.5 }}
     >
-      <rect
-        x={0}
-        y={GROUND}
-        width={WIDTH}
-        height={HEIGHT - GROUND}
-        className="fill-primary-800"
-      />
-      {/* the middle line, where an equal share sits */}
+      <TugBeach width={WIDTH} height={HEIGHT} />
+      {/* the middle line, drawn in the sand, where an equal share sits */}
       <line
         x1={MIDDLE}
         x2={MIDDLE}
         y1={STAND_TOP + 2}
-        y2={GROUND}
+        y2={HEIGHT}
         strokeWidth={0.5}
         strokeDasharray="1.5 1.5"
-        className="stroke-white/40"
+        stroke="#8a6a3a"
       />
       <Referee frame={refereeFrame} />
       <g role="img" aria-label={label}>
@@ -225,7 +234,7 @@ export default function TugScene({
           y={ROPE_Y - 0.5}
           width={2 * ROPE_HALF}
           height={1}
-          className="fill-amber-700"
+          fill="#7c3f12"
         />
         {[-3, 1].map((dx) => (
           <rect
@@ -234,6 +243,8 @@ export default function TugScene({
             y={ROPE_Y - 1}
             width={2}
             height={2}
+            stroke={INK}
+            strokeWidth={0.4}
             className="fill-secondary-500"
           />
         ))}

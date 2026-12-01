@@ -1,6 +1,6 @@
 import { BROS, broBySymbol } from '~/constants/bros';
 import { armWidth } from './tug-of-bonds';
-import { broSprite, HAND, SHOULDER_X } from './bro-sprite';
+import { broSprite, HAND, SHOULDER_X, TILE } from './bro-sprite';
 
 // rows of the shoulder column that are arm
 const armRows = (rows: string[], x: number) =>
@@ -21,6 +21,52 @@ describe('a bro’s sprite', () => {
         .split('')
         .filter((p) => p === 'A').length;
     expect(arm(f)).toBeGreaterThan(arm(na) * 3);
+  });
+
+  it('gives every bro a round body, not a square tile', () => {
+    for (const b of BROS) {
+      const { rows } = broSprite(b, 'right');
+      const corners = [
+        [TILE.x, TILE.y],
+        [TILE.x + TILE.width - 1, TILE.y],
+        [TILE.x, TILE.y + TILE.height - 1],
+        [TILE.x + TILE.width - 1, TILE.y + TILE.height - 1],
+      ];
+      for (const [x, y] of corners) expect(rows[y][x]).toBe('.');
+      // but the middle of each edge is body
+      expect(rows[TILE.y][TILE.x + 6]).not.toBe('.');
+      expect(rows[TILE.y + 6][TILE.x]).not.toBe('.');
+    }
+  });
+
+  it('reaches out with arms longer than the body is wide', () => {
+    expect(HAND.x - SHOULDER_X).toBeGreaterThan(TILE.width);
+  });
+
+  it('bends at the elbow: the forearm is thinner than the upper arm, past a skinny arm', () => {
+    const thick = (rows: string[], x: number) =>
+      rows.filter((r) => r[x] === 'A').length;
+    for (const b of BROS.filter((b) => armWidth(b.en) >= 2)) {
+      const { rows } = broSprite(b, 'right');
+      expect(thick(rows, HAND.x - 4)).toBeLessThan(thick(rows, SHOULDER_X));
+    }
+  });
+
+  it('bulges a bigger bicep the more electronegative the bro', () => {
+    // arm pixels above the shoulder's top: the bicep's peak
+    const bicep = (symbol: string) => {
+      const { rows } = broSprite(broBySymbol(symbol), 'right');
+      const top = rows.findIndex((r) => r[SHOULDER_X] === 'A');
+      return rows
+        .slice(0, top)
+        .join('')
+        .split('')
+        .filter((p) => p === 'A').length;
+    };
+    expect(bicep('Na')).toBe(0);
+    expect(bicep('H')).toBeGreaterThan(0);
+    expect(bicep('O')).toBeGreaterThan(bicep('H'));
+    expect(bicep('F')).toBeGreaterThan(bicep('O'));
   });
 
   it('gives everyone the same stick legs: they all skip leg day', () => {

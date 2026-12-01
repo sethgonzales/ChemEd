@@ -11,6 +11,9 @@
   down the right), so 17 and 71 were hard to tell apart. Our copy redraws the
   7 with a flat top running the digit's full width, stepping down and left to
   a stem in the middle.
+- Pixelify steps the ends of its T's bar down, so the T looks rounded on
+  top. Our copy redraws the T with a flat bar running its full width over a
+  stem in the middle.
 - Nothing else is changed.
 - Built by `scripts/redraw-digits.mjs` from static instances at weights 400,
   500, 600 and 700 (Google Fonts' TTFs, or these WOFFs), since the variable

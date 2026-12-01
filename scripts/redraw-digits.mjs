@@ -1,4 +1,4 @@
-// Redraws Pixelify Sans's 5 and 7 and writes the font as WOFF.
+// Redraws Pixelify Sans's 5, 7 and T and writes the font as WOFF.
 // Usage: node scripts/redraw-digits.mjs <dir>/w600.woff src/fonts/pixelify-sans-600.woff
 // The input is a static instance at 400, 500, 600 or 700, as TTF or WOFF
 // (Google Fonts' TTFs, or our own copies), named w400 … w700 in one folder:
@@ -11,7 +11,7 @@ import opentype from 'opentype.js';
 
 const [, , input, output] = process.argv;
 
-// the new digits, on the 400 weight's grid (y up), clockwise outer contours
+// the new glyphs, on the 400 weight's grid (y up), clockwise outer contours
 const DIGITS_400 = {
   // a flat top running the full width, a straight left stem and the S's
   // lower bowl: Pixelify's own 5 is an S
@@ -54,6 +54,18 @@ const DIGITS_400 = {
     [433, 359],
     [433, 179],
     [343, 179],
+  ],
+  // a flat bar running the full width over a stem in the middle: Pixelify's
+  // own T steps its bar's ends down, so it looks rounded on top
+  T: [
+    [343, -12],
+    [241, -12],
+    [241, 530],
+    [60, 530],
+    [60, 631],
+    [525, 631],
+    [525, 530],
+    [343, 530],
   ],
 };
 
