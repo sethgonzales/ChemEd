@@ -50,6 +50,14 @@ describe('a bro’s sprite', () => {
     expect(widthOf('K')).toBeGreaterThan(widthOf('Na'));
   });
 
+  it('sizes each symbol to its body: smaller on hydrogen, never more than half the body across', () => {
+    expect(sprite('H').symbolSize).toBeLessThan(sprite('Na').symbolSize);
+    for (const b of BROS) {
+      const { symbolSize, tile } = broSprite(b, 'right');
+      expect(symbolSize).toBeLessThanOrEqual(tile.width / 2);
+    }
+  });
+
   it('keeps even the smallest bro big enough to read', () => {
     expect(widthOf('H')).toBeGreaterThanOrEqual(9);
   });

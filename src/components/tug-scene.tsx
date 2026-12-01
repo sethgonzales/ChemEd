@@ -115,7 +115,7 @@ function TuggingBro({
         x={tileX + tile.width / 2}
         y={tileTop + tile.height - 2.5}
         textAnchor="middle"
-        fontSize={5.5}
+        fontSize={sprite.symbolSize}
         className="font-pixel"
         fill="#111827"
       >

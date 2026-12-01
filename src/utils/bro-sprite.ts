@@ -16,6 +16,7 @@ const BIGGEST = 17;
 const RADII = BROS.map((b) => COVALENT_RADIUS[b.symbol]); // pm
 const [R_MIN, R_MAX] = [Math.min(...RADII), Math.max(...RADII)];
 const HIP = BIGGEST; // y where every body sits, on its legs
+const SYMBOL_SIZE = 5.5; // art px, the symbol's font size on a bigger bro
 const LEG_LENGTH = 9;
 const LEG_SPREAD = 2; // art px each leg sits from the body's middle
 const KNEE = 3; // art px the knees come forward when pulling
@@ -297,6 +298,8 @@ export function broSprite(
   const at = joints(d);
   return {
     width, // art px
+    // the symbol on their chest: no more than half the body across
+    symbolSize: Math.min(SYMBOL_SIZE, d / 2), // art px
     // the body's box, and the front hand on the rope, facing right
     tile: { x: 0, y: top, width: d, height: d },
     hand: { x: at.front.fist[0], y: HAND_Y },
