@@ -21,10 +21,10 @@ export const BOND_NAMES: Record<BondType, string> = {
 
 // The tug's timeline, as fractions of the whole tug
 export const STEAL_AT = 0.6; // the struggle ends: a steal, or the rope holds
-const TUGS = 3; // back-and-forth heaves in the struggle
+const TUGS = 2; // back-and-forth heaves in the struggle
 const WOBBLE = 0.25; // how far a heave swings the pair (lean units)
 const WALK_OFF = 2; // where a thief ends up with the pair (lean units)
-const STUMBLE = 0.4; // how far the robbed bro staggers back (lean units)
+const STUMBLE = 1.2; // how far the robbed bro staggers back (lean units)
 const HAIR = 0.05; // the most a nonpolar pair leans (lean units)
 
 // Upper arms, in arm pixels thick: the weakest puller's to the strongest's
@@ -63,6 +63,7 @@ function shareLean(d: number) {
 }
 
 const ease = (u: number) => u * u * (3 - 2 * u); // smoothstep
+const snap = (u: number) => 1 - (1 - u) ** 3; // fast, then settling
 const clamp01 = (u: number) => Math.min(1, Math.max(0, u));
 
 /**
@@ -79,15 +80,24 @@ export function tugScene(a: string, b: string, t: number) {
   const heave = WOBBLE * Math.sin(2 * Math.PI * TUGS * u) * (1 - u);
   const struggle = lean * ease(u) + heave;
   if (t < STEAL_AT || !ionic)
-    return { pair: struggle, left: struggle, right: struggle, letGo: false };
+    return {
+      pair: struggle,
+      left: struggle,
+      right: struggle,
+      letGo: false,
+      slack: 0,
+    };
 
-  // the loser lets go: the winner walks off with the pair, the loser staggers
-  const v = ease(clamp01((t - STEAL_AT) / (1 - STEAL_AT)));
-  const pair = toward * (1 + (WALK_OFF - 1) * v);
-  const robbed = toward * (1 - STUMBLE * v);
+  // the loser lets go: the winner yanks the pair away, the loser stumbles
+  // back, and the loose end of the rope whips down, overshooting, then lies
+  // slack (slack: 0 taut, 1 lying loose)
+  const v = clamp01((t - STEAL_AT) / (1 - STEAL_AT));
+  const pair = toward * (1 + (WALK_OFF - 1) * snap(v));
+  const robbed = toward * (1 - STUMBLE * snap(v));
+  const slack = 1 - (1 - v) ** 3 * Math.cos(3 * Math.PI * v);
   return toward > 0
-    ? { pair, left: robbed, right: pair, letGo: true }
-    : { pair, left: pair, right: robbed, letGo: true };
+    ? { pair, left: robbed, right: pair, letGo: true, slack }
+    : { pair, left: pair, right: robbed, letGo: true, slack };
 }
 
 /** How strong a bro is, 0 (the least electronegative) to 1 (fluorine) */

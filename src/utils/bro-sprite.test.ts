@@ -4,6 +4,7 @@ import {
   broSprite,
   flatSprite,
   HAND,
+  SPRITE_HEIGHT,
   SPRITE_WIDTH,
   TILE,
 } from './bro-sprite';
@@ -150,6 +151,27 @@ describe('a bro’s sprite', () => {
     for (const b of BROS)
       expect(legs(broSprite(b, 'right').body.rows)).toEqual(na);
     expect(Math.max(...na)).toBeLessThanOrEqual(2); // one pixel per leg
+  });
+
+  it('bends its knees to pull, feet braced toward the rope', () => {
+    const legs = (pose: 'stand' | 'pull') =>
+      broSprite(broBySymbol('O'), 'right', pose).body.rows.map((r) =>
+        [...r].flatMap((p, x) => (p === 'L' ? [x] : [])),
+      );
+    const standing = legs('stand');
+    const pulling = legs('pull');
+    // the first leg's column, from hip to ankle
+    const first = pulling.filter((xs) => xs.length).map((xs) => xs[0]);
+    const knee = Math.max(...first);
+    expect(knee).toBeGreaterThan(first[0]); // ahead of the hip
+    expect(knee).toBeGreaterThan(first[first.length - 1]); // and the ankle
+    const feet = (pose: 'stand' | 'pull') =>
+      broSprite(broBySymbol('O'), 'right', pose).body.rows[
+        SPRITE_HEIGHT - 1
+      ].indexOf('f');
+    expect(feet('pull')).toBeGreaterThan(feet('stand'));
+    expect(standing.every((xs) => xs.length <= 2)).toBe(true);
+    expect(pulling.every((xs) => xs.length <= 2)).toBe(true);
   });
 
   it('flattens to one map at the body’s density, for small drawings like the door', () => {

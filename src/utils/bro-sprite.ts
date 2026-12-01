@@ -11,6 +11,9 @@ const BODY = 13; // the body's diameter, art px
 export const TILE = { x: 0, y: 0, width: BODY, height: BODY }; // the body's box
 const LEG_LENGTH = 9;
 const LEGS = [4, 8]; // columns
+const KNEE = 3; // art px the knees come forward when pulling
+const KNEE_AT = 4; // art px below the hips
+const SHIN_BACK = 2; // art px the ankles sit behind the knees
 const OUTLINE = '#1f2937';
 
 export const SPRITE_WIDTH = 20; // art px
@@ -217,7 +220,11 @@ const armPalette = (color: string, darker: number) => ({
  * arms at four times that density, each covering the body's rows across the
  * whole sprite. Draw the back arm, then the body, then the front arm.
  */
-export function broSprite(bro: Bro, facing: 'left' | 'right') {
+export function broSprite(
+  bro: Bro,
+  facing: 'left' | 'right',
+  pose: 'stand' | 'pull' = 'stand',
+) {
   const grid = Array.from({ length: SPRITE_HEIGHT }, () =>
     Array<string>(SPRITE_WIDTH).fill('.'),
   );
@@ -238,11 +245,23 @@ export function broSprite(bro: Bro, facing: 'left' | 'right') {
     grid[3][x] = 'e';
     grid[3][x + 1] = 'p';
   }
-  // stick legs and little feet: leg day was skipped
-  for (const x of LEGS) {
-    for (let y = BODY; y < SPRITE_HEIGHT - 1; y++) grid[y][x] = 'L';
-    grid[SPRITE_HEIGHT - 1][x] = 'f';
-    grid[SPRITE_HEIGHT - 1][x + 1] = 'f';
+  // stick legs and little feet: leg day was skipped. Pulling, the knees
+  // bend forward and the feet brace toward the rope; one pixel per row.
+  const ankle = SPRITE_HEIGHT - 2;
+  const legX = (hip: number, y: number) => {
+    if (pose === 'stand') return hip;
+    const down = y - BODY;
+    return down <= KNEE_AT
+      ? hip + Math.round((KNEE * down) / KNEE_AT)
+      : hip +
+          KNEE -
+          Math.round((SHIN_BACK * (down - KNEE_AT)) / (ankle - BODY - KNEE_AT));
+  };
+  for (const hip of LEGS) {
+    for (let y = BODY; y <= ankle; y++) grid[y][legX(hip, y)] = 'L';
+    const foot = legX(hip, ankle);
+    grid[SPRITE_HEIGHT - 1][foot] = 'f';
+    grid[SPRITE_HEIGHT - 1][foot + 1] = 'f';
   }
 
   const facingRows = (rows: string[]) =>

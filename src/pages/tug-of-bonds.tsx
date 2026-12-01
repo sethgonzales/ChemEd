@@ -31,8 +31,8 @@ import { refereeSays, type Call } from '~/utils/tug-referee';
 import { useFlightClock } from '~/utils/use-flight-clock';
 import { useMedia } from '~/utils/use-media';
 
-export const TUG_MS = 4000; // one tug, from Go to the verdict
-const QUICK_TUG_MS = 1200; // with reduced motion
+export const TUG_MS = 1800; // one tug, from Go to the verdict
+const QUICK_TUG_MS = 800; // with reduced motion
 
 const CALLS = Object.keys(BOND_NAMES) as BondType[];
 

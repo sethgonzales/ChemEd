@@ -127,6 +127,35 @@ describe('the tug', () => {
     expect(tugScene('F', 'Na', 1).pair).toBeLessThan(-1); // or left
   });
 
+  // a moment into the steal, as a fraction of what's left of the tug
+  const intoSteal = (v: number) => STEAL_AT + v * (1 - STEAL_AT);
+
+  it('snaps the steal: the winner yanks the pair most of the way at once', () => {
+    const start = tugScene('Na', 'F', intoSteal(0)).pair;
+    const end = tugScene('Na', 'F', 1).pair;
+    const early = tugScene('Na', 'F', intoSteal(0.25)).pair;
+    expect(early - start).toBeGreaterThan((end - start) * 0.5);
+  });
+
+  it('sends the robbed bro stumbling back fast and far, not sliding', () => {
+    const robbed = (t: number) => tugScene('Na', 'F', t).left;
+    const back = robbed(intoSteal(0)) - robbed(1);
+    expect(back).toBeGreaterThanOrEqual(1); // a whole lean unit or more
+    expect(robbed(intoSteal(0)) - robbed(intoSteal(0.25))).toBeGreaterThan(
+      back * 0.5,
+    );
+  });
+
+  it('leaves the stolen rope slack, and whips it as it goes', () => {
+    expect(tugScene('Na', 'F', STEAL_AT / 2).slack).toBe(0);
+    expect(tugScene('O', 'F', 1).slack).toBe(0); // a shared rope stays taut
+    const slack = T.filter((t) => t >= STEAL_AT).map(
+      (t) => tugScene('Na', 'F', t).slack,
+    );
+    expect(slack[slack.length - 1]).toBeCloseTo(1);
+    expect(Math.max(...slack)).toBeGreaterThan(1); // the whip overshoots
+  });
+
   it('moves the bros with the rope until a steal', () => {
     const s = tugScene('O', 'F', 1);
     expect(s.left).toBeCloseTo(s.pair);

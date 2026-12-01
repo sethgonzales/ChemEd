@@ -34,6 +34,10 @@ const PULL_TILT = 8; // degrees a bro leans back while pulling
 const FALL_TILT = 22; // degrees the robbed bro staggers back
 const BRO_TOP = GROUND - SPRITE_HEIGHT;
 const ROPE_Y = BRO_TOP + HAND.y; // through the middle of the fists
+// how far a stolen rope's loose end droops, so even the whip's overshoot
+// (about 1.3 times this) stays above the sand
+const DROOP = (GROUND - 1 - ROPE_Y) / 1.3; // art px
+const REEL_IN = 0.35; // how much of the loose end the winner pulls in
 
 // Mr. G on a referee's stand, high enough that the rope passes under him
 const MR_G_SCALE = 0.8;
@@ -56,14 +60,16 @@ function TuggingBro({
   at,
   tilt,
   crown,
+  pose,
 }: {
   bro: Bro;
   side: 'left' | 'right';
+  pose: 'stand' | 'pull';
   at: number; // lean units
   tilt: number; // degrees, leaning back away from the rope
   crown: Crown;
 }) {
-  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left');
+  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left', pose);
   // each bro's fist sits a rope's half-length out from where they're pulled to
   const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
   const x = side === 'left' ? fist - HAND.x : fist - (SPRITE_WIDTH - HAND.x);
@@ -188,6 +194,53 @@ interface Props {
   refereeFrame: Frame; // Mr. G, talking or not
 }
 
+const ROPE_COLOR = '#7c3f12';
+
+/**
+ * The rope: taut between both bros, or once it's stolen, taut to the winner
+ * with the loose end whipping down and lying slack on the sand
+ */
+function Rope({
+  pairAt,
+  winner,
+  slack,
+}: {
+  pairAt: number;
+  winner: number; // -1 the left bro, 1 the right
+  slack: number;
+}) {
+  if (!slack)
+    return (
+      <rect
+        x={pairAt - ROPE_END}
+        y={ROPE_Y - 0.5}
+        width={2 * ROPE_END}
+        height={1}
+        fill={ROPE_COLOR}
+      />
+    );
+  const loose = Math.round(ROPE_END * (1 - REEL_IN * Math.min(1, slack)));
+  return (
+    <g fill={ROPE_COLOR}>
+      <rect
+        x={winner > 0 ? pairAt : pairAt - ROPE_END}
+        y={ROPE_Y - 0.5}
+        width={ROPE_END}
+        height={1}
+      />
+      {Array.from({ length: loose }, (_, i) => (
+        <rect
+          key={i}
+          x={winner > 0 ? pairAt - i - 1 : pairAt + i}
+          y={ROPE_Y - 0.5 + Math.round(slack * DROOP * (i / loose) ** 2)}
+          width={1}
+          height={1}
+        />
+      ))}
+    </g>
+  );
+}
+
 /** Two bros, a rope and the pair of electrons they tug on, Mr. G refereeing */
 export default function TugScene({
   left,
@@ -198,12 +251,15 @@ export default function TugScene({
   label,
   refereeFrame,
 }: Props) {
+  const lostIt = (side: 'left' | 'right') =>
+    scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
   const tiltOf = (side: 'left' | 'right') => {
-    const lostIt =
-      scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
-    if (lostIt) return FALL_TILT;
+    if (lostIt(side)) return FALL_TILT;
     return pulling || scene.letGo ? PULL_TILT : 0;
   };
+  // knees bent while pulling; straight again once it's over, or let go
+  const poseOf = (side: 'left' | 'right') =>
+    pulling && !lostIt(side) ? 'pull' : 'stand';
   const pairAt = MIDDLE + scene.pair * LEAN;
   return (
     <svg
@@ -226,18 +282,17 @@ export default function TugScene({
       <Referee frame={refereeFrame} />
       <g role="img" aria-label={label}>
         {/* the rope, behind the bros' fists, back to their back hands */}
-        <rect
-          x={pairAt - ROPE_END}
-          y={ROPE_Y - 0.5}
-          width={2 * ROPE_END}
-          height={1}
-          fill="#7c3f12"
+        <Rope
+          pairAt={pairAt}
+          winner={Math.sign(scene.pair)}
+          slack={scene.slack}
         />
         <TuggingBro
           bro={left}
           side="left"
           at={scene.left}
           tilt={tiltOf('left')}
+          pose={poseOf('left')}
           crown={crowns[0]}
         />
         <TuggingBro
@@ -245,6 +300,7 @@ export default function TugScene({
           side="right"
           at={scene.right}
           tilt={tiltOf('right')}
+          pose={poseOf('right')}
           crown={crowns[1]}
         />
         {/* the shared pair of electrons at the rope's middle */}

@@ -34,6 +34,10 @@ async function tug(u: ReturnType<typeof user>, call: string) {
 }
 
 describe('Tug of Bonds page', () => {
+  it('keeps a tug short: the verdict comes in under two seconds', () => {
+    expect(TUG_MS).toBeLessThanOrEqual(2000);
+  });
+
   it('plays its own theme', () => {
     render(<TugOfBonds />);
     expect(music[0]).toBe('tug');
