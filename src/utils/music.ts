@@ -469,7 +469,7 @@ const WRITTEN: Record<string, Track> = {
   // straight eighths; the bass locked an octave under the guitar, kick on
   // one and three, snare on two and four.
   tug: {
-    bpm: 112,
+    bpm: 124,
     key: { tonic: 'A', scale: MINOR },
     voices: [
       { instrument: 'kick', volume: 0.09, notes: repeat('A1:1 -:1', 16) },

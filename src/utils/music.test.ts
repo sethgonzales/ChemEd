@@ -104,8 +104,8 @@ describe('the soundtrack', () => {
       parseVoice(voice(i).notes).filter((e) => e.note !== '-');
 
     it('drives at a montage tempo, in a minor key', () => {
-      expect(tug.bpm).toBeGreaterThanOrEqual(104);
-      expect(tug.bpm).toBeLessThanOrEqual(124);
+      expect(tug.bpm).toBeGreaterThanOrEqual(118);
+      expect(tug.bpm).toBeLessThanOrEqual(132);
       expect(tug.key.scale[2]).toBe(3); // a minor third
     });
 
