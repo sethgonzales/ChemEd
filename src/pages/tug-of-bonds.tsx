@@ -248,7 +248,7 @@ export default function TugOfBonds() {
           </div>
         ) : (
           <div className="flex flex-col gap-2">
-            <p className="text-sm">Call it before the tug:</p>
+            <p className="text-sm">Call it, then hit Go:</p>
             <div
               role="group"
               aria-label="Your call"
