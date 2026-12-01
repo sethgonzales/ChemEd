@@ -8,7 +8,7 @@ import {
   TILE,
 } from './bro-sprite';
 
-const ARM = 'Aah'; // arm pixels: skin, shadow and highlight
+const ARM = 'Aahs'; // arm pixels: skin, shadow, highlight and soft shadow
 const FINE = 1 / ARM_SCALE;
 
 const sprite = (symbol: string, facing: 'left' | 'right' = 'right') =>
@@ -73,6 +73,19 @@ describe('a bro’s sprite', () => {
     // across the bicep, from 13 to 14 art px
     for (let x = 13 * FINE; x <= 14 * FINE; x++)
       expect(top('O', x) - top('F', x)).toBeLessThanOrEqual(FINE / 2);
+  });
+
+  it('marks the shoulder cap subtly: a short arc in a soft shadow', () => {
+    const { rows, palette } = sprite('F').arms.front;
+    const cap = rows.flatMap((row, y) =>
+      [...row].flatMap((p, x) =>
+        // the shoulder's columns, where it meets the upper arm
+        x >= 11 * FINE && x < 13 * FINE && p === 's' ? [y] : [],
+      ),
+    );
+    expect(cap.length).toBeGreaterThan(0);
+    expect(cap.length).toBeLessThanOrEqual(6);
+    expect(palette.s).not.toBe(palette.a);
   });
 
   it('shows the shoulder and tricep with shading inside the arm, not dark lines', () => {

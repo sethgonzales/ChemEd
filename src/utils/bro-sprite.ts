@@ -161,14 +161,16 @@ function armMap(bro: Bro, joints: typeof FRONT) {
         if (grid[y][x] !== 'A') continue;
         const [px, py] = [x + 0.5 - s[0], y + 0.5 - s[1]];
         const d = Math.hypot(px, py);
-        const forward = px * ux + py * uy > shoulder * 0.3;
-        const capEdge = forward && d <= shoulder && d > shoulder - 1.5;
+        // only the front of the cap, a short arc rather than its whole round
+        const forward = px * ux + py * uy > shoulder * 0.85;
+        const capEdge = forward && d <= shoulder && d > shoulder - 1;
         const p: Point = [x + 0.5, y + 0.5];
         const t = ovalAt(p, tricep, s, e, upperLength * 0.32, r * 0.5);
         // the half of its edge facing up into the arm
         const above = (p[0] - tricep[0]) * uy - (p[1] - tricep[1]) * ux > 0;
         const tricepEdge = above && t <= 1 && t > 0.72;
-        if (capEdge || tricepEdge) grid[y][x] = 'a';
+        if (tricepEdge) grid[y][x] = 'a';
+        else if (capEdge) grid[y][x] = 's'; // softer still
       }
   }
   // fingers: creases across the fist below the rope
@@ -204,6 +206,7 @@ const armPalette = (color: string, darker: number) => ({
   A: shade(color, -darker),
   a: shade(color, -darker - 0.22),
   h: shade(color, 0.35 - darker * 2),
+  s: shade(color, -darker - 0.1),
   H: shade(color, -darker - 0.1),
   c: shade(color, -darker - 0.42),
   k: OUTLINE,
@@ -274,6 +277,7 @@ const FLAT: Record<string, string> = {
   A: 'A',
   a: 'A',
   h: 'A',
+  s: 'A',
   H: 'H',
   c: 'H',
   k: 'k',
