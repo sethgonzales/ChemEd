@@ -22,6 +22,7 @@ import {
   BOND_TYPE_SOURCES,
   bondType,
   canTug,
+  cleanPair,
   outcome,
   rightCalls,
   tugScene,
@@ -39,10 +40,12 @@ const CALLS = Object.keys(BOND_NAMES) as BondType[];
 function BroPicker({
   side,
   bro,
+  against,
   onPick,
 }: {
   side: 'Left' | 'Right';
   bro: Bro;
+  against: Bro; // the other side's bro: only clean matches for them are offered
   onPick: (symbol: string) => void;
 }) {
   return (
@@ -52,7 +55,7 @@ function BroPicker({
       readable
       inline
     >
-      {BROS.map((b) => (
+      {BROS.filter((b) => cleanPair(b.symbol, against.symbol)).map((b) => (
         <DropdownItem
           key={b.symbol}
           selected={b === bro}
@@ -218,9 +221,19 @@ export default function TugOfBonds() {
     >
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <BroPicker side="Left" bro={left} onPick={pick('left')} />
+          <BroPicker
+            side="Left"
+            bro={left}
+            against={right}
+            onPick={pick('left')}
+          />
           <span className="font-pixel">vs</span>
-          <BroPicker side="Right" bro={right} onPick={pick('right')} />
+          <BroPicker
+            side="Right"
+            bro={right}
+            against={left}
+            onPick={pick('right')}
+          />
         </div>
 
         <Stage label="The tug of war">

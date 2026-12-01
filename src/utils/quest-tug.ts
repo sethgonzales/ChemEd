@@ -14,9 +14,8 @@ import {
 import {
   BOND_NAMES,
   bondType,
-  canTug,
+  cleanPair,
   deltaEN,
-  exception,
   IONIC_ABOVE,
   NONPOLAR_BELOW,
   type BondType,
@@ -32,9 +31,7 @@ const GAP = 0.1; // no two bonds this close in ΔEN, in "most polar"
 // every pair of bros that's a fair question, each pair once
 const PAIRS: [Bro, Bro][] = BROS.flatMap((a, i) =>
   BROS.slice(i + 1).map((b): [Bro, Bro] => [a, b]),
-).filter(
-  ([a, b]) => canTug(a.symbol, b.symbol) && !exception(a.symbol, b.symbol),
-);
+).filter(([a, b]) => cleanPair(a.symbol, b.symbol));
 
 const bond = ([a, b]: [Bro, Bro]) => `${a.symbol}–${b.symbol}`;
 const type = ([a, b]: [Bro, Bro]) => bondType(a.symbol, b.symbol);

@@ -3,6 +3,7 @@ import {
   armWidth,
   bondType,
   canTug,
+  cleanPair,
   deltaEN,
   exception,
   rightCalls,
@@ -56,6 +57,17 @@ describe('where the ΔEN guide falls short', () => {
     expect(bondType('Al', 'Cl')).toBe('polar');
     expect(exception('Al', 'Cl')).toBe('not ionic');
     expect(rightCalls('Al', 'Cl')).toEqual(['polar']);
+  });
+
+  it('calls a pair clean when the rules agree: no borderline metal pairs, no two metals', () => {
+    expect(cleanPair('Na', 'F')).toBe(true); // metal and nonmetal, over 1.8
+    expect(cleanPair('C', 'H')).toBe(true);
+    expect(cleanPair('O', 'F')).toBe(true);
+    expect(cleanPair('Cl', 'Cl')).toBe(true);
+    expect(cleanPair('Na', 'C')).toBe(false); // metal and nonmetal, under 1.8
+    expect(cleanPair('H', 'Na')).toBe(false);
+    expect(cleanPair('Al', 'Cl')).toBe(false); // not ionic, by OpenStax
+    expect(cleanPair('Na', 'K')).toBe(false); // two metals
   });
 
   it('has nothing to flag in a clear-cut bond', () => {

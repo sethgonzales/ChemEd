@@ -51,6 +51,8 @@ All from ΔEN, the difference in Pauling electronegativity, as pure functions in
 
 ### Where ΔEN alone misleads
 
+**Only clean examples are offered** (`cleanPair`): each picker lists just the bros that make a clean match with the other side's, so the cases below can't be picked in the game (the Dungeon Quest questions use the same filter). The rules stay in the model in case that changes.
+
 - **Two metals**: no tug; Mr. G asks for a nonmetal on one side. (A game rule, so it states no fact about metallic bonding.)
 - **A metal and a nonmetal under 1.8** (e.g. Na–H, Mg–I): OpenStax 7.2 says "bonding between a metal and a nonmetal is often ionic", with MnI₂ (ΔEN 1.0) as an ionic example. The game treats every metal with a nonmetal as ionic (OpenStax 2.6: "usually"), so the rope is stolen and only ionic is the right call; Mr. G explains that ΔEN is under the line but it's a metal and a nonmetal. Aluminum chloride is the one exception kept (below).
 - **Al–Cl** (ΔEN 1.55): OpenStax 2.6 says aluminum chloride, AlCl₃, "is not ionic", so polar is the only right call.

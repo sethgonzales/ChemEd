@@ -104,34 +104,37 @@ describe('Tug of Bonds page', () => {
     );
   });
 
-  it('won’t tug two metals over one pair', async () => {
+  // the names a picker offers
+  async function offered(u: ReturnType<typeof user>, side: string) {
+    await u.click(
+      screen.getByRole('button', { name: new RegExp(`^${side} bro`) }),
+    );
+    const names = screen
+      .getAllByRole('button', { name: /^[A-Z][a-z]+ \([A-Z][a-z]?\)$/ })
+      .map((b) => b.textContent);
+    await u.keyboard('{Escape}');
+    return names;
+  }
+
+  it('offers only clean matches: a metal’s partners are nonmetals it steals from', async () => {
     const u = user();
-    render(<TugOfBonds />);
-    await choose(u, 'Left', 'Sodium');
-    await choose(u, 'Right', 'Potassium');
-    await u.click(screen.getByRole('button', { name: 'Ionic' }));
-    expect(screen.getByRole('button', { name: 'Go!' })).toBeDisabled();
-    expect(screen.getByText(/two metals/i)).toBeInTheDocument();
+    render(<TugOfBonds />); // sodium against fluorine
+    const right = await offered(u, 'Right');
+    expect(right).toContain('Fluorine (F)');
+    expect(right).toContain('Chlorine (Cl)');
+    for (const borderline of ['Carbon (C)', 'Hydrogen (H)', 'Potassium (K)'])
+      expect(right).not.toContain(borderline);
   });
 
-  it('calls any metal with a nonmetal ionic, even under the line: sodium and carbon', async () => {
+  it('filters the other way too: against carbon, no metals at all', async () => {
     const u = user();
     render(<TugOfBonds />);
-    await choose(u, 'Left', 'Sodium');
+    await choose(u, 'Left', 'Oxygen');
     await choose(u, 'Right', 'Carbon');
-    await tug(u, 'Ionic');
-    const verdict = screen.getByRole('status');
-    expect(verdict).toHaveTextContent(/^You called it!Ionic/);
-    expect(verdict).toHaveTextContent(/metal and a nonmetal/i);
-  });
-
-  it('marks a polar call on a metal and a nonmetal wrong', async () => {
-    const u = user();
-    render(<TugOfBonds />);
-    await choose(u, 'Left', 'Sodium');
-    await choose(u, 'Right', 'Hydrogen');
-    await tug(u, 'Polar covalent');
-    expect(screen.getByRole('status')).toHaveTextContent(/not quite/i);
+    const left = await offered(u, 'Left');
+    expect(left).toContain('Hydrogen (H)');
+    for (const metal of ['Sodium (Na)', 'Potassium (K)', 'Aluminum (Al)'])
+      expect(left).not.toContain(metal);
   });
 
   it('lists the bros by name and symbol only, without their values', async () => {

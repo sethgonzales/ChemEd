@@ -145,3 +145,10 @@ export function exception(a: string, b: string) {
 export const rightCalls = (a: string, b: string): BondType[] => [
   bondType(a, b),
 ];
+
+/**
+ * A clean example, where the rules of thumb agree: not two metals, and no
+ * metal with a nonmetal that ΔEN alone would call covalent
+ */
+export const cleanPair = (a: string, b: string) =>
+  canTug(a, b) && !exception(a, b);
