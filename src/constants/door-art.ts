@@ -47,7 +47,8 @@ function tugDoor(): DoorArt {
     ])
       put(x + dx, rope + dy, 'e');
   // motion streaks behind the small atom, for its harder pull
-  for (const y of [rope - 4, rope, rope + 4]) for (let x = 45; x < 48; x++) put(x, y, 's');
+  for (const y of [rope - 4, rope, rope + 4])
+    for (let x = 45; x < 48; x++) put(x, y, 's');
   return {
     rows: grid.map((r) => r.join('')),
     palette: {
