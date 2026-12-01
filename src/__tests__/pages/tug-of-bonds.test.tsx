@@ -200,3 +200,49 @@ describe('Tug of Bonds page', () => {
     expect(screen.getByText(/not to scale/i)).toBeInTheDocument();
   });
 });
+
+describe('Tug of Bonds, on a wide screen', () => {
+  const narrow = window.matchMedia;
+  beforeEach(() => {
+    window.matchMedia = (query: string) =>
+      ({
+        ...narrow(query),
+        matches: query.includes('min-width'),
+      }) as MediaQueryList;
+  });
+  afterEach(() => {
+    window.matchMedia = narrow;
+  });
+
+  it('plays it all inside the game: the pickers, Mr. G’s words and the calls are on the beach', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    for (const name of [/^Left bro/, /^Right bro/, /^Ionic$/, /^Go!$/])
+      expect(within(ring).getByRole('button', { name })).toBeInTheDocument();
+    expect(within(ring).getByText(/call it, then hit go/i)).toBeInTheDocument();
+    await tug(u, 'Ionic');
+    expect(
+      within(ring).getByRole('button', { name: 'Rematch' }),
+    ).toBeInTheDocument();
+    // the bros' trash talk after it
+    expect(within(ring).getAllByText('Sodium:').length).toBeGreaterThan(0);
+  });
+
+  it('writes Mr. G’s words on the sky in black, for contrast', () => {
+    render(<TugOfBonds />);
+    const words = screen.getByRole('region', { name: 'Mr. G, the referee' });
+    expect(words.closest('.text-black')).not.toBeNull();
+  });
+});
+
+describe('Tug of Bonds, on a phone', () => {
+  it('keeps the calls under the scene, where there’s room for them', () => {
+    render(<TugOfBonds />);
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    expect(
+      within(ring).queryByRole('button', { name: 'Go!' }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go!' })).toBeInTheDocument();
+  });
+});

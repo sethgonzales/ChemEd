@@ -156,14 +156,19 @@ function Umbrella({ x }: { x: number }) {
 export default function TugBeach({
   width,
   height,
+  above = 0,
 }: {
   width: number;
   height: number;
+  above?: number; // art px of extra sky over the top, for words and controls
 }) {
   const band = HORIZON / SKY.length;
   const seaBand = (SHORE - HORIZON) / SEA.length;
   return (
     <g aria-hidden>
+      {above > 0 && (
+        <rect x={0} y={-above} width={width} height={above} fill={SKY[0]} />
+      )}
       {SKY.map((fill, i) => (
         <rect
           key={fill}

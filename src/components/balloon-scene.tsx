@@ -15,6 +15,7 @@ import {
 } from '~/constants/balloon-world';
 import { MR_G, type Rider } from '~/constants/riders';
 import { cn } from '~/utils/cn';
+import { ON_SKY } from '~/utils/on-sky';
 import { gasInside, type Balloon, type Flight } from '~/utils/balloon';
 import {
   STRUCTURE,
@@ -753,13 +754,6 @@ interface Props {
 const RULER_WIDTH = 48; // CSS px: the height ruler down the left edge
 // CSS px: Mr. G's panel starts just past the ruler, so it never hides a height
 const PANEL_INSET = RULER_WIDTH + 8;
-
-// Writing on the sky: black on the pale blue, with a light halo to keep it
-// clear of clouds. Buttons and fields have their own backgrounds, so no halo;
-// and the "correct" green and the problems' red darken, as the light ones
-// wash out on the sky
-const ON_SKY =
-  'text-black [text-shadow:0_0_3px_rgb(255_255_255/0.9),0_0_8px_rgb(255_255_255/0.6)] [&_.text-green-300]:text-green-800 [&_.text-red-100]:text-red-800 [&_button,&_input]:[text-shadow:none]';
 
 /** One leg of the journey, side on, with the camera following the balloon */
 export default function BalloonScene({

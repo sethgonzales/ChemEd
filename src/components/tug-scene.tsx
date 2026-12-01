@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { PixelRuns } from '~/components/pixel-art';
 import type { Bro } from '~/constants/bros';
 import {
@@ -21,6 +22,8 @@ import {
   SPRITE_HEIGHT,
 } from '~/utils/bro-sprite';
 import TugBeach from '~/components/tug-beach';
+import { cn } from '~/utils/cn';
+import { ON_SKY } from '~/utils/on-sky';
 import { PIXEL } from '~/utils/pixel';
 import type { tugScene } from '~/utils/tug-of-bonds';
 
@@ -28,7 +31,10 @@ import type { tugScene } from '~/utils/tug-of-bonds';
 // on a phone as on a desktop and nobody walks out of it.
 const WIDTH = 150; // art px
 const HEIGHT = 66; // art px
+// art px of extra sky over the beach, when the words and controls play on it
+const SKY_ROOM = 24;
 const MIDDLE = WIDTH / 2;
+const MAX_WIDTH = WIDTH * PIXEL * 1.5; // CSS px
 const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
@@ -207,6 +213,8 @@ interface Props {
   label: string; // what's happening, for screen readers
   refereeFrame: Frame; // Mr. G, talking or not
   flag: Flag;
+  words?: ReactNode; // Mr. G's, on the sky to the left of him
+  controls?: ReactNode; // the student's, on the sky to the right of him
 }
 
 const ROPE_COLOR = '#7c3f12';
@@ -247,7 +255,11 @@ export default function TugScene({
   label,
   refereeFrame,
   flag,
+  words,
+  controls,
 }: Props) {
+  const onSky = words != null || controls != null;
+  const room = onSky ? SKY_ROOM : 0;
   const lostIt = (side: 'left' | 'right') =>
     scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
   const tiltOf = (side: 'left' | 'right') => {
@@ -263,14 +275,14 @@ export default function TugScene({
       ? MIDDLE + scene.right * LEAN + ROPE_HALF
       : MIDDLE + scene.left * LEAN - ROPE_HALF;
   const electronsAt = pairAt + (winnerHand - pairAt) * scene.held;
-  return (
+  const svg = (
     <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      viewBox={`0 ${-room} ${WIDTH} ${HEIGHT + room}`}
       shapeRendering="crispEdges"
       className="mx-auto block w-full"
-      style={{ maxWidth: WIDTH * PIXEL * 1.5 }}
+      style={{ maxWidth: MAX_WIDTH }}
     >
-      <TugBeach width={WIDTH} height={HEIGHT} />
+      <TugBeach width={WIDTH} height={HEIGHT} above={room} />
       {/* the middle line, drawn in the sand, where an equal share sits */}
       <line
         x1={MIDDLE}
@@ -317,5 +329,16 @@ export default function TugScene({
         ))}
       </g>
     </svg>
+  );
+  if (!onSky) return svg;
+  // either side of Mr. G, clear of him and his flag
+  const panel =
+    'absolute top-2 z-20 flex w-[42%] flex-col gap-2 has-[[aria-expanded=true]]:z-40';
+  return (
+    <div className="relative mx-auto w-full" style={{ maxWidth: MAX_WIDTH }}>
+      {svg}
+      <div className={cn(panel, 'left-2', ON_SKY)}>{words}</div>
+      <div className={cn(panel, 'right-2 items-end', ON_SKY)}>{controls}</div>
+    </div>
   );
 }

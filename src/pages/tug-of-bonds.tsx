@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Button from '~/components/button';
 import Container from '~/components/container';
 import Dropdown, { DropdownItem } from '~/components/dropdown';
@@ -18,6 +18,7 @@ import {
 import { ARRIVE_PAUSE, useMusic } from '~/utils/music-player';
 import { useMissSound, useTreasureSound } from '~/utils/sounds';
 import { Said } from '~/components/typed-text';
+import { cn } from '~/utils/cn';
 import {
   BOND_NAMES,
   BOND_TYPE_SOURCES,
@@ -115,11 +116,11 @@ function Line({ who, said }: { who: string; said: string }) {
 }
 
 /** Mr. G's calls as referee, typed out as he says them */
-function Referee({ lines }: { lines: Call[] }) {
+function Referee({ lines, onSky }: { lines: Call[]; onSky: boolean }) {
   return (
     <section
       aria-label="Mr. G, the referee"
-      className="bg-primary-700 p-3 font-pixel"
+      className={cn('font-pixel', !onSky && 'bg-primary-700 p-3')}
     >
       <div role="status" className="flex flex-col gap-1.5">
         {lines.map((l) => (
@@ -145,6 +146,8 @@ export default function TugOfBonds() {
   const [seed, setSeed] = useState(0);
 
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
+  // wide enough to play it all on the beach's sky; narrower, it stacks
+  const onSky = useMedia('(min-width: 1024px)');
   const playTreasure = useTreasureSound();
   const playMiss = useMissSound();
   const t = useFlightClock(
@@ -208,6 +211,79 @@ export default function TugOfBonds() {
             ? `The pair leans toward ${broBySymbol(winner).name}.`
             : 'The pair stays in the middle.';
 
+  const matchup = (
+    <div className="flex flex-wrap items-center gap-2">
+      <BroPicker side="Left" bro={left} against={right} onPick={pick('left')} />
+      <span className="font-pixel">vs</span>
+      <BroPicker
+        side="Right"
+        bro={right}
+        against={left}
+        onPick={pick('right')}
+      />
+    </div>
+  );
+  const words = (
+    <>
+      <Referee lines={refereeSays(left, right, phase, call)} onSky={onSky} />
+      {phase === 'done' && call && (
+        <Script left={left} right={right} seed={seed} />
+      )}
+    </>
+  );
+  const calls = (
+    <>
+      {phase === 'done' ? (
+        <div className="font-pixel">
+          <Button pressed onClick={reset}>
+            Rematch
+          </Button>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2">
+          <p className="text-sm">Call it, then hit Go:</p>
+          <div
+            role="group"
+            aria-label="Your call"
+            className="flex flex-wrap gap-2 font-pixel"
+          >
+            {CALLS.map((c) => (
+              <Button
+                key={c}
+                pressed={call === c}
+                disabled={phase === 'tugging'}
+                onClick={() => setCall(c)}
+              >
+                {BOND_NAMES[c]}
+              </Button>
+            ))}
+            <Button
+              disabled={!call || !allowed || phase === 'tugging'}
+              onClick={go}
+            >
+              Go!
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+  // with words and controls, they play on its sky
+  const tugOfWar = (words?: ReactNode, controls?: ReactNode) => (
+    <TugScene
+      words={words}
+      controls={controls}
+      left={left}
+      right={right}
+      scene={scene}
+      pulling={phase === 'tugging'}
+      crowns={[crownOf(a), crownOf(b)]}
+      label={label}
+      refereeFrame={phase === 'tugging' ? 'idle' : 'talk'}
+      flag={flag}
+    />
+  );
+
   return (
     <Container
       game
@@ -221,74 +297,26 @@ export default function TugOfBonds() {
         IONIC_LINES_SOURCE,
       ]}
     >
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <BroPicker
-            side="Left"
-            bro={left}
-            against={right}
-            onPick={pick('left')}
-          />
-          <span className="font-pixel">vs</span>
-          <BroPicker
-            side="Right"
-            bro={right}
-            against={left}
-            onPick={pick('right')}
-          />
-        </div>
-
+      {onSky ? (
         <Stage label="The tug of war">
-          <TugScene
-            left={left}
-            right={right}
-            scene={scene}
-            pulling={phase === 'tugging'}
-            crowns={[crownOf(a), crownOf(b)]}
-            label={label}
-            refereeFrame={phase === 'tugging' ? 'idle' : 'talk'}
-            flag={flag}
-          />
-          <Referee lines={refereeSays(left, right, phase, call)} />
-          {phase === 'done' && call && (
-            <Script left={left} right={right} seed={seed} />
+          {tugOfWar(
+            words,
+            <>
+              {matchup}
+              {calls}
+            </>,
           )}
         </Stage>
-
-        {phase === 'done' ? (
-          <div className="font-pixel">
-            <Button pressed onClick={reset}>
-              Rematch
-            </Button>
-          </div>
-        ) : (
-          <div className="flex flex-col gap-2">
-            <p className="text-sm">Call it, then hit Go:</p>
-            <div
-              role="group"
-              aria-label="Your call"
-              className="flex flex-wrap gap-2 font-pixel"
-            >
-              {CALLS.map((c) => (
-                <Button
-                  key={c}
-                  pressed={call === c}
-                  disabled={phase === 'tugging'}
-                  onClick={() => setCall(c)}
-                >
-                  {BOND_NAMES[c]}
-                </Button>
-              ))}
-              <Button
-                disabled={!call || !allowed || phase === 'tugging'}
-                onClick={go}
-              >
-                Go!
-              </Button>
-            </div>
-          </div>
-        )}
-      </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {matchup}
+          <Stage label="The tug of war">
+            {tugOfWar()}
+            {words}
+          </Stage>
+          {calls}
+        </div>
+      )}
     </Container>
   );
 }
