@@ -121,7 +121,6 @@ const wholes = (notes: string) => even(notes, 4);
 const MINOR = [0, 2, 3, 5, 7, 8, 10];
 const MINOR_LEADING = [...MINOR, 11]; // with the raised 7th at cadences
 const DORIAN = [0, 2, 3, 5, 7, 9, 10];
-const MIXOLYDIAN = [0, 2, 4, 5, 7, 9, 10]; // major, with a flat seventh: arena rock
 const PHRYGIAN_DOMINANT = [0, 1, 4, 5, 7, 8, 10]; // the sound of the desert
 const WHOLE_TONE = [0, 2, 4, 6, 8, 10]; // even steps, nowhere to land
 
@@ -198,6 +197,18 @@ const balloonVoice = (twoBeats: (chord: string[]) => string) =>
   BALLOON_CHORDS.map((bar) =>
     bar.map((chord) => repeat(twoBeats(chord), 2 / bar.length)).join(' '),
   ).join(' ');
+
+// Tug of Bonds' riff: the hook, stabbed, then four bars driving eighths
+const TUG_RIFF = bars(
+  'A2:0.75 -:0.25 A2:0.5 A2:0.5 -:0.5 G2:0.5 A2:1',
+  'F2:1.5 -:0.5 G2:1.5 -:0.5',
+  'A2:0.75 -:0.25 A2:0.5 A2:0.5 -:0.5 G2:0.5 A2:1',
+  'F2:1 G2:1 C3:1.5 -:0.5',
+  eighths('A2', 4),
+  eighths('F2', 4),
+  eighths('C3', 4),
+  eighths('G2', 4),
+);
 
 const WRITTEN: Record<string, Track> = {
   // the gate and map: background music while choosing. A minor, slow and
@@ -452,44 +463,19 @@ const WRITTEN: Record<string, Track> = {
     ],
   },
 
-  // Tug of Bonds: hair rock for a prize fight. Big overdriven power chords
-  // left to ring, moving E, D, A (I, flat VII, IV), over straight eighths on
-  // the bass and a plain backbeat: kick on one and three, snare on two and
-  // four. No melody on top: the riff is the tune.
+  // Tug of Bonds: a training-montage rock theme. A minor, lifted by its
+  // major chords (F, G and C: flat VI, flat VII and III) so it's hopeful as
+  // well as driven. Stabbed chords for the hook, then the band drives
+  // straight eighths; the bass locked an octave under the guitar, kick on
+  // one and three, snare on two and four.
   tug: {
-    bpm: 120,
-    key: { tonic: 'E', scale: MIXOLYDIAN },
+    bpm: 112,
+    key: { tonic: 'A', scale: MINOR },
     voices: [
-      { instrument: 'kick', volume: 0.09, notes: repeat('E2:1 -:1', 16) },
-      { instrument: 'snare', volume: 0.06, notes: repeat('-:1 E3:1', 16) },
-      {
-        instrument: 'guitar',
-        volume: 0.06,
-        notes: bars(
-          'E2:2 D3:1 A2:1',
-          'E2:4',
-          'E2:2 D3:1 A2:1',
-          'A2:2 B2:2',
-          'A2:2 D3:2',
-          'E2:2 D3:1 A2:1',
-          'A2:2 B2:2',
-          'E2:3 -:1',
-        ),
-      },
-      {
-        instrument: 'bass',
-        volume: 0.05,
-        notes: bars(
-          eighths('E2', 2) + ' ' + eighths('D2', 1) + ' ' + eighths('A1', 1),
-          eighths('E2', 4),
-          eighths('E2', 2) + ' ' + eighths('D2', 1) + ' ' + eighths('A1', 1),
-          eighths('A1', 2) + ' ' + eighths('B1', 2),
-          eighths('A1', 2) + ' ' + eighths('D2', 2),
-          eighths('E2', 2) + ' ' + eighths('D2', 1) + ' ' + eighths('A1', 1),
-          eighths('A1', 2) + ' ' + eighths('B1', 2),
-          eighths('E2', 3) + ' -:1',
-        ),
-      },
+      { instrument: 'kick', volume: 0.09, notes: repeat('A1:1 -:1', 16) },
+      { instrument: 'snare', volume: 0.06, notes: repeat('-:1 A2:1', 16) },
+      { instrument: 'guitar', volume: 0.06, notes: TUG_RIFF },
+      { instrument: 'bass', volume: 0.05, notes: octaveDown(TUG_RIFF) },
     ],
   },
 

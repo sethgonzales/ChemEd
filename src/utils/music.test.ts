@@ -96,31 +96,46 @@ describe('the soundtrack', () => {
     expect(balloon.voices.some((v) => v.instrument === 'pad')).toBe(false);
   });
 
-  describe('Tug of Bonds’ theme: hard rock for a prize fight', () => {
+  describe('Tug of Bonds’ theme: a training-montage rock track', () => {
     const tug = THEMES.tug;
     const voice = (i: string) => tug.voices.find((v) => v.instrument === i)!;
 
     const played = (i: string) =>
       parseVoice(voice(i).notes).filter((e) => e.note !== '-');
 
-    it('drives at a rock tempo, in hair rock’s key: a major third and a flat seventh', () => {
-      expect(tug.bpm).toBeGreaterThanOrEqual(110);
-      expect(tug.bpm).toBeLessThanOrEqual(140);
-      expect(tug.key.scale).toContain(4); // a major third
-      expect(tug.key.scale).toContain(10); // a flat seventh
+    it('drives at a montage tempo, in a minor key', () => {
+      expect(tug.bpm).toBeGreaterThanOrEqual(104);
+      expect(tug.bpm).toBeLessThanOrEqual(124);
+      expect(tug.key.scale[2]).toBe(3); // a minor third
     });
 
-    it('rings out big power chords on a distorted guitar, over a driving bass', () => {
-      const chords = played('guitar');
-      const held = chords.reduce((sum, e) => sum + e.beats, 0) / chords.length;
-      expect(held).toBeGreaterThanOrEqual(1.5); // held, not chugged
+    it('lifts the minor key with major chords: i, flat VI, flat VII and III', () => {
+      const roots = new Set(played('guitar').map((e) => e.note.slice(0, -1)));
+      for (const r of ['A', 'F', 'G', 'C']) expect(roots.has(r)).toBe(true);
+    });
+
+    it('stabs chords with gaps between them, then drives straight eighths', () => {
+      const notes = played('guitar');
+      const half = trackBeats(tug) / 2;
+      // a gap: a note that ends before the next one starts
+      const gapAfter = (i: number) =>
+        notes[i].beat + notes[i].beats < notes[i + 1].beat;
+      const opening = notes.filter((e) => e.beat < half);
+      expect(opening.some((_, i) => gapAfter(i))).toBe(true); // stabs
+      const drive = notes.filter((e) => e.beat >= half);
+      expect(drive.every((e) => e.beats === 0.5)).toBe(true);
+      expect(drive.reduce((sum, e) => sum + e.beats, 0)).toBe(half); // no gaps
+    });
+
+    it('locks the bass to the guitar, an octave down', () => {
+      const hz = (e: { note: string }) => noteHz(e.note);
+      const guitar = played('guitar');
       const bass = played('bass');
-      expect(bass.every((e) => e.beats === 0.5)).toBe(true); // straight eighths
-    });
-
-    it('moves E, D, A: arena rock’s I, flat VII, IV', () => {
-      const roots = new Set(played('guitar').map((e) => e.note[0]));
-      for (const r of ['E', 'D', 'A']) expect(roots.has(r)).toBe(true);
+      expect(bass).toHaveLength(guitar.length);
+      bass.forEach((e, i) => {
+        expect(e.beat).toBe(guitar[i].beat);
+        expect(hz(guitar[i]) / hz(e)).toBeCloseTo(2);
+      });
     });
 
     it('has no lead melody, which on a square wave sounds more East than arena', () => {
