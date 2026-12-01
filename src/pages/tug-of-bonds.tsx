@@ -212,7 +212,9 @@ export default function TugOfBonds() {
             : 'The pair stays in the middle.';
 
   const matchup = (
-    <div className="flex flex-wrap items-center gap-2">
+    <div
+      className={cn('flex flex-wrap items-center', onSky ? 'gap-3' : 'gap-2')}
+    >
       <BroPicker side="Left" bro={left} against={right} onPick={pick('left')} />
       <span className="font-pixel">vs</span>
       <BroPicker
@@ -241,11 +243,15 @@ export default function TugOfBonds() {
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          <p className="text-sm">Call it, then hit Go:</p>
+          {/* on the sky, Mr. G asks for the call himself */}
+          {!onSky && <p className="text-sm">Call it, then hit Go:</p>}
           <div
             role="group"
             aria-label="Your call"
-            className="flex flex-wrap gap-2 font-pixel"
+            className={cn(
+              'flex flex-wrap font-pixel',
+              onSky ? 'gap-3' : 'gap-2',
+            )}
           >
             {CALLS.map((c) => (
               <Button

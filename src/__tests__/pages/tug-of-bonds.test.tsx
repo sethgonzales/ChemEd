@@ -220,7 +220,6 @@ describe('Tug of Bonds, on a wide screen', () => {
     const ring = screen.getByRole('region', { name: 'The tug of war' });
     for (const name of [/^Left bro/, /^Right bro/, /^Ionic$/, /^Go!$/])
       expect(within(ring).getByRole('button', { name })).toBeInTheDocument();
-    expect(within(ring).getByText(/call it, then hit go/i)).toBeInTheDocument();
     await tug(u, 'Ionic');
     expect(
       within(ring).getByRole('button', { name: 'Rematch' }),
@@ -229,10 +228,22 @@ describe('Tug of Bonds, on a wide screen', () => {
     expect(within(ring).getAllByText('Sodium:').length).toBeGreaterThan(0);
   });
 
-  it('writes Mr. G’s words on the sky in black, for contrast', () => {
+  it('puts the pickers, then the calls and Go, together at the top left', () => {
+    render(<TugOfBonds />);
+    const controls = screen.getByRole('group', { name: 'Your match' });
+    for (const name of [/^Left bro/, /^Right bro/, /^Ionic$/, /^Go!$/])
+      expect(
+        within(controls).getByRole('button', { name }),
+      ).toBeInTheDocument();
+    expect(controls).toHaveClass('top-2', 'left-2');
+  });
+
+  it('puts Mr. G’s words on a solid panel at the bottom right, white on dark to read', () => {
     render(<TugOfBonds />);
     const words = screen.getByRole('region', { name: 'Mr. G, the referee' });
-    expect(words.closest('.text-black')).not.toBeNull();
+    const panel = words.parentElement!;
+    expect(panel).toHaveClass('bottom-2', 'right-2', 'text-white');
+    expect(words.closest('.text-black')).toBeNull();
   });
 });
 

@@ -157,10 +157,12 @@ export default function TugBeach({
   width,
   height,
   above = 0,
+  below = 0,
 }: {
   width: number;
   height: number;
-  above?: number; // art px of extra sky over the top, for words and controls
+  above?: number; // art px of extra sky over the top, for controls
+  below?: number; // art px of extra sand under the bottom, for words
 }) {
   const band = HORIZON / SKY.length;
   const seaBand = (SHORE - HORIZON) / SEA.length;
@@ -196,7 +198,13 @@ export default function TugBeach({
       {GLINTS.map(([x, y, w]) => (
         <rect key={x} x={x} y={y} width={w} height={1} fill="#cfe9f7" />
       ))}
-      <rect x={0} y={SHORE} width={width} height={height - SHORE} fill={SAND} />
+      <rect
+        x={0}
+        y={SHORE}
+        width={width}
+        height={height + below - SHORE}
+        fill={SAND}
+      />
       <rect x={0} y={SHORE} width={width} height={2} fill={WET_SAND} />
       {SPECKS.map(([x, y]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={SPECK} />

@@ -31,8 +31,10 @@ import type { tugScene } from '~/utils/tug-of-bonds';
 // on a phone as on a desktop and nobody walks out of it.
 const WIDTH = 150; // art px
 const HEIGHT = 66; // art px
-// art px of extra sky over the beach, when the words and controls play on it
-const SKY_ROOM = 24;
+// art px of extra beach, when the controls and words play on it: sky over
+// the top for the controls, sand under the bros for Mr. G's words
+const SKY_ROOM = 18;
+const SAND_ROOM = 26;
 const MIDDLE = WIDTH / 2;
 const MAX_WIDTH = WIDTH * PIXEL * 1.5; // CSS px
 const GROUND = 58; // y where the bros stand, on the sand
@@ -259,7 +261,7 @@ export default function TugScene({
   controls,
 }: Props) {
   const onSky = words != null || controls != null;
-  const room = onSky ? SKY_ROOM : 0;
+  const [above, below] = onSky ? [SKY_ROOM, SAND_ROOM] : [0, 0];
   const lostIt = (side: 'left' | 'right') =>
     scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
   const tiltOf = (side: 'left' | 'right') => {
@@ -277,18 +279,18 @@ export default function TugScene({
   const electronsAt = pairAt + (winnerHand - pairAt) * scene.held;
   const svg = (
     <svg
-      viewBox={`0 ${-room} ${WIDTH} ${HEIGHT + room}`}
+      viewBox={`0 ${-above} ${WIDTH} ${HEIGHT + above + below}`}
       shapeRendering="crispEdges"
       className="mx-auto block w-full"
       style={{ maxWidth: MAX_WIDTH }}
     >
-      <TugBeach width={WIDTH} height={HEIGHT} above={room} />
+      <TugBeach width={WIDTH} height={HEIGHT} above={above} below={below} />
       {/* the middle line, drawn in the sand, where an equal share sits */}
       <line
         x1={MIDDLE}
         x2={MIDDLE}
         y1={STAND_TOP + 2}
-        y2={HEIGHT}
+        y2={HEIGHT + below}
         strokeWidth={0.5}
         strokeDasharray="1.5 1.5"
         stroke="#8a6a3a"
@@ -331,14 +333,24 @@ export default function TugScene({
     </svg>
   );
   if (!onSky) return svg;
-  // either side of Mr. G, clear of him and his flag
-  const panel =
-    'absolute top-2 z-20 flex w-[42%] flex-col gap-2 has-[[aria-expanded=true]]:z-40';
   return (
     <div className="relative mx-auto w-full" style={{ maxWidth: MAX_WIDTH }}>
       {svg}
-      <div className={cn(panel, 'left-2', ON_SKY)}>{words}</div>
-      <div className={cn(panel, 'right-2 items-end', ON_SKY)}>{controls}</div>
+      {/* the controls across the sky, over Mr. G's head */}
+      <div
+        role="group"
+        aria-label="Your match"
+        className={cn(
+          'absolute top-2 left-2 z-20 flex flex-col items-start gap-3 has-[[aria-expanded=true]]:z-40',
+          ON_SKY,
+        )}
+      >
+        {controls}
+      </div>
+      {/* Mr. G's words on a panel of their own, to read, down on the sand */}
+      <div className="absolute right-2 bottom-2 z-20 flex w-[55%] flex-col gap-2 rounded-sm bg-primary-700/90 p-3 text-white">
+        {words}
+      </div>
     </div>
   );
 }
