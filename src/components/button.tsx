@@ -20,6 +20,8 @@ interface Props extends HoldEvents {
   type?: 'button' | 'submit'; // submit for buttons that send a form
   children: ReactNode;
   pressed?: boolean; // highlighted, and announced as a toggle when set
+  outline?: boolean; // highlight a pressed button with an accent outline, not a fill
+  main?: boolean; // the one main action: filled with the accent
   expanded?: boolean; // opens a panel: announced as open or closed when set
   disabled?: boolean;
 }
@@ -28,6 +30,8 @@ export default function Button({
   onClick,
   children,
   pressed,
+  outline = false,
+  main = false,
   expanded,
   disabled,
   type = 'button',
@@ -45,9 +49,12 @@ export default function Button({
         PIXEL_CONTROL,
         'px-3 pt-2 pb-2.5 text-base cursor-pointer',
         'disabled:opacity-40 disabled:cursor-not-allowed',
-        pressed
+        (pressed && !outline) || main
           ? 'bg-secondary-500 text-text-secondary'
           : 'bg-primary-700 hover:bg-primary-800 text-white',
+        // an inset ring, as the pixel corners' clip-path cuts an outline off;
+        // it stacks with the button's own shadow
+        pressed && outline && 'ring-4 ring-inset ring-secondary-500',
       )}
     >
       {children}

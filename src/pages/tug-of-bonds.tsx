@@ -51,7 +51,6 @@ function BroPicker({
       // in the bro's own colour, to stand apart from the call buttons
       style={{ backgroundColor: bro.color }}
       className="text-black hover:brightness-90"
-      readable
       inline
     >
       {BROS.filter((b) => cleanPair(b.symbol, against.symbol)).map((b) => (
@@ -236,6 +235,7 @@ export default function TugOfBonds() {
               <Button
                 key={c}
                 pressed={call === c}
+                outline
                 disabled={phase === 'tugging'}
                 onClick={() => setCall(c)}
               >
@@ -243,6 +243,7 @@ export default function TugOfBonds() {
               </Button>
             ))}
             <Button
+              main
               disabled={!call || !allowed || phase === 'tugging'}
               onClick={go}
             >

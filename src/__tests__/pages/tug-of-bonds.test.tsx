@@ -231,14 +231,18 @@ describe('Tug of Bonds, on a wide screen', () => {
     const ring = screen.getByRole('region', { name: 'The tug of war' });
     const sodium = within(ring).getByRole('note', { name: 'Sodium says' });
     const fluorine = within(ring).getByRole('note', { name: 'Fluorine says' });
-    // each reaching outward from its bro, clear of Mr. G in the middle
-    expect(parseFloat(sodium.style.right)).toBeGreaterThan(50);
-    expect(parseFloat(fluorine.style.left)).toBeGreaterThan(50);
+    // each centred over its own bro: sodium's left of the middle, fluorine's right
+    const centre = (el: HTMLElement) =>
+      parseFloat(el.style.left.match(/calc\(([\d.]+)%/)![1]);
+    expect(centre(sodium)).toBeLessThan(50);
+    expect(centre(fluorine)).toBeGreaterThan(50);
     const column = screen.getByRole('region', {
       name: 'Mr. G, the referee',
     }).parentElement!;
     expect(column).not.toContainElement(sodium);
     expect(column).not.toContainElement(fluorine);
+    // said in the game's text, like Mr. G
+    expect(sodium).toHaveClass('font-pixel');
   });
 
   it('keeps the scene its own height: the beach runs on sideways, with a strip for Mr. G’s words', () => {
@@ -260,7 +264,12 @@ describe('Tug of Bonds, on a wide screen', () => {
       expect(
         within(controls).getByRole('button', { name }),
       ).toBeInTheDocument();
-    expect(controls).toHaveClass('top-2', 'left-2', 'flex-wrap');
+    expect(controls).toHaveClass(
+      'top-2',
+      'left-2',
+      'flex-wrap',
+      'justify-between', // the pickers apart from the calls
+    );
     expect(controls).not.toHaveClass('flex-col');
   });
 
@@ -283,7 +292,28 @@ describe('Tug of Bonds, on a phone', () => {
   });
 });
 
+describe('Tug of Bonds’ buttons', () => {
+  it('fills Go as the main action, and marks the chosen call with an outline only', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await u.click(screen.getByRole('button', { name: 'Ionic' }));
+    expect(screen.getByRole('button', { name: 'Go!' })).toHaveClass(
+      'bg-secondary-500',
+    );
+    const ionic = screen.getByRole('button', { name: 'Ionic' });
+    expect(ionic).toHaveAttribute('aria-pressed', 'true');
+    expect(ionic).not.toHaveClass('bg-secondary-500');
+  });
+});
+
 describe('Tug of Bonds’ pickers', () => {
+  it('follow the game’s text setting, in the pixel font like everything else', () => {
+    render(<TugOfBonds />);
+    const picker = screen.getByRole('button', { name: /^Left bro/ });
+    expect(picker).toHaveClass('font-pixel');
+    expect(picker).not.toHaveClass('font-sans');
+  });
+
   it('wears each bro’s own colour, apart from the call buttons', async () => {
     const u = user();
     render(<TugOfBonds />);

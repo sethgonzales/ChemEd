@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { PixelRuns } from '~/components/pixel-art';
 import type { Bro } from '~/constants/bros';
 import {
@@ -37,8 +37,10 @@ const MAX_SCALE = PIXEL * 1.5; // CSS px per art px, at most
 // art px more beach to the right, when Mr. G's words play on it: the scene
 // runs on sideways rather than growing taller
 const WORDS_ROOM = 50;
-const BUBBLE_GAP = 4; // art px from a bro's head up to their speech bubble
-const TAIL_IN = 4; // art px a bubble reaches past its bro's head, toward the middle
+const BUBBLE_GAP = 2; // art px from the top of a bro's head (or crown) to their bubble's tail
+const CROWN_HEIGHT = 5; // art px the crown sits above the head
+const BUBBLE_WIDTH = 14; // rem
+const TAIL = 6; // CSS px, the bubble's tail
 const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
@@ -330,49 +332,60 @@ export default function TugScene({
         role="group"
         aria-label="Your match"
         className={cn(
-          'absolute top-2 right-2 left-2 z-20 flex flex-wrap items-center gap-3 has-[[aria-expanded=true]]:z-40',
+          'absolute top-2 right-2 left-2 z-20 flex flex-wrap items-center justify-between gap-3 has-[[aria-expanded=true]]:z-40',
           ON_SKY,
         )}
       >
         {controls}
       </div>
-      {(['left', 'right'] as const).map((side) => {
+      {(['left', 'right'] as const).map((side, i) => {
         const said = quips.filter((q) => q.side === side);
         if (!said.length) return null;
         const bro = side === 'left' ? left : right;
-        const { sprite, tileX, tileTop } = placeBro(bro, side, scene[side]);
-        const head = tileX + sprite.tile.width / 2;
+        const { sprite, x, tileX, tileTop } = placeBro(bro, side, scene[side]);
+        // the top of the head, or crown, turned with the bro's lean about their feet
+        const turn =
+          ((side === 'left' ? -1 : 1) * tiltOf(side) * Math.PI) / 180;
+        const [px, py] = [x + sprite.width / 2, GROUND];
+        const [dx, dy] = [
+          tileX + sprite.tile.width / 2 - px,
+          tileTop - (crowned[i] ? CROWN_HEIGHT : 0) - py,
+        ];
+        const headX = px + dx * Math.cos(turn) - dy * Math.sin(turn);
+        const headY = py + dx * Math.sin(turn) + dy * Math.cos(turn);
         const pct = (v: number, of: number) => `${(v / of) * 100}%`;
+        const tailAt = pct(HEIGHT - headY + BUBBLE_GAP, HEIGHT);
         return (
-          // over the bro's head, reaching outward, clear of Mr. G
-          <div
-            key={side}
-            role="note"
-            aria-label={`${bro.name} says`}
-            className={cn(
-              'absolute z-10 flex w-max flex-col gap-1 rounded-sm bg-white/90 px-2 py-1.5 text-sm text-black shadow',
-              // a tail down to the bro
-              'after:absolute after:top-full after:border-6 after:border-transparent after:border-t-white/90',
-              side === 'left' ? 'after:right-2' : 'after:left-2',
-            )}
-            style={{
-              bottom: pct(HEIGHT - tileTop + BUBBLE_GAP, HEIGHT),
-              // no wider than the room out to the edge
-              ...(side === 'left'
-                ? {
-                    right: pct(width - head - TAIL_IN, width),
-                    maxWidth: `min(10rem, calc(${pct(head + TAIL_IN, width)} - 0.5rem))`,
-                  }
-                : {
-                    left: pct(head - TAIL_IN, width),
-                    maxWidth: `min(10rem, calc(${pct(width - head + TAIL_IN, width)} - 0.5rem))`,
-                  }),
-            }}
-          >
-            {said.map((q) => (
-              <p key={q.text}>{q.text}</p>
-            ))}
-          </div>
+          <Fragment key={side}>
+            {/* centred over the bro, but kept on the beach */}
+            <div
+              role="note"
+              aria-label={`${bro.name} says`}
+              className="absolute z-10 flex flex-col gap-1 rounded-sm bg-white/90 px-2 py-1.5 font-pixel text-sm text-black shadow"
+              style={{
+                width: `${BUBBLE_WIDTH}rem`,
+                bottom: `calc(${tailAt} + ${TAIL}px)`,
+                left: `clamp(0.5rem, calc(${pct(headX, width)} - ${BUBBLE_WIDTH / 2}rem), calc(${pct(WIDTH, width)} - ${BUBBLE_WIDTH + 0.5}rem))`,
+              }}
+            >
+              {said.map((q) => (
+                <p key={q.text}>{q.text}</p>
+              ))}
+            </div>
+            {/* its tail, pointing right at them */}
+            <div
+              aria-hidden
+              className="absolute z-10 h-0 w-0 border-x-transparent border-t-white/90"
+              style={{
+                bottom: tailAt,
+                left: `calc(${pct(headX, width)} - ${TAIL}px)`,
+                borderLeftWidth: TAIL,
+                borderRightWidth: TAIL,
+                borderTopWidth: TAIL,
+                borderStyle: 'solid',
+              }}
+            />
+          </Fragment>
         );
       })}
       {/* Mr. G's words in a column on the extra beach at the bottom right,
