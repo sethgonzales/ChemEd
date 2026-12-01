@@ -22,7 +22,7 @@ const ROSTER: [string, string, string][] = [
   ['Mg', 'Magnesium', '#86efac'],
   ['Al', 'Aluminum', '#cbd5e1'],
   ['P', 'Phosphorus', '#fb923c'],
-  ['H', 'Hydrogen', '#f8fafc'],
+  ['H', 'Hydrogen', '#d4d4d8'],
   ['C', 'Carbon', '#64748b'],
   ['S', 'Sulfur', '#facc15'],
   ['I', 'Iodine', '#9333ea'],

@@ -65,6 +65,22 @@ describe('a bro’s sprite', () => {
     }
   });
 
+  it('keeps every bro’s eye whites visible against their body, so no one looks blank-eyed', () => {
+    // WCAG relative luminance and contrast ratio
+    const luminance = (hex: string) => {
+      const [r, g, b] = [1, 3, 5]
+        .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+        .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const blankEyed = BROS.filter((b) => {
+      const { e, B } = broSprite(b, 'right').body.palette;
+      const [hi, lo] = [luminance(e), luminance(B)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05) < 1.35;
+    }).map((b) => b.symbol);
+    expect(blankEyed).toEqual([]);
+  });
+
   it('draws the arms at four times the body’s pixel density, for rounded muscles', () => {
     expect(ARM_SCALE).toBe(0.25);
   });
