@@ -5,6 +5,7 @@ import Dropdown, { DropdownItem } from '~/components/dropdown';
 import Stage from '~/components/stage';
 import TugScene, { type Crown } from '~/components/tug-scene';
 import { BROS, broBySymbol, type Bro } from '~/constants/bros';
+import { COVALENT_RADIUS_SOURCE } from '~/constants/covalent-radius';
 import { ELECTRONEGATIVITY_SOURCE } from '~/constants/electronegativity';
 import {
   DRAW_LINES,
@@ -211,10 +212,11 @@ export default function TugOfBonds() {
     <Container
       game
       header="Tug of Bonds"
-      description="Pick two atoms and call the bond. Their arms are their electronegativity: watch where the shared pair ends up."
+      description="Pick two atoms and call the bond. Their arms are their electronegativity and their size is their atomic radius (not to scale): watch where the shared pair ends up."
       backHref="/"
       sources={[
         ELECTRONEGATIVITY_SOURCE,
+        COVALENT_RADIUS_SOURCE,
         ...BOND_TYPE_SOURCES,
         IONIC_LINES_SOURCE,
       ]}

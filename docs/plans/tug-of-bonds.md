@@ -8,7 +8,7 @@ It's a game, so it's in `GAMES` (`src/constants/index.ts`), plays in its own sce
 
 ## The bros
 
-A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bonding, each drawn in pixel art (`src/utils/bro-sprite.ts`) as a round body with two short arms drawn at four times the body's pixel density from rounded shapes (shoulder, upper arm and bicep, a slight bend at the elbow, forearm, fist), both hands on the rope, as strong as their **Pauling electronegativity**, from `ELECTRONEGATIVITY` in `src/constants/electronegativity.ts` (cited as `paulingEN`), and stick legs (they all skip leg day). The tug happens on a beach (`src/components/tug-beach.tsx`), a place of its own like Balloon Riser's sky:
+A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bonding, each drawn in pixel art (`src/utils/bro-sprite.ts`) as a round body with two short arms drawn at four times the body's pixel density from rounded shapes (shoulder, upper arm and bicep, a slight bend at the elbow, forearm, fist), both hands on the rope, as strong as their **Pauling electronegativity**, from `ELECTRONEGATIVITY` in `src/constants/electronegativity.ts` (cited as `paulingEN`), a body as big as their atom (single-bond covalent radius, Cordero et al. 2008, cited as `cordero`; mapped onto 9 to 17 px across, hydrogen to potassium, so the order is true but it's not to scale, and the page says so), and stick legs (they all skip leg day). Every bro stands on the same ground with their hands at one height, so the rope runs level. The tug happens on a beach (`src/components/tug-beach.tsx`), a place of its own like Balloon Riser's sky:
 
 | Element | EN | Arms (art px) |
 |---|---|---|

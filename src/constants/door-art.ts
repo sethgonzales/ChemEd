@@ -4,7 +4,7 @@
 // and Mr. G, and fits within ART_WIDTH × ART_HEIGHT.
 
 import { broBySymbol } from '~/constants/bros';
-import { broSprite, flatSprite, HAND } from '~/utils/bro-sprite';
+import { broSprite, flatSprite, HAND_Y } from '~/utils/bro-sprite';
 
 export const ART_WIDTH = 48;
 export const ART_HEIGHT = 36;
@@ -43,7 +43,7 @@ function tugDoor(): DoorArt {
   const rows = na.rows.map(
     (row, y) =>
       recolor(row, naLetters) +
-      (y === Math.floor(HAND.y) ? rope : '.'.repeat(ROPE_GAP)) +
+      (y === Math.floor(HAND_Y) ? rope : '.'.repeat(ROPE_GAP)) +
       recolor(f.rows[y], fLetters),
   );
   return {

@@ -193,4 +193,10 @@ describe('Tug of Bonds page', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Chemistry 2e, section 7.2/)).toBeInTheDocument();
   });
+
+  it('cites the atomic radii the bros are sized by, and says they’re not to scale', () => {
+    render(<TugOfBonds />);
+    expect(screen.getByText(/Covalent radii revisited/)).toBeInTheDocument();
+    expect(screen.getByText(/not to scale/i)).toBeInTheDocument();
+  });
 });

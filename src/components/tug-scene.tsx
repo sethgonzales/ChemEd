@@ -15,12 +15,10 @@ import {
 } from '~/constants/referee-outfit';
 import {
   ARM_SCALE,
-  BACK_HAND,
   broSprite,
-  HAND,
+  GRIP,
+  HAND_Y,
   SPRITE_HEIGHT,
-  SPRITE_WIDTH,
-  TILE,
 } from '~/utils/bro-sprite';
 import TugBeach from '~/components/tug-beach';
 import { PIXEL } from '~/utils/pixel';
@@ -34,11 +32,11 @@ const MIDDLE = WIDTH / 2;
 const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
-const ROPE_END = ROPE_HALF + HAND.x - BACK_HAND.x + 1; // art px, past the back hand
+const ROPE_END = ROPE_HALF + GRIP + 1; // art px, past the back hand
 const PULL_TILT = 8; // degrees a bro leans back while pulling
 const FALL_TILT = 22; // degrees the robbed bro staggers back
 const BRO_TOP = GROUND - SPRITE_HEIGHT;
-const ROPE_Y = BRO_TOP + HAND.y; // through the middle of the fists
+const ROPE_Y = BRO_TOP + HAND_Y; // through the middle of the fists
 const SNAP_GAP = 6; // art px a snapped rope's ends spring apart
 const SNAP_DROP = 6; // art px its pieces fall as they fade
 
@@ -75,12 +73,13 @@ function TuggingBro({
   const sprite = broSprite(bro, side === 'left' ? 'right' : 'left', pose);
   // each bro's fist sits a rope's half-length out from where they're pulled to
   const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
-  const x = side === 'left' ? fist - HAND.x : fist - (SPRITE_WIDTH - HAND.x);
-  const tileX =
-    x + (side === 'left' ? TILE.x : SPRITE_WIDTH - TILE.x - TILE.width);
+  const { width, hand, tile } = sprite; // each bro's size is its own
+  const x = side === 'left' ? fist - hand.x : fist - (width - hand.x);
+  const tileX = x + (side === 'left' ? tile.x : width - tile.x - tile.width);
+  const tileTop = BRO_TOP + tile.y;
   const rotate = side === 'left' ? -tilt : tilt;
   return (
-    <g transform={`rotate(${rotate} ${x + SPRITE_WIDTH / 2} ${GROUND})`}>
+    <g transform={`rotate(${rotate} ${x + width / 2} ${GROUND})`}>
       {/* the back arm behind the body, the front one over it, both at four
           times the body's pixel density */}
       <g transform={`translate(${x} ${BRO_TOP}) scale(${ARM_SCALE})`}>
@@ -93,8 +92,8 @@ function TuggingBro({
         <PixelRuns {...sprite.arms.front} />
       </g>
       <text
-        x={tileX + TILE.width / 2}
-        y={BRO_TOP + TILE.height - 2.5}
+        x={tileX + tile.width / 2}
+        y={tileTop + tile.height - 2.5}
         textAnchor="middle"
         fontSize={5.5}
         className="font-pixel"
@@ -105,17 +104,19 @@ function TuggingBro({
       {crown && (
         <>
           {crown !== 'Beta' && (
-            <g transform={`translate(${tileX + 2.5} ${BRO_TOP - 5})`}>
+            <g
+              transform={`translate(${tileX + tile.width / 2 - 3.5} ${tileTop - 5})`}
+            >
               <PixelRuns {...CROWN} />
             </g>
           )}
           <text
             // kept inside the scene when its bro has walked to the edge
             x={Math.min(
-              Math.max(tileX + TILE.width / 2, LABEL_HALF),
+              Math.max(tileX + tile.width / 2, LABEL_HALF),
               WIDTH - LABEL_HALF,
             )}
-            y={BRO_TOP - (crown === 'Beta' ? 2 : 7)}
+            y={tileTop - (crown === 'Beta' ? 2 : 7)}
             textAnchor="middle"
             fontSize={4.5}
             stroke={INK}
