@@ -74,8 +74,8 @@ function inLimb(p: Point, a: Point, b: Point, ra: number, rb: number) {
   return Math.hypot(p[0] - q[0], p[1] - q[1]) <= ra + (rb - ra) * t;
 }
 
-/** Inside an oval centred on c, long along the direction from a to b */
-function inOval(
+/** Where p is in an oval centred on c, long along a to b: 1 at its edge */
+function ovalAt(
   p: Point,
   c: Point,
   a: Point,
@@ -88,8 +88,9 @@ function inOval(
   const [px, py] = [p[0] - c[0], p[1] - c[1]];
   const u = px * ux + py * uy;
   const v = -px * uy + py * ux;
-  return (u / along) ** 2 + (v / across) ** 2 <= 1;
+  return Math.sqrt((u / along) ** 2 + (v / across) ** 2);
 }
+const inOval = (...args: Parameters<typeof ovalAt>) => ovalAt(...args) <= 1;
 
 /** One arm as a map of arm pixels over the sprite's top, facing right */
 function armMap(bro: Bro, joints: typeof FRONT) {
@@ -111,7 +112,9 @@ function armMap(bro: Bro, joints: typeof FRONT) {
     ];
   };
   const upperLength = Math.hypot(e[0] - s[0], e[1] - s[1]);
-  const bicep = inside(s, e, r * (0.45 + 0.2 * peak));
+  const bicep = inside(s, e, r * 0.45);
+  const tricep = inside(s, e, -r * 0.5); // on the underside
+  const shoulder = r * (1.05 + 0.1 * peak);
   const swell = inside(e, f, -r * 0.2);
   const fist = Math.max(4, r * 0.7 + 2.5);
 
@@ -119,15 +122,15 @@ function armMap(bro: Bro, joints: typeof FRONT) {
     Array<string>(width).fill('.'),
   );
   const isArm = (p: Point) =>
-    Math.hypot(p[0] - s[0], p[1] - s[1]) <= r * 1.05 || // the shoulder
-    inLimb(p, s, e, r * (1.05 + 0.2 * peak), r * 0.75) ||
+    Math.hypot(p[0] - s[0], p[1] - s[1]) <= shoulder ||
+    inLimb(p, s, e, r * 1.05, r * (0.75 + 0.35 * peak)) ||
     inOval(
       p,
       bicep,
       s,
       e,
       upperLength * 0.3,
-      r * (0.45 + 0.3 * strength + 0.6 * peak),
+      r * (0.45 + 0.3 * strength + 0.15 * peak),
     ) ||
     inLimb(p, e, f, r * 0.75, r * 0.6) ||
     inOval(p, swell, e, f, upperLength * 0.25, r * (0.75 + 0.3 * peak));
@@ -149,6 +152,25 @@ function armMap(bro: Bro, joints: typeof FRONT) {
       if (grid[y - 1]?.[x] === '.') grid[y][x] = 'h';
       else if (!skin(x, y + 1) || !skin(x, y + 2)) grid[y][x] = 'a';
     }
+  // muscles drawn in shadow, not lines: the curve where the shoulder cap
+  // meets the upper arm, and the top edge of the tricep underneath
+  if (r >= 3) {
+    const [ux, uy] = [(e[0] - s[0]) / upperLength, (e[1] - s[1]) / upperLength];
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        if (grid[y][x] !== 'A') continue;
+        const [px, py] = [x + 0.5 - s[0], y + 0.5 - s[1]];
+        const d = Math.hypot(px, py);
+        const forward = px * ux + py * uy > shoulder * 0.3;
+        const capEdge = forward && d <= shoulder && d > shoulder - 1.5;
+        const p: Point = [x + 0.5, y + 0.5];
+        const t = ovalAt(p, tricep, s, e, upperLength * 0.32, r * 0.5);
+        // the half of its edge facing up into the arm
+        const above = (p[0] - tricep[0]) * uy - (p[1] - tricep[1]) * ux > 0;
+        const tricepEdge = above && t <= 1 && t > 0.72;
+        if (capEdge || tricepEdge) grid[y][x] = 'a';
+      }
+  }
   // fingers: creases across the fist below the rope
   const [fx, fy] = f.map(Math.floor);
   for (const dx of [-Math.round(fist / 3), Math.round(fist / 3)])

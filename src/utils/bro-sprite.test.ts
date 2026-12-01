@@ -67,6 +67,33 @@ describe('a bro’s sprite', () => {
     expect(muscle('F')).toBeGreaterThan(muscle('O') * 1.25);
   });
 
+  it('keeps fluorine’s bicep low: at most half an art pixel above oxygen’s', () => {
+    const top = (s: string, x: number) =>
+      sprite(s).arms.front.rows.findIndex((r) => ARM.includes(r[x]));
+    // across the bicep, from 13 to 14 art px
+    for (let x = 13 * FINE; x <= 14 * FINE; x++)
+      expect(top('O', x) - top('F', x)).toBeLessThanOrEqual(FINE / 2);
+  });
+
+  it('shows the shoulder and tricep with shading inside the arm, not dark lines', () => {
+    const { rows } = sprite('F').arms.front;
+    const skin = (x: number, y: number) => ARM.includes(rows[y]?.[x] ?? '.');
+    const upperArm = (x: number) => x < 14.5 * FINE; // up to the elbow
+    let shading = 0;
+    let lines = 0;
+    rows.forEach((row, y) =>
+      [...row].forEach((p, x) => {
+        if (!upperArm(x)) return;
+        // well inside the arm: arm above it and three rows below
+        const inside = [-1, 1, 2, 3].every((dy) => skin(x, y + dy));
+        if (p === 'a' && inside) shading++;
+        if (p === 'k' && skin(x, y - 1) && skin(x, y + 1)) lines++;
+      }),
+    );
+    expect(shading).toBeGreaterThanOrEqual(6);
+    expect(lines).toBe(0);
+  });
+
   it('keeps even fluorine’s arm strong, not monstrous: thinner than a third of the body', () => {
     for (const b of BROS) {
       const { rows } = broSprite(b, 'right').arms.front;
