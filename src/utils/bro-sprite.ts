@@ -1,11 +1,11 @@
-// A Tug of Bonds bro in pixel art: a round body and stick legs, with one arm
-// reaching for the rope. The arm is drawn at twice the body's pixel density,
-// so it can be shaped like a real arm (shoulder, bicep and tricep, elbow,
-// tapering forearm, a fist round the rope), as strong as the bro is
-// electronegative. Drawn facing right; the left-hand bro is the mirror image.
+// A Tug of Bonds bro in pixel art: a round body and stick legs, with two arms
+// holding the rope, one hand behind the other. The arms are drawn at four
+// times the body's pixel density from rounded shapes (a shoulder, an upper
+// arm with a bicep, a bent elbow, a forearm and a fist), as strong as the bro
+// is electronegative. Drawn facing right; the left-hand bro is the mirror.
 
 import type { Bro } from '~/constants/bros';
-import { armWidth } from '~/utils/tug-of-bonds';
+import { armStrength, armWidth } from '~/utils/tug-of-bonds';
 
 const BODY = 13; // the body's diameter, art px
 export const TILE = { x: 0, y: 0, width: BODY, height: BODY }; // the body's box
@@ -13,22 +13,28 @@ const LEG_LENGTH = 9;
 const LEGS = [4, 8]; // columns
 const OUTLINE = '#1f2937';
 
-export const ARM_SCALE = 0.5; // art px per arm pixel: twice the density
-const FINE = 1 / ARM_SCALE;
-const ARM_X = 11; // art px: the shoulder sits over the body's edge
-const ARM_ROWS = BODY * FINE; // the arm's map is as tall as the body
-const CENTRE = 15; // the arm's centre line, in arm pixels from the top
-const REACH = 28; // arm pixels from shoulder to wrist
-const FIST = 6; // arm pixels
-const SHOULDER_RISE = 1; // arm pixels the shoulder sits above the fist
-const ELBOW_DIP = 1; // arm pixels the elbow sags below it
-
-export const SPRITE_WIDTH = ARM_X + (REACH + FIST) * ARM_SCALE;
+export const SPRITE_WIDTH = 20; // art px
 export const SPRITE_HEIGHT = BODY + LEG_LENGTH + 1;
-// where the rope is held: the middle of the fist, in art px
-export const HAND = {
-  x: ARM_X + (REACH + FIST / 2) * ARM_SCALE,
-  y: CENTRE * ARM_SCALE,
+// where the rope is held: the middle of the front fist, in art px
+export const HAND = { x: 17.5, y: 8.5 };
+// the back hand, behind it on the rope
+export const BACK_HAND = { x: HAND.x - 3, y: HAND.y };
+
+export const ARM_SCALE = 0.25; // art px per arm pixel: four times the density
+const FINE = 1 / ARM_SCALE;
+const ARM_OUTLINE = 2; // arm pixels
+
+type Point = [number, number]; // art px
+// the joints, in art px: the back arm mostly hidden behind the body
+const FRONT = {
+  shoulder: [11.5, 7.5] as Point, // at the body's side
+  elbow: [14.5, 9.5] as Point, // a slight bend, arms held forward
+  fist: [HAND.x, HAND.y] as Point,
+};
+const BACK = {
+  shoulder: [10.5, 6.5] as Point,
+  elbow: [12.5, 9.5] as Point,
+  fist: [BACK_HAND.x, BACK_HAND.y] as Point,
 };
 
 /** A colour lightened (by > 0) or darkened (by < 0) by a fraction */
@@ -48,118 +54,138 @@ const inBody = (x: number, y: number) => {
   return (x + 0.5 - r) ** 2 + (y + 0.5 - r) ** 2 <= r * r;
 };
 
-const smooth = (u: number) => {
-  const c = Math.min(1, Math.max(0, u));
-  return c * c * (3 - 2 * c);
-};
-const bump = (t: number, at: number, width: number) =>
-  Math.exp(-(((t - at) / width) ** 2));
+const fine = ([x, y]: Point): Point => [x * FINE, y * FINE];
+const lerp = (a: Point, b: Point, t: number): Point => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+];
 
-/**
- * The arm's outline along its length, t from shoulder (0) to wrist (1), as
- * the top and bottom edges in arm pixels. A stronger arm (a more
- * electronegative bro) is thicker, with more of a bicep and tricep.
- */
-function armProfile(t: number, thickness: number) {
-  const strength = (thickness - 3) / 5; // 0 for the weakest, 1 for fluorine
-  const upper = thickness / 2;
-  const elbow = upper * 0.6; // pinched, so the elbow reads
-  const forearm = upper * 0.85; // the forearm swells just past it
-  const wrist = Math.max(1.2, upper * 0.45);
-  const half =
-    t < 0.5
-      ? upper + (elbow - upper) * smooth(t / 0.5)
-      : t < 0.62
-        ? elbow + (forearm - elbow) * smooth((t - 0.5) / 0.12)
-        : forearm + (wrist - forearm) * smooth((t - 0.62) / 0.38);
-  // the bicep peaks midway along the upper arm, clear of the shoulder
-  const bicep = (0.8 + 2.2 * strength) * bump(t, 0.33, 0.11);
-  const tricep = (0.4 + 0.8 * strength) * bump(t, 0.3, 0.12);
-  const deltoid = (0.4 + 0.6 * strength) * Math.max(0, 1 - t / 0.12);
-  // a slight bend: down from a higher shoulder to the elbow, then level
-  // out to the fist, rather than a straight tube
-  const centre =
-    CENTRE +
-    (t < 0.5
-      ? -SHOULDER_RISE + (SHOULDER_RISE + ELBOW_DIP) * smooth(t / 0.5)
-      : ELBOW_DIP * (1 - smooth((t - 0.5) / 0.5)));
-  return {
-    top: centre - half - bicep - deltoid,
-    bottom: centre + half + tricep,
-    wrist,
-  };
+/** Inside a limb from a to b, its radius tapering from ra to rb */
+function inLimb(p: Point, a: Point, b: Point, ra: number, rb: number) {
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  const t = Math.min(
+    1,
+    Math.max(
+      0,
+      ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy),
+    ),
+  );
+  const q = lerp(a, b, t);
+  return Math.hypot(p[0] - q[0], p[1] - q[1]) <= ra + (rb - ra) * t;
 }
 
-/** The arm as a map of arm pixels, facing right */
-function armMap(bro: Bro, reach: number) {
-  const width = reach + FIST;
-  const grid = Array.from({ length: ARM_ROWS }, () =>
+/** Inside an oval centred on c, long along the direction from a to b */
+function inOval(
+  p: Point,
+  c: Point,
+  a: Point,
+  b: Point,
+  along: number,
+  across: number,
+) {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const [ux, uy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  const [px, py] = [p[0] - c[0], p[1] - c[1]];
+  const u = px * ux + py * uy;
+  const v = -px * uy + py * ux;
+  return (u / along) ** 2 + (v / across) ** 2 <= 1;
+}
+
+/** One arm as a map of arm pixels over the sprite's top, facing right */
+function armMap(bro: Bro, joints: typeof FRONT) {
+  const width = SPRITE_WIDTH * FINE;
+  const height = BODY * FINE;
+  const r = armWidth(bro.en) / 2;
+  const strength = armStrength(bro.en);
+  const [s, e, f] = [joints.shoulder, joints.elbow, joints.fist].map(fine);
+
+  // the bicep and the forearm's swell sit on the inside of the bend
+  const inside = (a: Point, b: Point, by: number): Point => {
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const mid = lerp(a, b, 0.45);
+    return [
+      mid[0] + ((b[1] - a[1]) / len) * by,
+      mid[1] - ((b[0] - a[0]) / len) * by,
+    ];
+  };
+  const upperLength = Math.hypot(e[0] - s[0], e[1] - s[1]);
+  const bicep = inside(s, e, r * 0.45);
+  const swell = inside(e, f, -r * 0.2);
+  const fist = Math.max(4, r * 0.7 + 2.5);
+
+  const grid = Array.from({ length: height }, () =>
     Array<string>(width).fill('.'),
   );
-  const thickness = armWidth(bro.en);
-
-  for (let x = 0; x < reach; x++) {
-    const t = (x + 0.5) / reach;
-    const { top, bottom } = armProfile(t, thickness);
-    const rows: number[] = [];
-    for (let y = 0; y < ARM_ROWS; y++)
-      if (y + 0.5 > top && y + 0.5 < bottom) rows.push(y);
-    if (!rows.length) continue;
-    // shadow on the lower third; a highlight along the top of the upper arm
-    const shadowFrom = rows[rows.length - 1] - Math.floor(rows.length / 3);
-    for (const y of rows) grid[y][x] = y >= shadowFrom ? 'a' : 'A';
-    if (t < 0.48 && rows.length >= 3) grid[rows[0]][x] = 'h';
-  }
-  // a crease at the inside of the elbow on a strong arm
-  if (thickness >= 6) {
-    const x = Math.floor(reach * 0.5);
-    const lowest = grid.map((r) => r[x]).lastIndexOf('a');
-    if (lowest > 0) grid[lowest - 1][x] = 'c';
-  }
-
-  // the fist round the rope, about half as tall again as the wrist: rounded
-  // corners, the thumb across its top, knuckle creases below the rope
-  const fist = Math.max(2, Math.round(armProfile(1, thickness).wrist + 1));
-  for (let x = reach; x < width; x++)
-    for (let y = CENTRE - fist; y < CENTRE + fist; y++) {
-      const corner =
-        (x === reach || x === width - 1) &&
-        (y === CENTRE - fist || y === CENTRE + fist - 1);
-      if (!corner) grid[y][x] = y === CENTRE - fist ? 'c' : 'H';
+  const isArm = (p: Point) =>
+    Math.hypot(p[0] - s[0], p[1] - s[1]) <= r * 1.05 || // the shoulder
+    inLimb(p, s, e, r * 1.05, r * 0.75) ||
+    inOval(p, bicep, s, e, upperLength * 0.3, r * (0.45 + 0.3 * strength)) ||
+    inLimb(p, e, f, r * 0.75, r * 0.6) ||
+    inOval(p, swell, e, f, upperLength * 0.25, r * 0.75);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const p: Point = [x + 0.5, y + 0.5];
+      const d = Math.hypot(p[0] - f[0], p[1] - f[1]);
+      if (d <= fist) grid[y][x] = 'H';
+      // a dark line round the fist, where it meets the wrist
+      else if (d <= fist + 1.5 && isArm(p)) grid[y][x] = 'k';
+      else if (isArm(p)) grid[y][x] = 'A';
     }
-  for (const dx of [2, 4])
-    for (let y = CENTRE + 1; y < CENTRE + fist - 1; y++)
-      grid[y][reach + dx] = 'c';
 
-  // outlined, thinly at this density
-  const filled = (x: number, y: number) =>
-    grid[y]?.[x] !== undefined && grid[y][x] !== '.' && grid[y][x] !== 'k';
-  for (let y = 0; y < ARM_ROWS; y++)
-    for (let x = 1; x < width; x++)
-      if (
-        grid[y][x] === '.' &&
-        (filled(x - 1, y) ||
-          filled(x + 1, y) ||
-          filled(x, y - 1) ||
-          filled(x, y + 1))
-      )
-        grid[y][x] = 'k';
+  // shaded round: lit along the top, in shadow underneath
+  const skin = (x: number, y: number) => grid[y]?.[x] === 'A';
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      if (grid[y][x] !== 'A') continue;
+      if (grid[y - 1]?.[x] === '.') grid[y][x] = 'h';
+      else if (!skin(x, y + 1) || !skin(x, y + 2)) grid[y][x] = 'a';
+    }
+  // fingers: creases across the fist below the rope
+  const [fx, fy] = f.map(Math.floor);
+  for (const dx of [-Math.round(fist / 3), Math.round(fist / 3)])
+    for (let y = fy + 2; y < fy + fist - 1; y++) grid[y][fx + dx] = 'c';
 
-  return grid.map((r) => r.join(''));
+  // outlined
+  for (let pass = 0; pass < ARM_OUTLINE; pass++) {
+    const edge: Point[] = [];
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++)
+        if (
+          grid[y][x] === '.' &&
+          [
+            [1, 0],
+            [-1, 0],
+            [0, 1],
+            [0, -1],
+          ].some(([dx, dy]) => (grid[y + dy]?.[x + dx] ?? '.') !== '.')
+        )
+          edge.push([x, y]);
+    for (const [x, y] of edge) grid[y][x] = 'k';
+  }
+  return grid.map((row) => row.join(''));
 }
 
 const mirror = (rows: string[]) =>
   rows.map((row) => [...row].reverse().join(''));
 
+/** The arm's colours: the back arm a shade darker, as it's further away */
+const armPalette = (color: string, darker: number) => ({
+  A: shade(color, -darker),
+  a: shade(color, -darker - 0.22),
+  h: shade(color, 0.35 - darker * 2),
+  H: shade(color, -darker - 0.1),
+  c: shade(color, -darker - 0.42),
+  k: OUTLINE,
+});
+
 /**
- * A bro facing left or right: the body and legs in art pixels, and the arm
- * at twice that density, placed at (x, y) art px. `reach` (in arm pixels)
- * shortens the arm for drawings with less room, like the home page's door.
+ * A bro facing left or right: the body and legs in art pixels, and the two
+ * arms at four times that density, each covering the body's rows across the
+ * whole sprite. Draw the back arm, then the body, then the front arm.
  */
-export function broSprite(bro: Bro, facing: 'left' | 'right', reach = REACH) {
-  const width = ARM_X + (reach + FIST) * ARM_SCALE;
+export function broSprite(bro: Bro, facing: 'left' | 'right') {
   const grid = Array.from({ length: SPRITE_HEIGHT }, () =>
-    Array<string>(width).fill('.'),
+    Array<string>(SPRITE_WIDTH).fill('.'),
   );
   // the body: a disc outlined where it meets the outside
   for (let y = 0; y < BODY; y++)
@@ -185,13 +211,11 @@ export function broSprite(bro: Bro, facing: 'left' | 'right', reach = REACH) {
     grid[SPRITE_HEIGHT - 1][x + 1] = 'f';
   }
 
-  const body = grid.map((r) => r.join(''));
-  const arm = armMap(bro, reach);
-  const armWidthArt = arm[0].length * ARM_SCALE;
-  const right = facing === 'right';
+  const facingRows = (rows: string[]) =>
+    facing === 'right' ? rows : mirror(rows);
   return {
     body: {
-      rows: right ? body : mirror(body),
+      rows: facingRows(grid.map((r) => r.join(''))),
       palette: {
         B: bro.color,
         k: OUTLINE,
@@ -201,24 +225,20 @@ export function broSprite(bro: Bro, facing: 'left' | 'right', reach = REACH) {
         f: OUTLINE,
       },
     },
-    arm: {
-      rows: right ? arm : mirror(arm),
-      x: right ? ARM_X : width - ARM_X - armWidthArt,
-      y: 0,
-      reach,
-      palette: {
-        A: bro.color, // the arm in the body's colour, so it's clearly theirs
-        a: shade(bro.color, -0.22),
-        h: shade(bro.color, 0.35),
-        H: shade(bro.color, -0.12),
-        c: shade(bro.color, -0.45),
-        k: OUTLINE,
+    arms: {
+      front: {
+        rows: facingRows(armMap(bro, FRONT)),
+        palette: armPalette(bro.color, 0),
+      },
+      back: {
+        rows: facingRows(armMap(bro, BACK)),
+        palette: armPalette(bro.color, 0.18),
       },
     },
   };
 }
 
-// the arm's colours, collapsed to the body's few for a flat drawing
+// the arms' colours, collapsed to the body's few for a flat drawing
 const FLAT: Record<string, string> = {
   A: 'A',
   a: 'A',
@@ -230,33 +250,36 @@ const FLAT: Record<string, string> = {
 
 /**
  * The sprite as one map at the body's density, for small drawings like the
- * door: each art pixel takes the arm's commonest colour in its 2 × 2 block.
+ * door: an art pixel takes an arm's colour if the arm covers half of it, the
+ * back arm only where the body leaves room.
  */
 export function flatSprite(sprite: ReturnType<typeof broSprite>) {
   const rows = sprite.body.rows.map((r) => [...r]);
-  const { arm } = sprite;
-  const x0 = arm.x;
-  for (let y = 0; y < arm.rows.length * ARM_SCALE; y++)
-    for (let x = 0; x < arm.rows[0].length * ARM_SCALE; x++) {
-      const counts: Record<string, number> = {};
-      for (const [dx, dy] of [
-        [0, 0],
-        [1, 0],
-        [0, 1],
-        [1, 1],
-      ]) {
-        const p = arm.rows[y * FINE + dy]?.[x * FINE + dx];
-        if (p && p !== '.') counts[FLAT[p]] = (counts[FLAT[p]] ?? 0) + 1;
+  const layers = [
+    { rows: sprite.arms.back.rows, behind: true },
+    { rows: sprite.arms.front.rows, behind: false },
+  ];
+  for (const layer of layers)
+    for (let y = 0; y < BODY; y++)
+      for (let x = 0; x < SPRITE_WIDTH; x++) {
+        if (layer.behind && rows[y][x] !== '.') continue;
+        const counts: Record<string, number> = {};
+        for (let dy = 0; dy < FINE; dy++)
+          for (let dx = 0; dx < FINE; dx++) {
+            const p = layer.rows[y * FINE + dy][x * FINE + dx];
+            if (p !== '.') counts[FLAT[p]] = (counts[FLAT[p]] ?? 0) + 1;
+          }
+        const fill = (counts.A ?? 0) + (counts.H ?? 0);
+        if (fill >= 8)
+          rows[y][x] = (counts.H ?? 0) > (counts.A ?? 0) ? 'H' : 'A';
+        else if (fill + (counts.k ?? 0) >= 10) rows[y][x] = 'k';
       }
-      const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
-      if (best && best[1] >= 2) rows[arm.y + y][x0 + x] = best[0];
-    }
   return {
     rows: rows.map((r) => r.join('')),
     palette: {
       ...sprite.body.palette,
-      A: sprite.arm.palette.A,
-      H: sprite.arm.palette.H,
+      A: sprite.arms.front.palette.A,
+      H: sprite.arms.front.palette.H,
     },
   };
 }

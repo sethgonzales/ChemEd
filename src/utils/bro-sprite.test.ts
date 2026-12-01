@@ -9,16 +9,12 @@ import {
 } from './bro-sprite';
 
 const ARM = 'Aah'; // arm pixels: skin, shadow and highlight
+const FINE = 1 / ARM_SCALE;
 
-/** The arm's top and bottom rows in a column, as fine pixels */
-function column(rows: string[], x: number) {
-  const ys = rows.flatMap((r, y) => (ARM.includes(r[x]) ? [y] : []));
-  return { top: Math.min(...ys), bottom: Math.max(...ys), thick: ys.length };
-}
-const armOf = (symbol: string) => broSprite(broBySymbol(symbol), 'right').arm;
-// columns at a fraction of the way from shoulder to wrist
-const at = (arm: ReturnType<typeof armOf>, t: number) =>
-  column(arm.rows, Math.floor(arm.reach * t));
+const sprite = (symbol: string, facing: 'left' | 'right' = 'right') =>
+  broSprite(broBySymbol(symbol), facing);
+const count = (rows: string[], letters: string) =>
+  [...rows.join('')].filter((p) => letters.includes(p)).length;
 
 describe('a bro’s sprite', () => {
   it('gives every bro a round body, not a square tile', () => {
@@ -36,92 +32,82 @@ describe('a bro’s sprite', () => {
     }
   });
 
-  it('draws the arms at twice the body’s pixel density, for detail', () => {
-    expect(ARM_SCALE).toBe(0.5);
+  it('draws the arms at four times the body’s pixel density, for rounded muscles', () => {
+    expect(ARM_SCALE).toBe(0.25);
   });
 
-  it('reaches out with arms longer than the body is wide', () => {
-    expect(armOf('Na').reach * ARM_SCALE).toBeGreaterThan(TILE.width);
+  it('has two arms, both hands on the rope, the back one nearer the body', () => {
+    const { front, back } = sprite('O').arms;
+    const y = Math.floor(HAND.y * FINE);
+    const hands = (rows: string[]) =>
+      [...rows[y]].flatMap((p, x) => (p === 'H' ? [x] : []));
+    expect(hands(front.rows).length).toBeGreaterThan(0);
+    expect(hands(back.rows).length).toBeGreaterThan(0);
+    expect(Math.max(...hands(back.rows))).toBeLessThan(
+      Math.max(...hands(front.rows)),
+    );
   });
 
-  it('gives a more electronegative bro a thicker upper arm', () => {
-    const upper = (s: string) => at(armOf(s), 0.27).thick;
-    expect(upper('Na')).toBeLessThan(upper('H'));
-    expect(upper('H')).toBeLessThan(upper('O'));
-    expect(upper('O')).toBeLessThanOrEqual(upper('F'));
-    expect(upper('F')).toBeGreaterThan(upper('Na') * 2);
+  it('keeps the arms short: the hand reaches past the body, but by less than half its width', () => {
+    const past = HAND.x - (TILE.x + TILE.width);
+    expect(past).toBeGreaterThan(0);
+    expect(past).toBeLessThan(TILE.width / 2);
   });
 
-  it('keeps even fluorine’s arm strong, not monstrous: under half the body’s height', () => {
+  it('gives a more electronegative bro more muscle', () => {
+    const muscle = (s: string) => count(sprite(s).arms.front.rows, ARM);
+    expect(muscle('Na')).toBeLessThan(muscle('H'));
+    expect(muscle('H')).toBeLessThan(muscle('O'));
+    expect(muscle('O')).toBeLessThan(muscle('F'));
+  });
+
+  it('keeps even fluorine’s arm strong, not monstrous: thinner than a third of the body', () => {
     for (const b of BROS) {
-      const arm = broSprite(b, 'right').arm;
-      const thickest = Math.max(
-        ...Array.from(
-          { length: arm.reach },
-          (_, x) => column(arm.rows, x).thick,
-        ),
-      );
-      expect(thickest * ARM_SCALE).toBeLessThan(TILE.height / 2);
+      const { rows } = broSprite(b, 'right').arms.front;
+      // the upper arm, just past the body's edge
+      const x = (TILE.width + 1) * FINE;
+      const thick = rows.filter((r) => ARM.includes(r[x])).length;
+      expect(thick * ARM_SCALE).toBeLessThan(TILE.height / 3);
     }
   });
 
-  it('shapes the arm like an arm: a bicep over the upper arm, narrower at the elbow, a tapering forearm', () => {
-    for (const b of BROS) {
-      const arm = broSprite(b, 'right').arm;
-      const bicep = at(arm, 0.27);
-      const elbow = at(arm, 0.5);
-      const wrist = at(arm, 0.95);
-      expect(bicep.top).toBeLessThan(elbow.top); // the bicep rises over it
-      expect(elbow.thick).toBeLessThan(bicep.thick);
-      expect(wrist.thick).toBeLessThanOrEqual(at(arm, 0.65).thick);
+  it('shades the arms round: a highlight on top, a shadow underneath', () => {
+    for (const arm of Object.values(sprite('H').arms)) {
+      expect(count(arm.rows, 'h')).toBeGreaterThan(0);
+      expect(count(arm.rows, 'a')).toBeGreaterThan(0);
     }
   });
 
-  it('shades the arm: a highlight along the top, a shadow underneath', () => {
-    const arm = armOf('O');
-    const c = at(arm, 0.27);
-    expect(arm.rows[c.top][Math.floor(arm.reach * 0.27)]).toBe('h');
-    expect(arm.rows[c.bottom][Math.floor(arm.reach * 0.27)]).toBe('a');
-  });
-
-  it('grips the rope in a fist with knuckle creases', () => {
-    const arm = armOf('F');
-    const fist = arm.rows.join('');
-    expect(fist).toContain('H');
-    expect(fist).toContain('c');
-  });
-
-  it('holds the rope at its hand, on the side it faces', () => {
-    const f = broBySymbol('F');
+  it('holds the rope in its front hand, on the side it faces', () => {
     for (const facing of ['right', 'left'] as const) {
-      const { arm } = broSprite(f, facing);
+      const { front } = sprite('F', facing).arms;
       const hx = facing === 'right' ? HAND.x : SPRITE_WIDTH - HAND.x;
-      const fx = Math.floor((hx - arm.x) / ARM_SCALE);
-      const fy = Math.floor((HAND.y - arm.y) / ARM_SCALE);
-      expect(arm.rows[fy][fx]).toBe('H');
+      expect(front.rows[Math.floor(HAND.y * FINE)][Math.floor(hx * FINE)]).toBe(
+        'H',
+      );
     }
-    const right = broSprite(f, 'right').arm.rows;
-    const left = broSprite(f, 'left').arm.rows;
+    const right = sprite('F', 'right').arms.front.rows;
+    const left = sprite('F', 'left').arms.front.rows;
     expect(left.map((r) => [...r].reverse().join(''))).toEqual(right);
+  });
+
+  it('shades the back arm darker, as it’s further away', () => {
+    const { front, back } = sprite('O').arms;
+    expect(back.palette.A).not.toBe(front.palette.A);
+    expect(front.palette.A).toBe(broBySymbol('O').color);
   });
 
   it('gives everyone the same stick legs: they all skip leg day', () => {
     const legs = (rows: string[]) =>
       rows.map((r) => r.split('').filter((p) => p === 'L').length);
-    const na = legs(broSprite(broBySymbol('Na'), 'right').body.rows);
+    const na = legs(sprite('Na').body.rows);
     for (const b of BROS)
       expect(legs(broSprite(b, 'right').body.rows)).toEqual(na);
     expect(Math.max(...na)).toBeLessThanOrEqual(2); // one pixel per leg
   });
 
-  it('is drawn in the bro’s own colour, arms too', () => {
-    const o = broSprite(broBySymbol('O'), 'right');
-    expect(o.body.palette.B).toBe(broBySymbol('O').color);
-    expect(o.arm.palette.A).toBe(broBySymbol('O').color);
-  });
-
   it('flattens to one map at the body’s density, for small drawings like the door', () => {
-    const flat = flatSprite(broSprite(broBySymbol('F'), 'right'));
+    const flat = flatSprite(sprite('F'));
     expect(flat.rows[0]).toHaveLength(SPRITE_WIDTH);
     expect(flat.rows.join('')).toContain('A');
     expect(flat.rows.join('')).toContain('H');

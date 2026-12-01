@@ -28,8 +28,8 @@ const STUMBLE = 0.4; // how far the robbed bro staggers back (lean units)
 const HAIR = 0.05; // the most a nonpolar pair leans (lean units)
 
 // Upper arms, in arm pixels thick: the weakest puller's to the strongest's
-const ARM_MIN = 3;
-const ARM_MAX = 8;
+const ARM_MIN = 4;
+const ARM_MAX = 9;
 const EN_LOWEST = 0.79; // Cs, the least electronegative with a Pauling value
 const EN_HIGHEST = 3.98; // F
 
@@ -90,12 +90,13 @@ export function tugScene(a: string, b: string, t: number) {
     : { pair, left: pair, right: robbed, letGo: true };
 }
 
+/** How strong a bro is, 0 (the least electronegative) to 1 (fluorine) */
+export const armStrength = (en: number) =>
+  clamp01((en - EN_LOWEST) / (EN_HIGHEST - EN_LOWEST));
+
 /** How thick a bro's upper arm is, in arm pixels: electronegativity is muscle */
 export const armWidth = (en: number) =>
-  ARM_MIN +
-  Math.round(
-    clamp01((en - EN_LOWEST) / (EN_HIGHEST - EN_LOWEST)) * (ARM_MAX - ARM_MIN),
-  );
+  ARM_MIN + Math.round(armStrength(en) * (ARM_MAX - ARM_MIN));
 
 const isMetal = (s: string) => broBySymbol(s)?.metal ?? false;
 

@@ -12,7 +12,6 @@ export const ART_HEIGHT = 36;
 export type DoorArt = { rows: string[]; palette: Record<string, string> };
 
 const ROPE_GAP = 4; // pixels of rope between the two bros' fists
-const DOOR_REACH = 16; // arm pixels: shorter arms than in the game, so both fit
 
 /**
  * Tug of Bonds: the game's own sodium and fluorine sprites, side by side,
@@ -20,8 +19,8 @@ const DOOR_REACH = 16; // arm pixels: shorter arms than in the game, so both fit
  */
 function tugDoor(): DoorArt {
   // flattened to the door's density, arms and all
-  const na = flatSprite(broSprite(broBySymbol('Na'), 'right', DOOR_REACH));
-  const f = flatSprite(broSprite(broBySymbol('F'), 'left', DOOR_REACH));
+  const na = flatSprite(broSprite(broBySymbol('Na'), 'right'));
+  const f = flatSprite(broSprite(broBySymbol('F'), 'left'));
   // each sprite's letters, renamed so the two bros keep their own colours
   const outline = { k: 'k', p: 'k', L: 'k', f: 'k', e: 'w' };
   const naLetters: Record<string, string> = {

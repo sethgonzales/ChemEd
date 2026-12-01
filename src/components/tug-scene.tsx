@@ -10,6 +10,7 @@ import {
 import { REFEREE_PALETTE, refereeOutfit } from '~/constants/referee-outfit';
 import {
   ARM_SCALE,
+  BACK_HAND,
   broSprite,
   HAND,
   SPRITE_HEIGHT,
@@ -28,6 +29,7 @@ const MIDDLE = WIDTH / 2;
 const GROUND = 58; // y where the bros stand, on the sand
 const LEAN = 13; // art px per lean unit
 const ROPE_HALF = 18; // art px from the pair to each fist
+const ROPE_END = ROPE_HALF + HAND.x - BACK_HAND.x + 1; // art px, past the back hand
 const PULL_TILT = 8; // degrees a bro leans back while pulling
 const FALL_TILT = 22; // degrees the robbed bro staggers back
 const BRO_TOP = GROUND - SPRITE_HEIGHT;
@@ -70,14 +72,16 @@ function TuggingBro({
   const rotate = side === 'left' ? -tilt : tilt;
   return (
     <g transform={`rotate(${rotate} ${x + SPRITE_WIDTH / 2} ${GROUND})`}>
+      {/* the back arm behind the body, the front one over it, both at four
+          times the body's pixel density */}
+      <g transform={`translate(${x} ${BRO_TOP}) scale(${ARM_SCALE})`}>
+        <PixelRuns {...sprite.arms.back} />
+      </g>
       <g transform={`translate(${x} ${BRO_TOP})`}>
         <PixelRuns {...sprite.body} />
       </g>
-      {/* the arm, at twice the body's pixel density */}
-      <g
-        transform={`translate(${x + sprite.arm.x} ${BRO_TOP + sprite.arm.y}) scale(${ARM_SCALE})`}
-      >
-        <PixelRuns rows={sprite.arm.rows} palette={sprite.arm.palette} />
+      <g transform={`translate(${x} ${BRO_TOP}) scale(${ARM_SCALE})`}>
+        <PixelRuns {...sprite.arms.front} />
       </g>
       <text
         x={tileX + TILE.width / 2}
@@ -221,6 +225,14 @@ export default function TugScene({
       />
       <Referee frame={refereeFrame} />
       <g role="img" aria-label={label}>
+        {/* the rope, behind the bros' fists, back to their back hands */}
+        <rect
+          x={pairAt - ROPE_END}
+          y={ROPE_Y - 0.5}
+          width={2 * ROPE_END}
+          height={1}
+          fill="#7c3f12"
+        />
         <TuggingBro
           bro={left}
           side="left"
@@ -235,14 +247,7 @@ export default function TugScene({
           tilt={tiltOf('right')}
           crown={crowns[1]}
         />
-        {/* the rope, and the shared pair of electrons at its middle */}
-        <rect
-          x={pairAt - ROPE_HALF}
-          y={ROPE_Y - 0.5}
-          width={2 * ROPE_HALF}
-          height={1}
-          fill="#7c3f12"
-        />
+        {/* the shared pair of electrons at the rope's middle */}
         {[-3, 1].map((dx) => (
           <rect
             key={dx}
