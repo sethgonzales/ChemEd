@@ -391,14 +391,24 @@ describe('the student’s Guide', () => {
     expect(JSON.parse(screen.getByTestId('look').textContent!)).toEqual(look);
   });
 
-  it('is made at random on a first visit, and kept for next time', () => {
-    render(
-      <GuideProvider>
-        <Look />
-      </GuideProvider>,
-    );
-    const made = JSON.parse(screen.getByTestId('look').textContent!);
-    expect(loadGuide()).toEqual(made);
+  it('is made at random on a visit, and not kept unless the student changes it', () => {
+    const visit = (r: number) => {
+      jest.spyOn(Math, 'random').mockReturnValue(r);
+      const { unmount } = render(
+        <GuideProvider>
+          <Look />
+        </GuideProvider>,
+      );
+      const made = JSON.parse(screen.getByTestId('look').textContent!);
+      unmount();
+      jest.restoreAllMocks();
+      return made;
+    };
+    const first = visit(0.99);
+    expect(first).toMatchObject({ skin: 'blue', hair: 'spiky' });
+    expect(loadGuide()).toBeNull();
+    // nothing was kept, so the next visit makes another
+    expect(visit(0)).not.toEqual(first);
   });
 
   it('changes everywhere at once, and is saved for next time', () => {
@@ -442,13 +452,6 @@ describe('designing the Guide', () => {
     expect(screen.getByTestId('app').closest('[inert]')).toBeNull();
   });
 
-  it('gives a first-time student a Guide at random', () => {
-    jest.spyOn(Math, 'random').mockReturnValue(0.99); // the last of everything
-    renderApp();
-    expect(loadGuide()).toMatchObject({ skin: 'blue', hair: 'spiky' });
-    jest.restoreAllMocks();
-  });
-
   it('keeps the Guide a student already has', () => {
     saveGuide({ ...DEFAULT_LOOK, coat: 'pink' });
     renderApp();
@@ -460,6 +463,13 @@ describe('designing the Guide', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Change your Guide' }));
     expect(designer()).toBeInTheDocument();
     expect(screen.getByTestId('app').closest('[inert]')).not.toBeNull();
+  });
+
+  it('doesn’t keep a random Guide the student only looked at', () => {
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Change your Guide' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(loadGuide()).toBeNull();
   });
 
   it('closes without saving', () => {

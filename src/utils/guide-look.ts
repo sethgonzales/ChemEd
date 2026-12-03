@@ -82,11 +82,33 @@ export function knownLook(look: Partial<GuideLook>): GuideLook {
   ) as unknown as GuideLook;
 }
 
-/** A Guide picked at random: the design screen's first one, and its Randomize button */
+// Facial hair reads most strongly as male, so random Guides should come out
+// about half and half without the app ever naming it: a quarter get facial
+// hair (half the "male" half), the rest are clean-shaven.
+const FACIAL_HAIR_ODDS: Record<string, number> = {
+  none: 0.75,
+  stubble: 0.0625,
+  mustache: 0.0625,
+  goatee: 0.0625,
+  beard: 0.0625,
+};
+
+// an id from weights that sum to 1 (in their listed order)
+function weighted(odds: Record<string, number>, r: number) {
+  const ids = Object.keys(odds);
+  for (const id of ids) {
+    if (r < odds[id]) return id;
+    r -= odds[id];
+  }
+  return ids[ids.length - 1];
+}
+
+/** A Guide picked at random: each visit's, and the design screen's Randomize */
 export function randomLook(random = Math.random): GuideLook {
   const keys = Object.keys(DEFAULT_LOOK) as (keyof GuideLook)[];
   return Object.fromEntries(
     keys.map((k) => {
+      if (k === 'facialHair') return [k, weighted(FACIAL_HAIR_ODDS, random())];
       const ids = Object.keys(CHOICES[k]);
       return [k, ids[Math.floor(random() * ids.length)]];
     }),

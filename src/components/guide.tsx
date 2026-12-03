@@ -351,13 +351,12 @@ export function GuideProvider({
     saveGuide(next);
   }, []);
 
-  // A first-time student gets a Guide at random, kept from then on, so
-  // nothing stands between them and the app; the header button changes it
+  // Without a Guide of their own, a student gets one at random each visit,
+  // so nothing stands between them and the app. It's only kept once they
+  // make it theirs, through the header button's design screen.
   useEffect(() => {
-    const saved = loadGuide();
-    if (saved) setLookState(saved);
-    else setLook(randomLook());
-  }, [setLook]);
+    setLookState(loadGuide() ?? randomLook());
+  }, []);
   const [designing, setDesigning] = useState(false);
   const openDesigner = useCallback(() => setDesigning(true), []);
   const finishDesign = (made: GuideLook) => {

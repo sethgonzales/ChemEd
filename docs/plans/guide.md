@@ -1,6 +1,6 @@
 # The Guide: the in-app helper
 
-Status: **done** (11 Nov 2026) — see Decisions. Since 3 Dec 2026 each student designs their own Guide ([plan](avatar-builder.md)); the first Guide's fixed look is kept in decision 1 for the record.
+Status: **done** (11 Nov 2026) — see Decisions. Since 3 Dec 2026 each student designs their own Guide ([plan](avatar-builder.md)); the first Guide's fixed look is kept in decision 1 for the record, and its art in [`docs/archive/mr-g/`](../archive/mr-g/README.md).
 
 The Guide is an 8-bit character who lives in the bottom corner of every page on desktop. It wanders a little, gives tips on how to use the page, cheers students on, and explains mistakes in the simulations.
 

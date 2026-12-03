@@ -27,6 +27,8 @@ import {
   type GuideLook,
 } from './guide-look';
 
+import { createRng } from './quest';
+
 extend([a11yPlugin]);
 
 const ids = (o: Record<string, unknown>) => Object.keys(o);
@@ -100,6 +102,18 @@ describe('randomLook', () => {
     expect(seen.eyes.size).toBe(ids(EYE_COLORS).length);
     expect(seen.facialHair.size).toBe(ids(FACIAL_HAIR).length);
     expect(seen.coat.size).toBe(ids(LAB_COATS).length);
+  });
+
+  it('gives few Guides facial hair, so Randomize shows a wide spread of people', () => {
+    const random = createRng(7);
+    const looks = Array.from({ length: 4000 }, () => randomLook(random));
+    const share = (test: (l: GuideLook) => boolean) =>
+      looks.filter(test).length / looks.length;
+    // about a quarter with any, so most are clean-shaven
+    expect(share((l) => l.facialHair !== 'none')).toBeGreaterThan(0.2);
+    expect(share((l) => l.facialHair !== 'none')).toBeLessThan(0.3);
+    // and a full beard is rare
+    expect(share((l) => l.facialHair === 'beard')).toBeLessThan(0.1);
   });
 });
 
