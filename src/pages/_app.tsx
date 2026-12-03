@@ -1,5 +1,7 @@
 import { Suspense } from 'react';
 import localFont from 'next/font/local';
+import Script from 'next/script';
+import { GA_ID, analyticsOn, analyticsScript } from '~/utils/analytics';
 import ClickSounds from '~/components/click-sounds';
 import { GuideProvider } from '~/components/guide';
 import { ThemeProvider } from '~/styles/theme-provider';
@@ -27,6 +29,17 @@ const pixel = localFont({
 export default function App({ Component, pageProps, router }: AppProps) {
   return (
     <ThemeProvider>
+      {analyticsOn() && (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {analyticsScript()}
+          </Script>
+        </>
+      )}
       {/* every button and checkbox clicks the same quiet click */}
       <ClickSounds />
       <div className={pixel.variable}>
