@@ -1,0 +1,25 @@
+/**
+ * @jest-environment node
+ */
+import type { ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import Document from '~/pages/_document';
+
+// next/document's parts need Next's own render; plain tags show what goes in the head
+jest.mock('next/document', () => ({
+  Html: ({ children }: { children: ReactNode }) => <html>{children}</html>,
+  Head: ({ children }: { children: ReactNode }) => <head>{children}</head>,
+  Main: () => null,
+  NextScript: () => null,
+}));
+
+describe('the page head', () => {
+  it('stops phones turning numbers into phone links, which breaks hydration', () => {
+    // Safari on iPhone linked a citation's page range (2832–2838) before React
+    // loaded, so the page no longer matched what React expected
+    const html = renderToStaticMarkup(<Document />);
+    expect(html).toContain(
+      '<meta name="format-detection" content="telephone=no"/>',
+    );
+  });
+});
