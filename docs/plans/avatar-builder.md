@@ -67,12 +67,12 @@ One small key in the browser, `chem.guide`:
 ## The design screen
 
 - A **modal over the app**, on the first visit, whatever page a student lands on. No close button, and Esc doesn't close it. The only way out is **Let's go!**, which saves the Guide. Focus stays inside it, and the page behind is `inert`.
-- It opens with a randomized Guide, so **Let's go!** works straight away. **Shuffle** makes a new random one.
+- It opens with a randomized Guide, so **Let's go!** works straight away. **Random** picks every choice at once, as often as the student likes, so they never have to pick and choose: Random until one looks good, then Let's go! (Seth, 3 Dec 2026).
 - Laid out like a simulation:
   - A `Stage` with the Guide large, idling and blinking.
   - `Tabs` for the six choices.
   - Swatches and part thumbnails as buttons, with accessible names, `aria-pressed` and arrow keys.
-  - One row of `Button`s: Shuffle, and Let's go! as the main action.
+  - One row of `Button`s: Random, and Let's go! as the main action.
 - Works on a phone: the Guide on top and the choices scrolling below, all inside the screen.
 - **The header button** (the Guide's head, beside the theme, font and sound buttons) reopens it to make changes. This time it can be closed without saving.
 - **No flash:** the app is a static export, so the first paint can't know whether a Guide is saved. A small pre-paint script, like the theme's, marks the page, so a first-time student sees the design screen and not a glimpse of the app behind it.
