@@ -4,9 +4,10 @@ import opentype from 'opentype.js';
 
 // Pixelify Sans draws its 5 exactly like an S, its 7 like a wide 1, its T
 // with ends that step down like a rounded top, its C barely open, like an O,
-// and its H with a point on the bar; our copy redraws all five
+// its H with a point on the bar, its 2 (and ₂ and ²) like a backwards S and
+// its a like an o; our copy redraws them all
 const WEIGHTS = [400, 500, 600, 700];
-const REDRAWN = '57TCH';
+const REDRAWN = '57TCH2₂²a';
 const load = (weight: number) => {
   const file = readFileSync(join(__dirname, `pixelify-sans-${weight}.woff`));
   return opentype.parse(
@@ -93,6 +94,37 @@ describe.each(WEIGHTS)('the pixel font at weight %i', (weight) => {
       .map((c) => c.x);
     // only the stems' outer and inner edges: nothing pokes up from the bar
     expect(new Set(xs).size).toBe(4);
+  });
+
+  it.each(['2', '₂', '²'])(
+    'gives the %s a flat base across its full width, not a backwards S',
+    (two) => {
+      const { box, from, to } = edge(font, two, 'bottom');
+      expect(from).toBe(box.x1);
+      expect(to).toBe(box.x2);
+      // and no curl back up its left side, between the base and the top
+      const glyph = font.charToGlyph(two);
+      const middle = (box.y1 + box.y2) / 2;
+      const base = Math.max(
+        ...(glyph.path.commands as { x?: number; y?: number }[])
+          .filter((c) => c.x === box.x2 && c.y! < middle)
+          .map((c) => c.y!),
+      );
+      const left = (glyph.path.commands as { x?: number; y?: number }[])
+        .filter((c) => c.x === box.x1)
+        .map((c) => c.y!);
+      expect(left.filter((y) => y > base && y < middle)).toEqual([]);
+    },
+  );
+
+  it('opens the a on the left, between its bowl and its top, unlike an o', () => {
+    const glyph = font.charToGlyph('a');
+    const box = glyph.getBoundingBox();
+    // its left side is only the bowl, in the lower half
+    const left = (glyph.path.commands as { x?: number; y?: number }[])
+      .filter((c) => c.x === box.x1)
+      .map((c) => c.y!);
+    expect(Math.max(...left)).toBeLessThan((box.y1 + box.y2) / 2);
   });
 
   it('leaves every other character as it was', () => {

@@ -19,6 +19,13 @@
   leaving the right side open for nearly a third of its height.
 - Pixelify's H has a point rising from the middle of its bar. Our copy
   redraws the H with a straight bar between the stems.
+- Pixelify's 2 is a backwards S, curling back up on the left, and so are its
+  subscript and superscript 2s (H₂O, m²). Ours keep the top arc, then step
+  down diagonally to a flat base across the full width; the small ones are
+  the same drawing on their own smaller grids.
+- Pixelify's a is an o with a small tail. Ours has a flat top, a straight
+  stem down the right and a small bowl at the bottom, open on the left
+  between the bowl and the top, and takes the o's width.
 - Nothing else is changed.
 - Built by `scripts/redraw-digits.mjs` from static instances at weights 400,
   500, 600 and 700 (Google Fonts' TTFs, or these WOFFs), since the variable

@@ -1,4 +1,5 @@
-// Redraws Pixelify Sans's 5, 7, T, C and H and writes the font as WOFF.
+// Redraws Pixelify Sans's 5, 7, T, C, H, 2 (and its subscript and
+// superscript) and a, and writes the font as WOFF.
 // Usage: node scripts/redraw-digits.mjs <dir>/w600.woff src/fonts/pixelify-sans-600.woff
 // The input is a static instance at 400, 500, 600 or 700, as TTF or WOFF
 // (Google Fonts' TTFs, or our own copies), named w400 … w700 in one folder:
@@ -11,7 +12,8 @@ import opentype from 'opentype.js';
 
 const [, , input, output] = process.argv;
 
-// the new glyphs, on the 400 weight's grid (y up), clockwise outer contours
+// the new glyphs, on the 400 weight's grid (y up): one contour, or a list of
+// them (outer contours clockwise, holes anticlockwise)
 const DIGITS_400 = {
   // a flat top running the full width, a straight left stem and the S's
   // lower bowl: Pixelify's own 5 is an S
@@ -106,7 +108,120 @@ const DIGITS_400 = {
     [423, 260],
     [161, 260],
   ],
+  // the top arc, then steps down diagonally to a flat base across the full
+  // width: Pixelify's own 2 curls back up on the left, a backwards S
+  2: [
+    [525, -12],
+    [60, -12],
+    [60, 88],
+    [151, 88],
+    [151, 270],
+    [251, 270],
+    [251, 359],
+    [343, 359],
+    [343, 440],
+    [423, 440],
+    [423, 530],
+    [161, 530],
+    [161, 440],
+    [60, 440],
+    [60, 540],
+    [151, 540],
+    [151, 631],
+    [433, 631],
+    [433, 540],
+    [525, 540],
+    [525, 350],
+    [433, 350],
+    [433, 270],
+    [343, 270],
+    [343, 179],
+    [251, 179],
+    [251, 88],
+    [525, 88],
+  ],
+  // a flat top, a straight stem down the right and a small bowl at the
+  // bottom, open on the left between bowl and top: Pixelify's own a is an o
+  // with a tail
+  a: [
+    [
+      [525, -12],
+      [151, -12],
+      [151, 78],
+      [60, 78],
+      [60, 179],
+      [151, 179],
+      [151, 260],
+      [423, 260],
+      [423, 359],
+      [151, 359],
+      [151, 450],
+      [433, 450],
+      [433, 359],
+      [525, 359],
+    ],
+    [
+      [161, 179],
+      [161, 88],
+      [423, 88],
+      [423, 179],
+    ],
+  ],
 };
+
+// The subscript and superscript 2 (H₂O, CO₂, m²) are Pixelify's backwards S
+// too: ours are the 2 above, scaled onto their own smaller grids
+const SMALL_X = {
+  60: 60,
+  151: 106,
+  161: 116,
+  251: 163,
+  343: 210,
+  423: 246,
+  433: 256,
+  525: 303,
+};
+const SUB_Y = {
+  '-12': -13,
+  88: 43,
+  179: 90,
+  270: 136,
+  350: 173,
+  359: 183,
+  440: 219,
+  530: 266,
+  540: 275,
+  631: 322,
+};
+const SUP_Y = {
+  '-12': 294,
+  88: 350,
+  179: 397,
+  270: 443,
+  350: 480,
+  359: 490,
+  440: 526,
+  530: 573,
+  540: 583,
+  631: 629,
+};
+const scaled = (shape, ys) => shape.map(([x, y]) => [SMALL_X[x], ys[y]]);
+DIGITS_400['₂'] = scaled(DIGITS_400[2], SUB_Y);
+DIGITS_400['²'] = scaled(DIGITS_400[2], SUP_Y);
+
+// the glyphs whose points give each redrawn glyph's grid in every weight
+// (kept the same across the instances of one variable font). After the
+// first, a glyph only adds lines the others lack: the small 1 gives the
+// small 2s their middle stem, but its other lines sit apart from theirs in
+// the heavier weights
+const GRID_OF = { '₂': ['₂', '₁'], '²': ['²', '¹'] };
+const MAIN_GRID = ['S', '1', 'o']; // the S for the edges, the 1 for the middle stem, the o for the x-height
+
+// glyphs that take another's advance width: the a loses Pixelify's tail, so
+// it takes the o's width rather than leave a gap after it
+const ADVANCE_LIKE = { a: 'o' };
+
+const contoursOf = (shape) => (Array.isArray(shape[0][0]) ? shape : [shape]);
 
 /** The font file's tables, from a TTF or a WOFF 1.0 */
 function readTables(buf) {
@@ -146,37 +261,49 @@ const buf = fs.readFileSync(input);
 const font = load(input);
 
 // map the 400 grid onto this weight's, through glyphs that keep the same
-// points in every weight (instances of one variable font): the S for the
-// edges, the 1 for the middle stem
+// points in every weight (instances of one variable font)
 const base = load(input.replace(/w\d+\.(ttf|woff)$/, 'w400.$1'));
-const xs = new Map(),
-  ys = new Map();
-const add = (m, a, b) => {
-  if (m.has(a) && m.get(a) !== b)
-    throw new Error(`grid clash ${a}: ${m.get(a)} / ${b}`);
-  m.set(a, b);
-};
-for (const char of 'S1') {
-  const pts = (f) =>
-    f.charToGlyph(char).path.commands.filter((c) => c.type !== 'Z');
-  const from = pts(base);
-  const to = pts(font);
-  if (from.length !== to.length)
-    throw new Error(`${char} differs in structure`);
-  from.forEach((c, i) => {
-    add(xs, c.x, to[i].x);
-    add(ys, c.y, to[i].y);
-  });
+/** How the 400 weight's x and y lines land in this weight, read off glyphs */
+function gridFrom(chars) {
+  const xs = new Map(),
+    ys = new Map();
+  let filling = false; // only the first glyph's lines are checked for clashes
+  const add = (m, a, b) => {
+    if (m.has(a) && m.get(a) !== b) {
+      if (filling) return;
+      throw new Error(`grid clash ${a}: ${m.get(a)} / ${b}`);
+    }
+    m.set(a, b);
+  };
+  for (const char of chars) {
+    const pts = (f) =>
+      f.charToGlyph(char).path.commands.filter((c) => c.type !== 'Z');
+    const from = pts(base);
+    const to = pts(font);
+    if (from.length !== to.length)
+      throw new Error(`${char} differs in structure`);
+    from.forEach((c, i) => {
+      add(xs, c.x, to[i].x);
+      add(ys, c.y, to[i].y);
+    });
+    filling = chars !== MAIN_GRID;
+  }
+  return { xs, ys };
 }
 const redrawn = new Map(
-  Object.entries(DIGITS_400).map(([char, points]) => [
-    font.charToGlyphIndex(char),
-    points.map(([x, y]) => {
-      if (!xs.has(x) || !ys.has(y))
-        throw new Error(`no grid line for ${char}: ${x},${y}`);
-      return [xs.get(x), ys.get(y)];
-    }),
-  ]),
+  Object.entries(DIGITS_400).map(([char, shape]) => {
+    const { xs, ys } = gridFrom(GRID_OF[char] ?? MAIN_GRID);
+    return [
+      font.charToGlyphIndex(char),
+      contoursOf(shape).map((points) =>
+        points.map(([x, y]) => {
+          if (!xs.has(x) || !ys.has(y))
+            throw new Error(`no grid line for ${char}: ${x},${y}`);
+          return [xs.get(x), ys.get(y)];
+        }),
+      ),
+    ];
+  }),
 );
 
 // ---- tables
@@ -194,14 +321,15 @@ for (let i = 0; i <= numGlyphs; i++) {
   );
 }
 
-// a simple glyph: one contour, no instructions, every point on the curve
-function simpleGlyph(points) {
+// a simple glyph: its contours, no instructions, every point on the curve
+function simpleGlyph(contours) {
+  const points = contours.flat();
   const n = points.length;
   const xsArr = points.map((p) => p[0]),
     ysArr = points.map((p) => p[1]);
-  const b = Buffer.alloc(10 + 2 + 2 + n + n * 4);
+  const b = Buffer.alloc(10 + 2 * contours.length + 2 + n + n * 4);
   let o = 0;
-  b.writeInt16BE(1, o);
+  b.writeInt16BE(contours.length, o);
   o += 2;
   b.writeInt16BE(Math.min(...xsArr), o);
   o += 2;
@@ -211,8 +339,12 @@ function simpleGlyph(points) {
   o += 2;
   b.writeInt16BE(Math.max(...ysArr), o);
   o += 2;
-  b.writeUInt16BE(n - 1, o);
-  o += 2;
+  let end = -1;
+  for (const c of contours) {
+    end += c.length;
+    b.writeUInt16BE(end, o);
+    o += 2;
+  }
   b.writeUInt16BE(0, o);
   o += 2; // no hinting instructions
   for (let i = 0; i < n; i++) b[o++] = 0x01; // on-curve, 16-bit deltas
@@ -253,10 +385,17 @@ newOffsets.forEach((v, i) =>
 // each redrawn glyph's lsb in hmtx must match its new xMin
 const hmtx = Buffer.from(table('hmtx'));
 const numH = table('hhea').readUInt16BE(34);
-for (const [target, points] of redrawn) {
-  const xMin = Math.min(...points.map((p) => p[0]));
+for (const [target, contours] of redrawn) {
+  const xMin = Math.min(...contours.flat().map((p) => p[0]));
   if (target < numH) hmtx.writeInt16BE(xMin, target * 4 + 2);
   else hmtx.writeInt16BE(xMin, numH * 4 + (target - numH) * 2);
+}
+for (const [char, like] of Object.entries(ADVANCE_LIKE)) {
+  const target = font.charToGlyphIndex(char);
+  const source = font.charToGlyphIndex(like);
+  if (target >= numH || source >= numH)
+    throw new Error(`no advance width of its own for ${char} or ${like}`);
+  hmtx.writeUInt16BE(hmtx.readUInt16BE(source * 4), target * 4);
 }
 
 const out = {};
