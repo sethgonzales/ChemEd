@@ -68,6 +68,10 @@ describe('the Guide’s choices', () => {
     expect(new Set(drawn).size).toBe(3);
   });
 
+  it('offers a pink shirt', () => {
+    expect(SHIRTS.pink.name).toBe('Pink');
+  });
+
   it('gives every hair style its own look', () => {
     const drawn = ids(HAIR_STYLES).map((hair) =>
       composeGuide({ ...DEFAULT_LOOK, hair }, 'idle').rows.join(''),
@@ -158,6 +162,18 @@ describe('composeGuide', () => {
           idle.slice(26),
         );
     }
+  });
+
+  it('fills the whole chin with a full beard, on every face shape', () => {
+    for (const face of ids(FACES))
+      for (const frame of ['idle', 'talk'] as const) {
+        const { rows } = composeGuide(
+          { ...DEFAULT_LOOK, face, facialHair: 'beard' },
+          frame,
+        );
+        // from the mouth down to the jaw (the neck below stays bare)
+        expect(count(rows.slice(12, 16), 'Ss')).toBe(0);
+      }
   });
 
   it('keeps facial hair off the mouth, so talking still shows', () => {

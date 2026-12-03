@@ -82,7 +82,7 @@ export function knownLook(look: Partial<GuideLook>): GuideLook {
   ) as unknown as GuideLook;
 }
 
-/** A Guide picked at random: the design screen's first one, and its Random button */
+/** A Guide picked at random: the design screen's first one, and its Randomize button */
 export function randomLook(random = Math.random): GuideLook {
   const keys = Object.keys(DEFAULT_LOOK) as (keyof GuideLook)[];
   return Object.fromEntries(

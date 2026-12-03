@@ -473,7 +473,7 @@ describe('designing the Guide', () => {
     renderApp();
     fireEvent.click(screen.getByRole('button', { name: 'Change your Guide' }));
     jest.spyOn(Math, 'random').mockReturnValue(0); // the first of everything
-    fireEvent.click(screen.getByRole('button', { name: 'Random' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Randomize' }));
     fireEvent.click(screen.getByRole('button', { name: 'Let’s go!' }));
     expect(designer()).not.toBeInTheDocument();
     expect(loadGuide()).toMatchObject({ hair: 'bald', coat: 'white' });

@@ -277,7 +277,7 @@ export default function GuideDesigner({ initial, onDone, onCancel }: Props) {
             </h2>
             <p className="text-sm">
               Your Guide comes with you all through ChemEd. Pick what you like,
-              or press Random.
+              or press Randomize.
             </p>
           </div>
           <button
@@ -320,7 +320,7 @@ export default function GuideDesigner({ initial, onDone, onCancel }: Props) {
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setLook(randomLook())}>Random</Button>
+          <Button onClick={() => setLook(randomLook())}>Randomize</Button>
           <Button main onClick={() => onDone(look)}>
             Let’s go!
           </Button>

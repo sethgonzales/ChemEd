@@ -31,7 +31,7 @@ All parts are drawn on Mr. G's 20 × 30 grid with his palette letters, so every 
 | Hair            | 9 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
 | Eye colour      | 6 natural, plus violet, red and gold for fun               | `E`                                                                        |
 | Facial hair     | None, stubble, mustache, goatee, full beard                | `b`, in a shade of the hair colour (not `H`, which the quest's hood hides) |
-| Shirt colour    | 6                                                          | `R`, `r` (the colours Mr. G's flannel uses)                                |
+| Shirt colour    | 7 (pink added after review)                                | `R`, `r` (the colours Mr. G's flannel uses)                                |
 | Lab coat colour | 6                                                          | `C`, `c`                                                                   |
 | Goggles         | 3 kinds (classic, round, visor)                            | `G`, `g`, `L`; up on the head, down over the eyes in wet labs              |
 
@@ -69,12 +69,12 @@ One small key in the browser, `chem.guide`:
 - **On a first visit there's no screen:** the student gets a Guide at random, saved so it stays the same next time, and goes straight into the app. A blocking screen would be a distraction for students trying to get to a simulation (Seth, 3 Dec 2026).
 - **The Guide's introduction** (the first thing it says in a session) tells the student it can be changed: "Hi, I'm your Guide! Click my face at the top of the page to change how I look."
 - **The header button** (the Guide's head, beside the theme, font and sound buttons) opens a **modal over the app**, on the student's Guide. Focus starts inside it, the page behind is `inert`, and Close or Esc closes it without saving. **Let's go!** saves the changes.
-- **Random** picks every choice at once, as often as the student likes, so they never have to pick and choose: Random until one looks good, then Let's go! (Seth, 3 Dec 2026).
+- **Randomize** picks every choice at once, as often as the student likes, so they never have to pick and choose: Randomize until one looks good, then Let's go! (Seth, 3 Dec 2026).
 - Laid out like a simulation:
   - A `Stage` with the Guide large, idling and blinking.
   - `Tabs` grouping the choices: Body, Face, Hair and Clothes.
   - Swatches and part thumbnails as radio buttons, with accessible names and arrow keys.
-  - One row of `Button`s: Random, and Let's go! as the main action.
+  - One row of `Button`s: Randomize, and Let's go! as the main action.
 - Works on a phone: the Guide on top and the choices scrolling below, all inside the screen.
 
 ## Mr. G → Guide

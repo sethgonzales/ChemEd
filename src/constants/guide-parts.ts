@@ -357,11 +357,14 @@ export const FACIAL_HAIR: Record<string, FacialHair> = {
     name: 'Full beard',
     rows: {
       9: '...bb..........bb...',
-      10: '...bb..........bb...',
-      11: '....bb..bbbb..bb....',
-      12: '.....bbb....bbb.....',
-      13: '.....bbbbbbbbbb.....',
-      14: '......bbbbbbbb......',
+      10: '..bbb..........bbb..',
+      11: '..bbbb..bbbb..bbbb..',
+      // from the mouth down it fills whatever skin each face shape has (facial
+      // hair only lands on skin, so the mouth and outline stay)
+      12: 'bbbbbbbbbbbbbbbbbbbb',
+      13: 'bbbbbbbbbbbbbbbbbbbb',
+      14: 'bbbbbbbbbbbbbbbbbbbb',
+      15: 'bbbbbbbbbbbbbbbbbbbb',
     },
   },
 };
@@ -496,6 +499,7 @@ export const SHIRTS = shaded([
   ['yellow', 'Yellow', '#facc15', '#ca8a04'],
   ['purple', 'Purple', '#7c3aed', '#5b21b6'],
   ['charcoal', 'Charcoal', '#3f3f46', '#27272a'],
+  ['pink', 'Pink', '#ec4899', '#be185d'],
 ]);
 
 // prettier-ignore

@@ -83,7 +83,7 @@ describe('the Guide’s design screen', () => {
   it('picks everything at random, so nobody has to pick and choose', () => {
     jest.spyOn(Math, 'random').mockReturnValue(0); // the first of everything
     const onDone = renderDesigner();
-    fireEvent.click(screen.getByRole('button', { name: 'Random' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Randomize' }));
     fireEvent.click(go());
     expect(onDone).toHaveBeenCalledWith({
       build: 'b1',
