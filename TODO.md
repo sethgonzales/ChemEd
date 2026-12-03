@@ -20,6 +20,8 @@
 
 ## Improvements
 
+- [ ] **Reference panel: periodic table and cheat sheet**, a header button on every page that opens a periodic table and a general chemistry cheat sheet without leaving the simulation. Built from my Accelerated Chemistry packet (`docs/reference/`, leaving out page 6's Mole Road Map), with every value checked and cited like the rest of the app ([plan](docs/plans/reference-panel.md))
+
 - [ ] **Structured working boxes for stoichiometry**: find a package (or build one) so the plain-text Working boxes accept shorthand that turns into blocks. For example, typing `()-()` makes a dimensional-analysis fraction with a top and a bottom to fill in, so a student can chain conversion factors (g → mol → mol → g) rather than writing them as plain text. Used by `Working` in `src/components/calc-pad.tsx` (Balloon Riser, the Gas Laws rooms) and any later stoichiometry practice.
 - [x] **Volume button the same height as the other header buttons** (20 Nov 2026): it sat 38px tall beside the 42px theme and font buttons, as its wrapper didn't let it stretch to the header row.
 - [x] **A header that gives the page back** (18 Nov 2026): inside a simulation the header is one slim row (symbol-only tiles beside the theme, font and sound buttons); on the home page it starts full size and shrinks once you scroll, growing back at the top (`useCompactHeader`).
@@ -39,8 +41,11 @@
 
 ## Curriculum
 
-- [ ] **Review doc: everything Mr. G says**: generate a doc with all of Mr. G's sayings (tips, hints, cheers, briefings, verdicts, the quest's story walls) for review.
-- [ ] **Review doc: every problem a student solves**: generate a doc with every problem a student is asked to solve, with its answer, across the simulations, Dungeon Quest and Balloon Riser. Leave out Electron Configurations, where every element is a problem.
+- [ ] **The ChemEd guide (PDF)**: one app-wide guide to every feature and aspect of ChemEd, nothing left out, kept up to date with every change (see CLAUDE.md). It covers:
+  - Every page, simulation and game, with all of its controls (buttons, tabs, dropdowns, settings, keyboard and touch input) and the header's theme, font and sound buttons.
+  - An answer key for every question a student is asked, across the simulations, Dungeon Quest, Balloon Riser and Tug of Bonds.
+  - All of the text used in the app for review: Mr. G's tips, hints, cheers, briefings and verdicts, the quest's story walls, the bros' lines, and the page copy.
+  - (Replaces the two review docs: everything Mr. G says, and every problem a student solves.)
 - [ ] **Map ChemEd to my scope and sequence**: go through every unit in my classroom's scope and sequence, with its content and standards, and compare it with what ChemEd covers. List the gaps (units, topics or standards with no simulation or practice), and turn them into ideas for new simulations, modes and other resources.
 
 ## Dungeon look ([plan](docs/plans/dungeon-theme.md))
@@ -57,10 +62,13 @@
 - [ ] **Set up Firebase** in the `chemed-app` project. Hosting is live at https://chemed-app.web.app (`npm run deploy`, a static export). Firestore exists (nam5) with locked rules; Auth is still to come. (`chemed-6a31a` is the archived original ChemEd: don't deploy there.)
   - [x] **Hosting**: static export (`output: 'export'`) served from `out/`
   - [ ] **Student logins** (Firebase Auth), with each student's progress saved (Firestore).
-  - [ ] **8-bit avatar builder** for logged-in students: body/gender, skin tone, eyes, hair, facial features, clothing.
-    - Accessories unlock through **achievements** earned in the simulations (balancing reactions, Lewis quizzes, and any future simulation).
-    - The avatar is the player's sprite in the games: it rides Balloon Riser's basket in place of Mr. G, and can wear Dungeon Quest's outfit.
-    - Signed-out visitors can try the builder first (saved only in their browser); signing in keeps it and starts earning unlocks.
+- [ ] **8-bit avatar builder**, no login needed: body/gender, skin tone, eyes, hair, facial features, clothing, saved in the browser (like the theme and volume), not Firebase.
+  - Accessories unlock through **achievements** earned in the simulations (balancing reactions, Lewis quizzes, and any future simulation), also kept in the browser.
+  - The avatar is the player's sprite in the games: it rides Balloon Riser's basket in place of Mr. G, and can wear Dungeon Quest's outfit.
+- [ ] **About me and Contact** in a site footer: a short About section and a Contact button. Not decided yet.
+  - A first draft of About, to rework: "I'm Seth, a former chemistry teacher in Portland, Oregon, who became a developer. I built ChemEd to make chemistry visual and fun: something you can see, poke at and play with, not just read about."
+  - Contact as a form that keeps my email hidden. Options: a Google Form (simplest, replies in my Google account), or a ChemEd-styled form that sends through a form service such as Formspree.
+- [ ] **Google Analytics** to track usage (GA4, loaded client-side so the site stays a static export).
 - [ ] **[atom-animation](https://github.com/matt765/atom-animation)**: ⚠️ **blocked on permission.**
   - Licence: "Personal Use License" — use and study for personal/educational purposes only; **modification and redistribution are prohibited**. Forking it into ChemEd and deploying it would break that.
   - Next step: ask the author (Mateusz Wyrębek, @matt765) for permission or a more permissive licence. Until then, only use it as inspiration and write our own code.
