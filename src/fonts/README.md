@@ -26,6 +26,13 @@
 - Pixelify's a is an o with a small tail. Ours has a flat top, a straight
   stem down the right and a small bowl at the bottom, open on the left
   between the bowl and the top, and takes the o's width.
+- Pixelify's i has its dot almost on the stem (under half a row at weight
+  700), so "milliliter" looked like all l's. Ours lifts the dot to leave
+  about two rows' gap, with its top a little above the l's.
+- Pixelify joins f with i or l (and ff, ffi, ffl) by default, into glyphs
+  that read like an A ("finish" as "Anish") and skip our i. Our copy renames
+  that 'liga' feature to a private tag no browser turns on, so the letters
+  stay apart; its other features (fractions, localized forms) are untouched.
 - Nothing else is changed.
 - Built by `scripts/redraw-digits.mjs` from static instances at weights 400,
   500, 600 and 700 (Google Fonts' TTFs, or these WOFFs), since the variable
@@ -35,5 +42,5 @@
   (Google Fonts' TTFs, or these WOFFs from before the 2s were first redrawn,
   commit 5f86609).
 
-The licence has no Reserved Font Name, so the font keeps its name; this
+The license has no Reserved Font Name, so the font keeps its name; this
 note records the change, as the OFL asks.

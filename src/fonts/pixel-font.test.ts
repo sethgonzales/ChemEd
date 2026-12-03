@@ -4,10 +4,11 @@ import opentype from 'opentype.js';
 
 // Pixelify Sans draws its 5 exactly like an S, its 7 like a wide 1, its T
 // with ends that step down like a rounded top, its C barely open, like an O,
-// its H with a point on the bar, its 2 (and ₂ and ²) like a backwards S and
-// its a like an o; our copy redraws them all
+// its H with a point on the bar, its 2 (and ₂ and ²) like a backwards S, its
+// a like an o and its i with a dot nearly touching the stem, like an l; our
+// copy redraws them all
 const WEIGHTS = [400, 500, 600, 700];
-const REDRAWN = '57TCH2₂²a';
+const REDRAWN = '57TCH2₂²ai';
 const load = (weight: number) => {
   const file = readFileSync(join(__dirname, `pixelify-sans-${weight}.woff`));
   return opentype.parse(
@@ -125,6 +126,32 @@ describe.each(WEIGHTS)('the pixel font at weight %i', (weight) => {
       .filter((c) => c.x === box.x1)
       .map((c) => c.y!);
     expect(Math.max(...left)).toBeLessThan((box.y1 + box.y2) / 2);
+  });
+
+  it('lifts the i’s dot well clear of its stem, so it can’t be read as an l', () => {
+    const glyph = font.charToGlyph('i');
+    const box = glyph.getBoundingBox();
+    const ys = (glyph.path.commands as { y?: number }[])
+      .filter((c) => c.y !== undefined)
+      .map((c) => c.y!)
+      .sort((a, b) => a - b);
+    // two contours: the stem's top and the dot's bottom are the middle two
+    const stemTop = ys[ys.length / 2 - 1];
+    const dotBottom = ys[ys.length / 2];
+    // a quarter of the stem or more, where Pixelify's was a sixth at 400 and
+    // under a tenth at 700
+    expect((dotBottom - stemTop) / (stemTop - box.y1)).toBeGreaterThan(0.25);
+    // and its top stands above the l's
+    expect(box.y2).toBeGreaterThan(font.charToGlyph('l').getBoundingBox().y2);
+  });
+
+  it('never joins f with i or l, which Pixelify drew as one letter like an A', () => {
+    // "finish" read "Anish" and "flight" "Aight"
+    // getLigatures is in opentype.js, but missing from its types
+    const { substitution } = font as unknown as {
+      substitution: { getLigatures: (feature: string) => unknown[] };
+    };
+    expect(substitution.getLigatures('liga')).toEqual([]);
   });
 
   it('leaves every other character as it was', () => {

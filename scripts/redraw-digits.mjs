@@ -1,5 +1,6 @@
 // Redraws Pixelify Sans's 5, 7, T, C, H, 2 (and its subscript and
-// superscript) and a, and writes the font as WOFF.
+// superscript), a and i, turns off its f ligatures, and writes the font as
+// WOFF.
 // Usage: node scripts/redraw-digits.mjs <dir>/w600.woff src/fonts/pixelify-sans-600.woff
 // The input is a static instance at 400, 500, 600 or 700, as TTF or WOFF
 // (Google Fonts' TTFs, or our own copies), named w400 … w700 in one folder:
@@ -13,7 +14,7 @@ import opentype from 'opentype.js';
 const [, , input, output] = process.argv;
 
 // the new glyphs, on the 400 weight's grid (y up): one contour, or a list of
-// them (outer contours clockwise, holes anticlockwise)
+// them (outer contours clockwise, holes counterclockwise)
 const DIGITS_400 = {
   // a flat top running the full width, a straight left stem and the S's
   // lower bowl: Pixelify's own 5 is an S
@@ -226,11 +227,34 @@ DIGITS_400['²'] = SMALL_2.map(([x, y]) => [x, SUP_Y[y]]);
 // first, a glyph only adds lines the others lack: the small 1 gives the
 // small 2s their middle stem, but its other lines sit apart from theirs in
 // the heavier weights
-const GRID_OF = { '₂': ['₂', '₁'], '²': ['²', '¹'] };
+const GRID_OF = {
+  '₂': ['₂', '₁'],
+  '²': ['²', '¹'],
+  // the i's own stem, then the accent lines of í and É for the lifted dot
+  i: ['i', 'í', 'É'],
+};
 // the S for the edges, the 1 for the middle stem, the o for the x-height and
 // the z for its staircase. The small 2s read their own glyphs, so changing
 // their drawing needs Pixelify's originals as input (see src/fonts/README.md)
 const MAIN_GRID = ['S', '1', 'o', 'z'];
+
+// the i: its stem as Pixelify draws it, and its dot a row tall, lifted so
+// the gap is about two rows and its top stands above the l's. Pixelify's dot
+// nearly touches the stem (less than half a row at 700), so i reads as l
+DIGITS_400.i = [
+  [
+    [161, -12],
+    [60, -12],
+    [60, 450],
+    [161, 450],
+  ],
+  [
+    [161, 614],
+    [60, 614],
+    [60, 705],
+    [161, 705],
+  ],
+];
 
 // glyphs that take another's advance width: the a loses Pixelify's tail, so
 // it takes the o's width rather than leave a gap after it
@@ -418,6 +442,21 @@ for (const tag of Object.keys(tables)) out[tag] = Buffer.from(table(tag));
 out.glyf = newGlyf;
 out.loca = newLoca;
 out.hmtx = hmtx;
+
+// Pixelify's standard ligatures join f with i or l into one glyph that reads
+// as an A ("finish" as "Anish"), and they'd skip our i. Browsers turn 'liga'
+// on by default, so it's renamed to a private tag none of them use: 'ligz'
+// still sorts between the font's 'frac' and 'locl', as the feature list must
+if (out.GSUB) {
+  const gsub = out.GSUB;
+  const list = gsub.readUInt16BE(6); // FeatureList offset
+  const count = gsub.readUInt16BE(list);
+  for (let i = 0; i < count; i++) {
+    const r = list + 2 + i * 6;
+    if (gsub.toString('latin1', r, r + 4) === 'liga')
+      gsub.write('ligz', r, 'latin1');
+  }
+}
 head.writeUInt32BE(0, 8); // checkSumAdjustment: recomputed below
 out.head = head;
 delete out.DSIG; // any signature no longer matches
