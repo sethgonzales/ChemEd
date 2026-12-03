@@ -50,6 +50,20 @@ describe('a bro’s sprite', () => {
     expect(widthOf('K')).toBeGreaterThan(widthOf('Na'));
   });
 
+  it('changes size as an ion: a cation shrinks, an anion swells, on the same scale', () => {
+    const ion = (symbol: string) =>
+      broSprite(broBySymbol(symbol), 'right', 'stand', true).tile.width;
+    for (const symbol of ['K', 'Na', 'Li', 'Ca', 'Mg', 'Al'])
+      expect(ion(symbol)).toBeLessThan(widthOf(symbol));
+    for (const symbol of ['F', 'Cl', 'O', 'N'])
+      expect(ion(symbol)).toBeGreaterThan(widthOf(symbol));
+    expect(ion('F')).toBeGreaterThan(ion('Na')); // F⁻ 133 pm, Na⁺ 102 pm
+    // and still stands on the same ground, hands at the rope's height
+    const fluoride = broSprite(broBySymbol('F'), 'right', 'stand', true);
+    expect(fluoride.hand.y).toBe(HAND_Y);
+    expect(fluoride.body.rows).toHaveLength(SPRITE_HEIGHT);
+  });
+
   it('sizes each symbol to its body: smaller on hydrogen, never more than half the body across', () => {
     expect(sprite('H').symbolSize).toBeLessThan(sprite('Na').symbolSize);
     for (const b of BROS) {

@@ -23,6 +23,7 @@ import {
 } from '~/utils/bro-sprite';
 import TugBeach from '~/components/tug-beach';
 import { cn } from '~/utils/cn';
+import { ionCharge } from '~/utils/lewis';
 import type { Quip } from '~/utils/tug-quips';
 import { ON_SKY } from '~/utils/on-sky';
 import { PIXEL } from '~/utils/pixel';
@@ -80,6 +81,7 @@ export function sceneLayout(onSky: boolean) {
 }
 
 const INK = '#1f2937'; // outlines, so labels and electrons read on sky or sand
+const CHARGE_SIZE = 4.5; // art px, an ion's charge
 
 const CROWN = {
   rows: ['Y..Y..Y', 'YY.Y.YY', 'YYYYYYY', 'YyYyYyY'],
@@ -92,8 +94,9 @@ function placeBro(
   side: 'left' | 'right',
   at: number,
   pose: 'stand' | 'pull' = 'stand',
+  ion = false,
 ) {
-  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left', pose);
+  const sprite = broSprite(bro, side === 'left' ? 'right' : 'left', pose, ion);
   // each bro's fist sits a rope's half-length out from where they're pulled to
   const fist = MIDDLE + at * LEAN + (side === 'left' ? -ROPE_HALF : ROPE_HALF);
   const { width, hand, tile } = sprite; // each bro's size is its own
@@ -109,6 +112,7 @@ function TuggingBro({
   tilt,
   crowned,
   pose,
+  charge,
 }: {
   bro: Bro;
   side: 'left' | 'right';
@@ -116,8 +120,10 @@ function TuggingBro({
   at: number; // lean units
   tilt: number; // degrees, leaning back away from the rope
   crowned: boolean; // the winner
+  charge?: number; // as an ion: sized by its ionic radius, its charge shown
 }) {
-  const { sprite, x, tileX, tileTop } = placeBro(bro, side, at, pose);
+  const ion = charge !== undefined;
+  const { sprite, x, tileX, tileTop } = placeBro(bro, side, at, pose, ion);
   const { width, tile } = sprite;
   const rotate = side === 'left' ? -tilt : tilt;
   return (
@@ -143,6 +149,22 @@ function TuggingBro({
       >
         {bro.symbol}
       </text>
+      {ion && (
+        // the charge at the top right of the body, as it's written on an ion,
+        // low enough to keep clear of a speech bubble
+        <text
+          x={tileX + tile.width - 0.5}
+          y={tileTop + 3.5}
+          fontSize={CHARGE_SIZE}
+          className="font-pixel"
+          fill={INK}
+          stroke="#ffffff"
+          strokeWidth={0.8}
+          paintOrder="stroke"
+        >
+          {ionCharge(charge)}
+        </text>
+      )}
       {crowned && (
         <g
           transform={`translate(${tileX + tile.width / 2 - 3.5} ${tileTop - 5})`}
@@ -228,6 +250,7 @@ interface Props {
   flag: Flag;
   words?: ReactNode; // Mr. G's, on the sky to the left of him
   controls?: ReactNode; // the student's, on the sky to the right of him
+  charges?: Record<string, number> | null; // by symbol, once they're ions
 }
 
 const ROPE_COLOR = '#7c3f12';
@@ -271,7 +294,9 @@ export default function TugScene({
   words,
   controls,
   quips = [],
+  charges = null,
 }: Props) {
+  const chargeOf = (bro: Bro) => charges?.[bro.symbol];
   const onSky = words != null || controls != null;
   const { width, top, height, offset, wordsFrom } = sceneLayout(onSky); // art px
   const maxWidth = width * MAX_SCALE;
@@ -321,6 +346,7 @@ export default function TugScene({
             tilt={tiltOf('left')}
             pose={poseOf('left')}
             crowned={crowned[0]}
+            charge={chargeOf(left)}
           />
           <TuggingBro
             bro={right}
@@ -329,6 +355,7 @@ export default function TugScene({
             tilt={tiltOf('right')}
             pose={poseOf('right')}
             crowned={crowned[1]}
+            charge={chargeOf(right)}
           />
           {/* the pair of electrons at the rope's middle, or once it's stolen,
             carried into the winner's hands: wholly theirs */}
@@ -367,7 +394,13 @@ export default function TugScene({
         const said = quips.filter((q) => q.side === side);
         if (!said.length) return null;
         const bro = side === 'left' ? left : right;
-        const { sprite, x, tileX, tileTop } = placeBro(bro, side, scene[side]);
+        const { sprite, x, tileX, tileTop } = placeBro(
+          bro,
+          side,
+          scene[side],
+          'stand',
+          chargeOf(bro) !== undefined,
+        );
         // the top of the head, or crown, turned with the bro's lean about their feet
         const turn =
           ((side === 'left' ? -1 : 1) * tiltOf(side) * Math.PI) / 180;

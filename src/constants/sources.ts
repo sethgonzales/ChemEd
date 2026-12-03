@@ -203,13 +203,22 @@ const ALL = {
   },
   openstaxIons: {
     topic:
-      'Ion charges: common polyatomic ions (Table 2.5) and the 1− and 2− anions of groups 17 and 16 (Figure 2.29); a metal with a nonmetal is usually ionic, though aluminum chloride, AlCl₃, is not',
+      'Ion charges: common polyatomic ions (Table 2.5); monatomic ions by group (Figure 2.29 and Examples 2.8–2.10): 1+ for group 1, 2+ for group 2, Al³⁺, N³⁻, 2− for group 16 and 1− for group 17; a metal with a nonmetal is usually ionic, though aluminum chloride, AlCl₃, is not',
     author: 'Flowers, P., Theopold, K., Langley, R. and Robinson, W. R.',
     year: 2019,
     title: 'Chemistry 2e, section 2.6: Molecular and Ionic Compounds',
     publisher: 'OpenStax',
     url: 'https://openstax.org/books/chemistry-2e/pages/2-6-molecular-and-ionic-compounds',
     accessed: '2026-11-16',
+  },
+  shannonRadii: {
+    topic:
+      'Ionic radii (Shannon’s 1976 effective radii, 6-coordinate; N³⁻ 4-coordinate), as tabulated from Shannon, R. D. (1976), Acta Crystallographica A 32, 751–767, doi:10.1107/S0567739476001551',
+    ...WIKIPEDIA,
+    year: 2026,
+    title: 'Ionic radius',
+    url: 'https://en.wikipedia.org/wiki/Ionic_radius',
+    accessed: '2026-12-03',
   },
   openstaxIonic: {
     topic:

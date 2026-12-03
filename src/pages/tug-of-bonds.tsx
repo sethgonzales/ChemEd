@@ -6,6 +6,8 @@ import Stage from '~/components/stage';
 import TugScene from '~/components/tug-scene';
 import { BROS, broBySymbol, type Bro } from '~/constants/bros';
 import { COVALENT_RADIUS_SOURCE } from '~/constants/covalent-radius';
+import { IONIC_RADIUS_SOURCE } from '~/constants/ionic-radius';
+import { ionCharge } from '~/utils/lewis';
 import { ELECTRONEGATIVITY_SOURCE } from '~/constants/electronegativity';
 import { IONIC_LINES_SOURCE } from '~/constants/tug-lines';
 import { ARRIVE_PAUSE, useMusic } from '~/utils/music-player';
@@ -19,8 +21,10 @@ import {
   bondType,
   canTug,
   cleanPair,
+  ionCharges,
   outcome,
   partnerFor,
+  showsIon,
   rightCalls,
   tugScene,
   type BondType,
@@ -31,6 +35,8 @@ import { useMedia } from '~/utils/use-media';
 
 export const TUG_MS = 1800; // one tug, from Go to the verdict
 const QUICK_TUG_MS = 800; // with reduced motion
+// after an ionic tug: the bros blink between atom and ion, then stay ions
+export const ION_MS = 900;
 
 const CALLS = Object.keys(BOND_NAMES) as BondType[];
 
@@ -175,6 +181,16 @@ export default function TugOfBonds() {
     phase === 'ready' ? 0 : phase === 'done' ? 1 : t,
   );
   const { winner, loser } = outcome(a, b);
+  // once an ionic tug is over, the pair has moved: both bros become ions
+  const charges = ionCharges(a, b);
+  const ionClock = useFlightClock(
+    phase === 'done' && charges && !reducedMotion ? `ion-${run}` : null,
+    ION_MS,
+    () => {},
+  );
+  const ionAt =
+    phase === 'done' && charges ? (reducedMotion ? 1 : ionClock) : 0;
+  const asIon = (s: string) => `${s}${ionCharge(charges![s])}`;
   // Mr. G's flag goes up for the winner once it's over
   const flag =
     phase === 'done' && winner
@@ -191,7 +207,7 @@ export default function TugOfBonds() {
       : phase === 'tugging'
         ? `${left.name} and ${right.name} tug on the rope.`
         : bondType(a, b) === 'ionic'
-          ? `${broBySymbol(winner!).name} walks off with the pair, and ${broBySymbol(loser!).name} lets go.`
+          ? `${broBySymbol(winner!).name} walks off with the pair, and ${broBySymbol(loser!).name} lets go.${ionAt >= 1 && charges ? ` They’re now ${asIon(a)} and ${asIon(b)} ions.` : ''}`
           : winner
             ? `The pair leans toward ${broBySymbol(winner).name}.`
             : 'The pair stays in the middle.';
@@ -276,6 +292,7 @@ export default function TugOfBonds() {
       label={label}
       refereeFrame={phase === 'tugging' ? 'idle' : 'talk'}
       flag={flag}
+      charges={showsIon(ionAt) ? charges : null}
     />
   );
 
@@ -288,6 +305,7 @@ export default function TugOfBonds() {
       sources={[
         ELECTRONEGATIVITY_SOURCE,
         COVALENT_RADIUS_SOURCE,
+        IONIC_RADIUS_SOURCE,
         ...BOND_TYPE_SOURCES,
         IONIC_LINES_SOURCE,
       ]}

@@ -7,8 +7,10 @@ import {
   deltaEN,
   exception,
   rightCalls,
+  ionCharges,
   outcome,
   partnerFor,
+  showsIon,
   tugScene,
   STEAL_AT,
 } from './tug-of-bonds';
@@ -58,6 +60,27 @@ describe('where the ΔEN guide falls short', () => {
     expect(bondType('Al', 'Cl')).toBe('polar');
     expect(exception('Al', 'Cl')).toBe('not ionic');
     expect(rightCalls('Al', 'Cl')).toEqual(['polar']);
+  });
+
+  it('turns an ionic pair into ions: the thief an anion, the one robbed a cation', () => {
+    expect(ionCharges('Na', 'F')).toEqual({ Na: 1, F: -1 });
+    expect(ionCharges('O', 'Al')).toEqual({ O: -2, Al: 3 });
+    expect(ionCharges('C', 'H')).toBeNull(); // covalent: no ions
+    for (const a of BROS)
+      for (const b of BROS)
+        if (
+          cleanPair(a.symbol, b.symbol) &&
+          bondType(a.symbol, b.symbol) === 'ionic'
+        )
+          expect(ionCharges(a.symbol, b.symbol)).not.toBeNull();
+  });
+
+  it('blinks between atom and ion a few times, then stays an ion', () => {
+    expect(showsIon(0)).toBe(false);
+    expect(showsIon(1)).toBe(true);
+    const frames = Array.from({ length: 101 }, (_, i) => showsIon(i / 100));
+    const flips = frames.filter((f, i) => i && f !== frames[i - 1]).length;
+    expect(flips).toBeGreaterThanOrEqual(4);
   });
 
   it('finds every bro a clean partner, keeping the one they have if it’s clean', () => {

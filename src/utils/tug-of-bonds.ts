@@ -3,6 +3,7 @@
 
 import { BROS, broBySymbol } from '~/constants/bros';
 import { ELECTRONEGATIVITY } from '~/constants/electronegativity';
+import { MONATOMIC_CHARGE } from '~/constants/ions';
 import type { SourceId } from '~/constants/sources';
 
 // OpenStax Chemistry 2e, Figure 7.8: a general guide, not a sharp line; and
@@ -156,3 +157,17 @@ export const cleanPair = (a: string, b: string) =>
 /** Who `a` tugs against: `b` if that's a clean match, or else the first bro who is */
 export const partnerFor = (a: string, b: string) =>
   cleanPair(a, b) ? b : BROS.find((bro) => cleanPair(a, bro.symbol))!.symbol;
+
+/** Each bro's charge once an ionic tug is over, or null when no ions form */
+export function ionCharges(a: string, b: string) {
+  if (bondType(a, b) !== 'ionic') return null;
+  const [qa, qb] = [MONATOMIC_CHARGE[a], MONATOMIC_CHARGE[b]];
+  if (qa === undefined || qb === undefined) return null;
+  return { [a]: qa, [b]: qb };
+}
+
+const BLINKS = 3; // times a new ion flicks back to its old size before settling
+
+/** Whether a bro shows its ion size yet, u (0 to 1) through the change */
+export const showsIon = (u: number) =>
+  u >= 1 || (u > 0 && Math.floor(u * BLINKS * 2) % 2 === 0);

@@ -8,6 +8,7 @@
 
 import { BROS, type Bro } from '~/constants/bros';
 import { COVALENT_RADIUS } from '~/constants/covalent-radius';
+import { IONIC_RADIUS } from '~/constants/ionic-radius';
 import { armStrength, armWidth } from '~/utils/tug-of-bonds';
 
 // bodies from the smallest atom's diameter to the biggest's, art px
@@ -38,9 +39,13 @@ const ARM_OUTLINE = 2; // arm pixels
 type Point = [number, number]; // art px
 type Joints = { shoulder: Point; elbow: Point; fist: Point };
 
-/** A bro's body diameter, art px: bigger for a bigger atom */
-export function bodySize(bro: Bro) {
-  const u = (COVALENT_RADIUS[bro.symbol] - R_MIN) / (R_MAX - R_MIN);
+/**
+ * A bro's body diameter, art px: bigger for a bigger atom. As an ion, its
+ * ionic radius on the same scale, kept within the smallest and biggest bodies.
+ */
+export function bodySize(bro: Bro, ion = false) {
+  const radius = ion ? IONIC_RADIUS[bro.symbol] : COVALENT_RADIUS[bro.symbol];
+  const u = Math.min(1, Math.max(0, (radius - R_MIN) / (R_MAX - R_MIN)));
   return Math.round(SMALLEST + u * (BIGGEST - SMALLEST));
 }
 
@@ -249,8 +254,9 @@ export function broSprite(
   bro: Bro,
   facing: 'left' | 'right',
   pose: 'stand' | 'pull' = 'stand',
+  ion = false, // sized by its ionic radius, once an ionic tug is over
 ) {
-  const d = bodySize(bro);
+  const d = bodySize(bro, ion);
   const width = Math.ceil(d + REACH + SPARE);
   const top = HIP - d;
   const grid = Array.from({ length: SPRITE_HEIGHT }, () =>

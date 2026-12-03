@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { sceneLayout } from '~/components/tug-scene';
 import { BROS, broBySymbol } from '~/constants/bros';
 import { cleanPair } from '~/utils/tug-of-bonds';
-import TugOfBonds, { TUG_MS } from '~/pages/tug-of-bonds';
+import TugOfBonds, { ION_MS, TUG_MS } from '~/pages/tug-of-bonds';
 
 const music: (string | null)[] = [];
 jest.mock('~/utils/music-player', () => ({
@@ -201,6 +201,34 @@ describe('Tug of Bonds page', () => {
     ).toBeInTheDocument();
   });
 
+  it('turns an ionic pair into ions: charges on both, after the blinks', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Calcium');
+    await choose(u, 'Right', 'Oxygen');
+    await tug(u, 'Ionic');
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    act(() => jest.advanceTimersByTime(ION_MS + 100));
+    // each charge beside its bro's symbol
+    expect(within(ring).getByText('2+')).toBeInTheDocument();
+    expect(within(ring).getByText('2−')).toBeInTheDocument();
+    expect(
+      within(ring).getByRole('img', { name: /Ca2\+ and O2− ions/ }),
+    ).toBeInTheDocument();
+  });
+
+  it('leaves a covalent pair as atoms, with no charges', async () => {
+    const u = user();
+    render(<TugOfBonds />);
+    await choose(u, 'Left', 'Carbon');
+    await choose(u, 'Right', 'Oxygen');
+    await tug(u, 'Polar covalent');
+    act(() => jest.advanceTimersByTime(ION_MS + 100));
+    const ring = screen.getByRole('region', { name: 'The tug of war' });
+    expect(within(ring).getByText('C')).toBeInTheDocument();
+    expect(within(ring).queryByText(/^\d?[+−]$/)).toBeNull();
+  });
+
   it('cites its electronegativities and the bond type guide', () => {
     render(<TugOfBonds />);
     expect(
@@ -213,6 +241,11 @@ describe('Tug of Bonds page', () => {
     render(<TugOfBonds />);
     expect(screen.getByText(/Covalent radii revisited/)).toBeInTheDocument();
     expect(screen.getByText(/not to scale/i)).toBeInTheDocument();
+  });
+
+  it('cites the ionic radii the ions are sized by', () => {
+    render(<TugOfBonds />);
+    expect(screen.getByText(/^Ionic radii/)).toBeInTheDocument();
   });
 });
 
