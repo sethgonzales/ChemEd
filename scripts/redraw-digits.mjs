@@ -230,29 +230,28 @@ DIGITS_400['²'] = SMALL_2.map(([x, y]) => [x, SUP_Y[y]]);
 const GRID_OF = {
   '₂': ['₂', '₁'],
   '²': ['²', '¹'],
-  // the i's own stem, then the accent lines of í and É for the lifted dot
-  i: ['i', 'í', 'É'],
 };
 // the S for the edges, the 1 for the middle stem, the o for the x-height and
 // the z for its staircase. The small 2s read their own glyphs, so changing
 // their drawing needs Pixelify's originals as input (see src/fonts/README.md)
 const MAIN_GRID = ['S', '1', 'o', 'z'];
 
-// the i: its stem as Pixelify draws it, and its dot a row tall, lifted so
-// the gap is about two rows and its top stands above the l's. Pixelify's dot
-// nearly touches the stem (less than half a row at 700), so i reads as l
+// the i: its dot a row tall, its top level with the l's, over a stem a row
+// shorter than the other small letters, leaving two rows between them.
+// Pixelify's dot nearly touches a full-height stem (less than half a row at
+// 700), so i reads as l
 DIGITS_400.i = [
   [
     [161, -12],
     [60, -12],
-    [60, 450],
-    [161, 450],
+    [60, 359],
+    [161, 359],
   ],
   [
-    [161, 614],
-    [60, 614],
-    [60, 705],
-    [161, 705],
+    [161, 540],
+    [60, 540],
+    [60, 631],
+    [161, 631],
   ],
 ];
 

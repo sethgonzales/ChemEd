@@ -128,7 +128,7 @@ describe.each(WEIGHTS)('the pixel font at weight %i', (weight) => {
     expect(Math.max(...left)).toBeLessThan((box.y1 + box.y2) / 2);
   });
 
-  it('lifts the i’s dot well clear of its stem, so it can’t be read as an l', () => {
+  it('keeps the i’s dot well clear of its stem, so it can’t be read as an l', () => {
     const glyph = font.charToGlyph('i');
     const box = glyph.getBoundingBox();
     const ys = (glyph.path.commands as { y?: number }[])
@@ -141,8 +141,11 @@ describe.each(WEIGHTS)('the pixel font at weight %i', (weight) => {
     // a quarter of the stem or more, where Pixelify's was a sixth at 400 and
     // under a tenth at 700
     expect((dotBottom - stemTop) / (stemTop - box.y1)).toBeGreaterThan(0.25);
-    // and its top stands above the l's
-    expect(box.y2).toBeGreaterThan(font.charToGlyph('l').getBoundingBox().y2);
+    // the dot’s top level with the l’s, and a stem a row shorter than the
+    // other small letters, which leaves the gap
+    const l = font.charToGlyph('l').getBoundingBox();
+    expect(box.y2).toBe(l.y2);
+    expect(stemTop).toBeLessThan(font.charToGlyph('n').getBoundingBox().y2);
   });
 
   it('never joins f with i or l, which Pixelify drew as one letter like an A', () => {

@@ -27,8 +27,9 @@
   stem down the right and a small bowl at the bottom, open on the left
   between the bowl and the top, and takes the o's width.
 - Pixelify's i has its dot almost on the stem (under half a row at weight
-  700), so "milliliter" looked like all l's. Ours lifts the dot to leave
-  about two rows' gap, with its top a little above the l's.
+  700), so "milliliter" looked like all l's. Ours keeps the dot's top level
+  with the l's and shortens the stem by a row, leaving two rows between
+  them.
 - Pixelify joins f with i or l (and ff, ffi, ffl) by default, into glyphs
   that read like an A ("finish" as "Anish") and skip our i. Our copy renames
   that 'liga' feature to a private tag no browser turns on, so the letters
