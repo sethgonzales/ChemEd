@@ -28,7 +28,7 @@ All parts are drawn on Mr. G's 20 × 30 grid with his palette letters, so every 
 | Body type       | 3 builds                                                   | Outline `K`, legs `P`, shoes `F`                                           |
 | Face shape      | 3 (classic, round, pointed)                                | Outline `K`, skin `S`                                                      |
 | Skin tone       | 8 human tones, plus purple, green and blue for fun         | `S`, `s` (shadow)                                                          |
-| Hair            | 8 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
+| Hair            | 9 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
 | Eye colour      | 6 natural, plus violet, red and gold for fun               | `E`                                                                        |
 | Facial hair     | None, stubble, mustache, goatee, full beard                | `b`, in a shade of the hair colour (not `H`, which the quest's hood hides) |
 | Shirt colour    | 6                                                          | `R`, `r` (the colours Mr. G's flannel uses)                                |
@@ -114,7 +114,7 @@ Each step is test-first, and each art step is reviewed from screenshots before g
 3. **The design screen** and the header button, with the pre-paint check (done, 3 Dec 2026).
 4. **The Guide takes Mr. G's place in the art:** the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
 5. **The rename:** copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
-6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair).
+6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair), and a medium style added after review (Seth, 3 Dec 2026).
 
 After each step: the TODO and the ChemEd guide brought up to date, then commit and deploy. Steps 4 and 5 should ship together, so the live site never shows a Guide in the art while the copy still says Mr. G.
 

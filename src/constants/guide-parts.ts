@@ -185,6 +185,25 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
       6: '....H..........H....', // sideburns
     },
   },
+  medium: {
+    id: 'medium',
+    name: 'Medium',
+    front: {
+      1: '....KHHHHHHhhHHK....', // swept to one side
+      2: '...KHHHHHHHHhHHHK...',
+      3: '...KHHHHHHHHHHhHK...',
+      4: '...KHHhHHHHHHHHHK...',
+      5: '...KHHHHHSSSSSSHK...',
+      6: '..KHHH.........HHK..',
+      7: '..KHH..........HHK..',
+      8: '..KHH..........HHK..',
+      9: '..KHH..........HHK..',
+      10: '..KHH..........HHK..',
+      11: '..KHHh........hHHK..',
+      12: '.KHHHh........hHHHK.', // flicking out at the jaw
+      13: '.KKKK..........KKKK.',
+    },
+  },
   long: {
     id: 'long',
     name: 'Long',
