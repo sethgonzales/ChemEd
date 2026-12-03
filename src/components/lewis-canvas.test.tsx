@@ -147,7 +147,7 @@ describe('fitZoom', () => {
   });
 
   it('zooms out to fit a drawing that outgrows the panel', () => {
-    // 400px of reach either side of the centre in an 800px-wide panel
+    // 400px of reach either side of the center in an 800px-wide panel
     expect(fitZoom({ width: 800, height: 500 }, { x: 400, y: 60 })).toBe(1);
     expect(fitZoom({ width: 800, height: 500 }, { x: 800, y: 60 })).toBe(0.5);
   });

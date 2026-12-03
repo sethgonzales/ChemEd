@@ -71,24 +71,24 @@ function totalFor(m: Molecule, rng: Rng): QuickQuestion {
 }
 
 // a central atom (index 0) bonded to every other atom
-const hasCentre = (m: Molecule) =>
+const hasCenter = (m: Molecule) =>
   m.skeleton.atoms.length >= 3 && m.skeleton.bonds.every(([a]) => a === 0);
 // every best structure gives the same answer, so there's one right choice
 const agree = (m: Molecule, f: (a: Answer) => number | string) =>
   new Set(m.answers.map(f)).size === 1;
 
 const lonePairsOk = (m: Molecule) =>
-  hasCentre(m) && agree(m, (a) => a.lonePairs[0]);
+  hasCenter(m) && agree(m, (a) => a.lonePairs[0]);
 
 /** How many lone pairs on the central atom? */
 function lonePairsFor(m: Molecule, rng: Rng): QuickQuestion {
   const right = m.answers[0].lonePairs[0];
-  const centre = m.skeleton.atoms[0].symbol;
+  const center = m.skeleton.atoms[0].symbol;
   return {
-    prompt: `How many lone pairs are on the central ${centre} atom in ${shown(m)}?`,
+    prompt: `How many lone pairs are on the central ${center} atom in ${shown(m)}?`,
     about: m.name,
     ...numberChoices(rng, right, [0, 1, 2, 3, 4], String, 0),
-    explain: `In the best structure of ${shown(m)}, the central ${centre} has ${right} lone pair${right === 1 ? '' : 's'} after its bonds.`,
+    explain: `In the best structure of ${shown(m)}, the central ${center} has ${right} lone pair${right === 1 ? '' : 's'} after its bonds.`,
   };
 }
 
@@ -117,14 +117,14 @@ const allPairsOk = (m: Molecule) => agree(m, (a) => sum(a.lonePairs));
 /** How many lone pairs in the whole molecule? */
 function allLonePairsFor(m: Molecule, rng: Rng): QuickQuestion {
   const right = sum(m.answers[0].lonePairs);
-  const centre = m.answers[0].lonePairs[0];
+  const center = m.answers[0].lonePairs[0];
   return {
     prompt: `How many lone pairs are there in all in ${shown(m)}?`,
     about: m.name,
     ...numberChoices(
       rng,
       right,
-      [right - centre, right + 1, right - 1, right + 2, right * 2],
+      [right - center, right + 1, right - 1, right + 2, right * 2],
       String,
       0,
     ),
@@ -171,7 +171,7 @@ const formalOk = (m: Molecule) =>
 function formalChargeFor(m: Molecule, rng: Rng): QuickQuestion {
   const right = formalOf(m, m.answers[0]);
   const symbol = m.skeleton.atoms[0].symbol;
-  const atom = hasCentre(m) ? `central ${symbol}` : symbol;
+  const atom = hasCenter(m) ? `central ${symbol}` : symbol;
   return {
     prompt: `What is the formal charge on the ${atom} atom in the best Lewis structure of ${shown(m)}?`,
     about: m.name,

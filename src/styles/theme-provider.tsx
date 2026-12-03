@@ -18,7 +18,7 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [themeName, setThemeName] = useState<ThemeName>(DEFAULT_THEME);
 
-  // the colours are already on the page (themeScript in _document); this
+  // the colors are already on the page (themeScript in _document); this
   // syncs React's state with the saved theme once, after hydration
   useEffect(() => {
     const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeName | null;

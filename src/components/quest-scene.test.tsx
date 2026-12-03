@@ -103,7 +103,7 @@ describe('QuestScene', () => {
     const floor = container.querySelector('[data-room="floor"]')!;
     const stones = floor.querySelectorAll('[data-flagstone]');
     expect(stones.length).toBeGreaterThan(30);
-    // shaded stone by stone, not one flat colour
+    // shaded stone by stone, not one flat color
     const shades = new Set([...stones].map((s) => s.getAttribute('fill')));
     expect(shades.size).toBeGreaterThan(2);
     for (const part of ['left-wall', 'right-wall', 'ceiling'])

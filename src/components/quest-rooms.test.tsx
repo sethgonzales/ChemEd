@@ -34,7 +34,7 @@ jest.mock('~/utils/lewis-arrows', () => {
   };
 });
 
-// the States room's particles take their colour from the theme, as in the app
+// the States room's particles take their color from the theme, as in the app
 const render = (ui: ReactElement) => renderBare(ui, { wrapper: ThemeProvider });
 
 const sounds = { miss: jest.fn() };
@@ -323,7 +323,7 @@ describe('the States of Matter rooms', () => {
   const choose = (text: string) =>
     userEvent.click(screen.getByRole('radio', { name: text }));
 
-  it('shows unlabelled particles, describing only how they move', () => {
+  it('shows unlabeled particles, describing only how they move', () => {
     const { room } = setup(0);
     if (room.kind !== 'particles') throw new Error('particles');
     const picture = screen.getByRole('img', { name: /particles/i });

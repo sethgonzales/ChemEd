@@ -34,7 +34,7 @@ export function elementCategory(el: IElementData): Category {
   return 'metal';
 }
 
-/** Each trend mode's values, and the range the colour scale spans */
+/** Each trend mode's values, and the range the color scale spans */
 export const TRENDS = {
   electronegativity: ELECTRONEGATIVITY,
   radius: COVALENT_RADIUS,
@@ -45,7 +45,7 @@ export function trendRange(mode: keyof typeof TRENDS) {
   return { min: Math.min(...values), max: Math.max(...values) };
 }
 
-/** A colour from the trend scale, t = 0 (lowest) to 1 (highest) */
+/** A color from the trend scale, t = 0 (lowest) to 1 (highest) */
 export function trendColor(t: number) {
   const x = Math.min(1, Math.max(0, t)) * (TREND_STOPS.length - 1);
   const i = Math.min(Math.floor(x), TREND_STOPS.length - 2);

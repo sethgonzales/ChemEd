@@ -4,7 +4,7 @@ type Simulation = {
   title: string;
   path: string;
   art: DoorArtName; // the picture inside its door on the home page
-  color: string; // its own colour, like potions on a shelf
+  color: string; // its own color, like potions on a shelf
   ready: boolean; // unbuilt ones get a sealed door
 };
 

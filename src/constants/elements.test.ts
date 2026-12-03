@@ -36,7 +36,7 @@ describe('ELEMENTS', () => {
     }
   });
 
-  it('colours each element by the row it sits in: La and Ac in group 3, Lu and Lr in the f rows', () => {
+  it('colors each element by the row it sits in: La and Ac in group 3, Lu and Lr in the f rows', () => {
     const bySymbol = Object.fromEntries(ELEMENTS.map((e) => [e.symbol, e]));
     expect(bySymbol.La).toMatchObject({ group: 3, block: 'd' });
     expect(bySymbol.Ac).toMatchObject({ group: 3, block: 'd' });

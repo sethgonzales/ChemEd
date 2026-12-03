@@ -4,7 +4,7 @@
 
 export interface Source {
   topic: string; // what the app takes from it
-  author: string; // people or organisation
+  author: string; // people or organization
   year: number; // published, or last updated for a web page
   title: string;
   publisher: string; // journal, database or website
@@ -125,7 +125,7 @@ const ALL = {
   },
   waterData: {
     topic:
-      'Water: melting and boiling points, enthalpies of fusion and vaporisation, heat capacities',
+      'Water: melting and boiling points, enthalpies of fusion and vaporization, heat capacities',
     ...WIKIPEDIA,
     year: 2026,
     title: 'Water (data page)',
@@ -134,7 +134,7 @@ const ALL = {
   },
   benzeneWebBook: {
     topic:
-      'Benzene: melting and boiling points, enthalpies of fusion and of vaporisation at the boiling point, and the heat capacities of the solid (273 K), liquid (298.15 K) and gas (368.15 K)',
+      'Benzene: melting and boiling points, enthalpies of fusion and of vaporization at the boiling point, and the heat capacities of the solid (273 K), liquid (298.15 K) and gas (368.15 K)',
     author: 'Linstrom, P. J. and Mallard, W. G. (eds.)',
     year: 2025,
     title: 'NIST Chemistry WebBook, SRD 69: Benzene',
@@ -144,7 +144,7 @@ const ALL = {
   },
   mercury: {
     topic:
-      'Mercury: melting and boiling points, enthalpies of fusion and vaporisation, liquid heat capacity',
+      'Mercury: melting and boiling points, enthalpies of fusion and vaporization, liquid heat capacity',
     ...WIKIPEDIA,
     year: 2026,
     title: 'Mercury (element)',
@@ -186,7 +186,7 @@ const ALL = {
     accessed: '2026-11-13',
   },
   indicators: {
-    topic: 'Indicator colours and transition ranges',
+    topic: 'Indicator colors and transition ranges',
     ...WIKIPEDIA,
     year: 2026,
     title: 'pH indicator',

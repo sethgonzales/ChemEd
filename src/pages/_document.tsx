@@ -9,7 +9,7 @@ export default function Document() {
         {/* iPhones otherwise turn numbers like a citation's pages (2832–2838)
             into phone links before React loads, and hydration breaks */}
         <meta name="format-detection" content="telephone=no" />
-        {/* sets the theme's colours before the first paint, so a refresh
+        {/* sets the theme's colors before the first paint, so a refresh
             doesn't flash white while React loads */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
         {/* and the readable font, if chosen, so the pixel font doesn't flash */}

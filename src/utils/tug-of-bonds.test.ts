@@ -56,7 +56,7 @@ describe('where the ΔEN guide falls short', () => {
     expect(tugScene('Na', 'C', 1).letGo).toBe(true); // carbon steals it
   });
 
-  it('keeps aluminium chloride polar: it isn’t ionic', () => {
+  it('keeps aluminum chloride polar: it isn’t ionic', () => {
     expect(bondType('Al', 'Cl')).toBe('polar');
     expect(exception('Al', 'Cl')).toBe('not ionic');
     expect(rightCalls('Al', 'Cl')).toEqual(['polar']);

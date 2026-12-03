@@ -46,7 +46,7 @@ describe('the world’s scale', () => {
 describe('camera', () => {
   const view = { width: 400, height: 200 };
 
-  it('keeps the balloon in view, a little left of centre so you see ahead', () => {
+  it('keeps the balloon in view, a little left of center so you see ahead', () => {
     const at = { x: 700, y: 150 };
     const c = camera(leg, view, at);
     expect(at.x).toBeGreaterThan(c.x);

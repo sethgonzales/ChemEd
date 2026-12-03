@@ -124,7 +124,7 @@ interface Props {
   extra?: ReactNode; // controls under the tools, such as More elements
 }
 
-// Cursor pictures for each tool, drawn as 24×24 SVGs centred on the click point
+// Cursor pictures for each tool, drawn as 24×24 SVGs centerd on the click point
 const CURSOR_GLYPHS: Partial<Record<Tool, string>> = {
   bond1: '<line x1="5" y1="19" x2="19" y2="5" stroke-width="2"/>',
   bond2:

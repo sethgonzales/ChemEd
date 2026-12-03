@@ -151,7 +151,7 @@ export function getParams(tempC: number) {
 }
 
 /**
- * Lattice sites stacked from the floor up, centred horizontally
+ * Lattice sites stacked from the floor up, centerd horizontally
  */
 function latticeSites(w: number, h: number, count: number): Vec[] {
   const r = PARTICLE_RADIUS;

@@ -7,7 +7,7 @@ import { useDoorSound } from '~/utils/sounds';
 
 interface Props {
   title: string;
-  color: string; // the simulation's own colour
+  color: string; // the simulation's own color
   art: DoorArtName;
   ready: boolean; // false: a sealed door that says "Coming soon"
   wide?: boolean; // a game's door: short and wide, its name beside the art
@@ -43,7 +43,7 @@ export default function Card({
       )}
       style={{ '--door': color } as CSSProperties}
     >
-      {/* the archway, dark inside and lit in the simulation's colour */}
+      {/* the archway, dark inside and lit in the simulation's color */}
       <span
         className={cn(
           'door-arch relative min-h-0 flex items-center justify-center overflow-hidden',

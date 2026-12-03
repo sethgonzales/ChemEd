@@ -302,7 +302,7 @@ const wires = (
 );
 
 // the Djinn: a steel gas line along the ceiling, with pressure gauges hung
-// from it and vapour hissing from its joints
+// from it and vapor hissing from its joints
 const GAUGES = [70, 240, 410]; // x of each gauge
 const gauges = (
   <Layer decor="gauges" at="top" height={80}>
@@ -340,14 +340,14 @@ const gauges = (
 );
 
 // the Alchemist: shelves of flasks on either side
-const FLASK_COLOURS = ['#f472b6', '#22d3ee', '#facc15', '#a3e635', '#c084fc'];
+const FLASK_COLORS = ['#f472b6', '#22d3ee', '#facc15', '#a3e635', '#c084fc'];
 function shelf(x: number, y: number) {
   return (
     <g key={`${x}${y}`}>
       <rect x={x} y={y} width={100} height={4} fill="#5b3a1e" />
       {range(5).map((k) => {
         const cx = x + 12 + k * 19;
-        const fill = FLASK_COLOURS[(k + y) % FLASK_COLOURS.length];
+        const fill = FLASK_COLORS[(k + y) % FLASK_COLORS.length];
         return k % 2 ? (
           <g key={k}>
             <rect x={cx - 2} y={y - 16} width={4} height={6} fill="#cbd5e1" />

@@ -98,7 +98,7 @@ describe('layout', () => {
         for (const b of all)
           if (a.m !== b.m)
             expect(dist(a, b) - a.r - b.r).toBeGreaterThan(0.4 * scale);
-      // particles in a molecule touch a neighbour, so it reads as one
+      // particles in a molecule touch a neighbor, so it reads as one
       for (const ps of positions)
         if (ps.length > 1)
           for (const p of ps)

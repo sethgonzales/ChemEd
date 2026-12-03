@@ -10,13 +10,13 @@ Two modes, as `Tabs`:
 
 ### Explore
 
-1. Pick any of the 118 elements on a **small periodic table**, coloured by block so students link s, p, d and f to where the element sits, or step through with **◀ Previous** and **Next ▶**. The table reuses the Periodic Table page's grid (`gridPosition`, arrow keys), shrunk to symbols only.
-2. The **Stage** shows the **orbital diagram**: one box per orbital (1 for s, 3 for p, 5 for d, 7 for f), stacked by energy, lowest at the bottom, so the Aufbau order (1s, 2s, 2p, 3s, 3p, 4s, 3d, …) reads bottom to top. Electrons are arrows (↑ and ↓) in the accent colour, because they're matter.
+1. Pick any of the 118 elements on a **small periodic table**, colored by block so students link s, p, d and f to where the element sits, or step through with **◀ Previous** and **Next ▶**. The table reuses the Periodic Table page's grid (`gridPosition`, arrow keys), shrunk to symbols only.
+2. The **Stage** shows the **orbital diagram**: one box per orbital (1 for s, 3 for p, 5 for d, 7 for f), stacked by energy, lowest at the bottom, so the Aufbau order (1s, 2s, 2p, 3s, 3p, 4s, 3d, …) reads bottom to top. Electrons are arrows (↑ and ↓) in the accent color, because they're matter.
 3. Stepping to the next element **drops in the new electron**: it falls into its box, so students see Hund's rule (one per box before pairing) happen. With reduced motion it simply appears.
 4. Readouts inside the Stage:
    - full notation: 1s² 2s² 2p⁶ 3s¹
    - noble-gas shorthand: [Ne] 3s¹
-   - valence electrons, and the block (s, p, d, f), coloured like the Periodic Table
+   - valence electrons, and the block (s, p, d, f), colored like the Periodic Table
 5. **Exceptions** (Cr, Cu, Mo, Ag, Au, …) get a short note: "Chromium is an exception: a half-filled 3d is more stable, so it's [Ar] 3d⁵ 4s¹, not 3d⁴ 4s²." The note shows the Aufbau prediction next to the real configuration (this replaced a planned "Show Aufbau prediction" switch, which added nothing for the other elements).
 6. **Orbitals / Shells** view switch: the **Bohr shell view** draws the nucleus with electrons on rings by n (2, 8, 18, …), next to the same notation. New electrons drop onto their ring just as they do into boxes.
 
@@ -65,7 +65,7 @@ Data: every element already has a ground-state `electronConfiguration` (includin
 ## Decisions (12 Nov 2026)
 
 1. **Ions:** yes (Na⁺, Cl⁻, Fe²⁺, Cu²⁺, …). Levels were dropped (see 6), so ions will come from a charge control in Build.
-2. **Picking elements:** a small periodic table, coloured by block, plus Previous/Next.
+2. **Picking elements:** a small periodic table, colored by block, plus Previous/Next.
 3. **Explore range:** the full table, all 118 elements; diagram rows wrap on phones.
 4. **Bohr shell view:** yes, as a second view in Explore.
 5. **Tap cycle** (changed after building): tools first let students break Pauli on purpose, but tapping a box through empty → ↑ → ↑↓ → empty is simpler. Hund mistakes are still possible and explained.

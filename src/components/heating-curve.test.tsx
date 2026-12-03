@@ -4,7 +4,7 @@ import HeatingCurve, { CHART, chart } from './heating-curve';
 
 const water = SUBSTANCES.find((s) => s.id === 'water')!;
 
-// a label's box, centred on x above its baseline, sized for its few characters
+// a label's box, centerd on x above its baseline, sized for its few characters
 const box = (l: { x: number; y: number; text: string }) => ({
   left: l.x - (l.text.length * CHART.charWidth) / 2,
   right: l.x + (l.text.length * CHART.charWidth) / 2,
@@ -63,7 +63,7 @@ describe('HeatingCurve', () => {
   });
 
   it.each(['water', 'benzene'])(
-    'centres s→l under its plateau and l→g over its own (%s)',
+    'centers s→l under its plateau and l→g over its own (%s)',
     (id) => {
       const { labels, line } = chart(SUBSTANCES.find((s) => s.id === id)!, 20);
       const [melt, boil] = labels;

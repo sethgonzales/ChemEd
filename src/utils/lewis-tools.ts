@@ -60,7 +60,7 @@ export function toolAction(
       return { type: 'addAtom', symbol, x: target.x, y: target.y };
     }
     if (target.kind === 'atom') {
-      // an open bond end takes the element; a real atom gets a new neighbour
+      // an open bond end takes the element; a real atom gets a new neighbor
       const atom = structure.atoms.find((a) => a.id === target.id);
       if (atom && isOpenEnd(atom)) {
         return { type: 'setSymbol', atom: target.id, symbol };

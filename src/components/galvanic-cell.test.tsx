@@ -46,7 +46,7 @@ describe('GalvanicCell', () => {
 });
 
 describe('GalvanicCell labels under the beakers', () => {
-  it('centres Anode and Cathode under their beakers', () => {
+  it('centers Anode and Cathode under their beakers', () => {
     render(
       <GalvanicCell
         start={daniell}
@@ -62,12 +62,12 @@ describe('GalvanicCell labels under the beakers', () => {
       ['right', 'Cathode (+)'],
     ]) {
       const beaker = screen.getByTestId(`${side}-beaker`);
-      const centre =
+      const center =
         Number(beaker.getAttribute('x')) +
         Number(beaker.getAttribute('width')) / 2;
       const label = screen.getByText(name);
       expect(label).toHaveAttribute('text-anchor', 'middle');
-      expect(Number(label.getAttribute('x'))).toBeCloseTo(centre);
+      expect(Number(label.getAttribute('x'))).toBeCloseTo(center);
     }
   });
 });

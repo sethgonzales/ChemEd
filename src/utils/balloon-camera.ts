@@ -75,7 +75,7 @@ const HEADROOM = 48; // art px kept clear above the basket, for the envelope
 
 /**
  * The camera's top-left corner, following the balloon at `at` (world px).
- * It sits a little left of centre, so you see where you're headed. It keeps
+ * It sits a little left of center, so you see where you're headed. It keeps
  * the land below in view, so you watch it pass, and rises only when the
  * balloon would leave the top. It never looks past the world's edges.
  */

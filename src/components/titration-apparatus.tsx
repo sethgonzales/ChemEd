@@ -9,7 +9,7 @@ import type { Drop, Flash } from '~/utils/use-drips';
 const WIDTH = 200;
 const HEIGHT = 334;
 const TUBE = { x: 92, width: 16, top: 12, bottom: 172 }; // the burette's glass
-const SCALE_STEP = 5; // mL between marks; every other one is labelled
+const SCALE_STEP = 5; // mL between marks; every other one is labeled
 const FLASK_NECK_TOP = 194; // the burette tip reaches just inside the neck
 const FLASK_BODY_TOP = 222; // where the cone meets the neck
 const FLASK_BOTTOM = 312;
@@ -36,15 +36,15 @@ const FLASK_PATH =
 
 interface Props {
   volume: number; // mL of titrant added
-  color: string; // the solution's colour, from the indicator
+  color: string; // the solution's color, from the indicator
   colorName: string;
   drops?: Drop[]; // falling now
   pouring?: boolean; // the tap is held open
-  flashes?: Flash[]; // colour where drops land, fading as it mixes in
-  pourSwirl?: Swirl | null; // colour under the running stream
+  flashes?: Flash[]; // color where drops land, fading as it mixes in
+  pourSwirl?: Swirl | null; // color under the running stream
 }
 
-/** The burette over the flask: the burette's level and the flask's colour */
+/** The burette over the flask: the burette's level and the flask's color */
 export default function TitrationApparatus({
   volume,
   color,
@@ -86,7 +86,7 @@ export default function TitrationApparatus({
           <clipPath id={clipId}>
             <path d={`${FLASK_PATH} Z`} />
           </clipPath>
-          {/* soft edges, so a swirl reads as colour spreading */}
+          {/* soft edges, so a swirl reads as color spreading */}
           <filter id={blurId} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation={3} />
           </filter>
@@ -111,17 +111,17 @@ export default function TitrationApparatus({
         />
         {marks.map((mL) => {
           const y = TUBE.top + (mL / BURETTE_CAPACITY) * tubeHeight;
-          const labelled = mL % (SCALE_STEP * 2) === 0;
+          const labeled = mL % (SCALE_STEP * 2) === 0;
           return (
             <g key={mL}>
               <line
                 x1={TUBE.x}
-                x2={TUBE.x + (labelled ? 8 : 5)}
+                x2={TUBE.x + (labeled ? 8 : 5)}
                 y1={y}
                 y2={y}
                 className="stroke-white/70"
               />
-              {labelled && (
+              {labeled && (
                 <text
                   x={TUBE.x - 4}
                   y={y + 4}
@@ -186,7 +186,7 @@ export default function TitrationApparatus({
         ))}
 
         {/* flask: a pale solution like the titrant, tinted by the indicator
-          (the tint fades between colours), with swirls where titrant lands */}
+          (the tint fades between colors), with swirls where titrant lands */}
         <g clipPath={`url(#${clipId})`}>
           <path d={liquidPath} className="fill-sky-200/40" />
           <path

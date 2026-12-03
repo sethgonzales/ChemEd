@@ -58,7 +58,7 @@ describe('YourGuide in a wet lab', () => {
     expect(
       screen.getByRole('img', { name: 'Your Guide, wearing safety goggles' }),
     ).toBeInTheDocument();
-    // drawn as the goggles-down picture: one rect per run of a row's colour
+    // drawn as the goggles-down picture: one rect per run of a row's color
     const runs = composeGuide(DEFAULT_LOOK, 'idle', 'down').rows.reduce(
       (n, row) => n + (row.match(/([^.])\1*/g) ?? []).length,
       0,

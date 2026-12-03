@@ -8,7 +8,7 @@ const highest = (rows: string[]) =>
   Math.min(...rows.flatMap((r, y) => (r.replace(/\./g, '') ? [y] : [])));
 
 describe('hitPalette', () => {
-  it('flashes every colour white except the outline', () => {
+  it('flashes every color white except the outline', () => {
     const p = hitPalette({ K: '#111', R: '#f00', B: '#00f' });
     expect(p).toEqual({ K: '#111', R: '#ffffff', B: '#ffffff' });
   });

@@ -41,7 +41,7 @@ export default function VolumeButton() {
   };
 
   return (
-    // flex, so the button stretches to the header row like its neighbours
+    // flex, so the button stretches to the header row like its neighbors
     <div ref={ref} className="relative flex">
       <Button expanded={open} onClick={() => setOpen(!open)}>
         <Icon size={20} aria-hidden="true" />

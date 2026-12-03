@@ -54,7 +54,7 @@ const hash = (n: number) => {
 
 const SKY = ['#5aa9da', '#6cb4df', '#7fc0e5', '#93cbea', '#a8d6ef', '#bde1f3'];
 
-// the ground's colours near each kind of place: top, body, and a darker band
+// the ground's colors near each kind of place: top, body, and a darker band
 const LAND: Record<AreaKind | 'valley', [string, string, string]> = {
   valley: ['#7cb342', '#6d8b3a', '#5e7a32'],
   field: ['#8bc34a', '#6d8b3a', '#5e7a32'],
@@ -63,7 +63,7 @@ const LAND: Record<AreaKind | 'valley', [string, string, string]> = {
   ridge: ['#9aa5b1', '#7c8794', '#66717d'],
 };
 
-/** Which place's colours the ground takes at a distance */
+/** Which place's colors the ground takes at a distance */
 function landAt(leg: Leg, distance: number): AreaKind | 'valley' {
   const near = (p: Platform) => Math.abs(distance - p.distance) < 700;
   if (near(leg.from)) return leg.from.kind;

@@ -2,7 +2,7 @@ import { Painter } from '~/utils/pixel-painter';
 
 // The Unbalanced Golem, boss of Reaction Balancing: a heap of round atom
 // boulders whose arms are a balance beam that never levels, because its pans
-// never hold the same atoms. Its colours are art, not a colour convention.
+// never hold the same atoms. Its colors are art, not a color convention.
 
 const SIZE = 40; // art pixels square
 const PANS = { left: 1, right: 3 }; // atoms in each pan

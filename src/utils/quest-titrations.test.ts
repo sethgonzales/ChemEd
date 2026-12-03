@@ -27,7 +27,7 @@ describe('Titration questions', () => {
     }
   });
 
-  it('pick the one indicator whose colour change spans the equivalence pH', () => {
+  it('pick the one indicator whose color change spans the equivalence pH', () => {
     for (const seed of SEEDS) {
       const q = indicatorQuestion(createRng(seed));
       const pH = eqPh(q.about);

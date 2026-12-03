@@ -220,7 +220,7 @@ export const CHAMBERS: QuestChamber[] = [
     story: [
       'Acid fumes sting your eyes. Three heads rise from the dark, each one a flask: the Acid Hydra.',
       'Its doors hold flasks of unknown concentration, already titrated. Read each curve and work out how strong it is.',
-      'Get past two doors, then answer the Hydra’s questions to neutralise it. Ready?',
+      'Get past two doors, then answer the Hydra’s questions to neutralize it. Ready?',
     ],
     rooms: 2,
     doors: [

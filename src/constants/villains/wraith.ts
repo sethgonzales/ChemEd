@@ -2,7 +2,7 @@ import { Painter } from '~/utils/pixel-painter';
 
 // The Voltaic Wraith, boss of Electrochemistry: a ghost crackling between a
 // zinc anode (−) and a copper cathode (+). Zinc has the lower E°, so it's
-// oxidised, and electrons run along the wire overhead from the zinc to the
+// oxidized, and electrons run along the wire overhead from the zinc to the
 // copper, as in a real zinc–copper cell.
 
 const SIZE = 40; // art pixels square

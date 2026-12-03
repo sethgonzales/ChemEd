@@ -27,7 +27,7 @@ function ElementCard({
 }) {
   const [color, setColor] = useState(getColorByElement(element.atomicNumber));
 
-  // a new colour on the way in and out; silent, since sounds are for clicks
+  // a new color on the way in and out; silent, since sounds are for clicks
   const shuffle = () =>
     setColor(COLORS[Math.floor(Math.random() * COLORS.length)]);
 

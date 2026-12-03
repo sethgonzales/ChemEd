@@ -166,7 +166,7 @@ function unburst(g: GasLeg, answer: number): FlightPlan {
   const error = (tiedAt ?? answer) / rightAnswer(g) - 1;
   const plan = { answer, tiedAt };
   if (Math.abs(error) <= TOLERANCE)
-    // The Guide trims the last few metres, as a pilot does with ballast
+    // The Guide trims the last few meters, as a pilot does with ballast
     return {
       ...plan,
       outcome: 'landed',

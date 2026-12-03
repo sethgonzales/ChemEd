@@ -100,7 +100,7 @@ export function equivalenceVolumes(analyte: Analyte, concentration: number) {
   });
 }
 
-/** The flask's colour at a pH, blended across the indicator's range */
+/** The flask's color at a pH, blended across the indicator's range */
 export function indicatorColor(indicator: Indicator, pH: number) {
   const { low, high, colors } = indicator;
   const t = Math.min(1, Math.max(0, (pH - low) / (high - low)));
@@ -119,7 +119,7 @@ export const checkAnswer = (answer: number, actual: number) =>
   Number.isFinite(answer) &&
   Math.abs(answer - actual) <= ANSWER_TOLERANCE * actual;
 
-/** The flask's colour in words, for screen readers and the Guide */
+/** The flask's color in words, for screen readers and the Guide */
 export function indicatorColorName(indicator: Indicator, pH: number) {
   const { low, high, colorNames } = indicator;
   if (pH <= low) return colorNames[0];
@@ -153,7 +153,7 @@ export function curvePoints(
 
 /**
  * Halfway to each equivalence point, half the weak acid (or base) is
- * neutralised, so the buffer's pH equals its pKa. Only where that holds.
+ * neutralized, so the buffer's pH equals its pKa. Only where that holds.
  */
 export function halfEquivalences(analyte: Analyte, concentration: number) {
   const perProton = (concentration * ANALYTE_VOLUME) / TITRANT_CONCENTRATION;
@@ -217,8 +217,8 @@ const SWIRL_STEP = 0.05; // mL, one drop
 
 /*
  * Near the endpoint each drop briefly turns the liquid where it lands, until
- * swirling mixes it in. Returns that flash's colour and how strong it is (0–1,
- * growing as the lasting colour change gets closer), or null if none is near.
+ * swirling mixes it in. Returns that flash's color and how strong it is (0–1,
+ * growing as the lasting color change gets closer), or null if none is near.
  */
 export function swirl(
   analyte: Analyte,
@@ -237,7 +237,7 @@ export function swirl(
   ) {
     const pH = phAfter(analyte, concentration, volume + ahead);
     if (indicatorColorName(indicator, pH) !== now) {
-      // the drop itself is neat titrant, so it flashes the far-end colour
+      // the drop itself is neat titrant, so it flashes the far-end color
       const color = indicatorColor(indicator, analyte.kind === 'acid' ? 14 : 0);
       return { color, strength: 1 - ahead / SWIRL_LOOKAHEAD };
     }

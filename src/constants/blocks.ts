@@ -1,4 +1,4 @@
-// Periodic table colours: solid, so white text on them stays readable
+// Periodic table colors: solid, so white text on them stays readable
 export const BLOCK_COLORS: Record<'s' | 'p' | 'd' | 'f', string> = {
   s: '#dc2626', // red
   p: '#b45309', // amber
@@ -18,5 +18,5 @@ export const CATEGORY_COLORS: Record<
 // low → middle → high on a trend (electronegativity, radius), all dark enough
 export const TREND_STOPS = ['#1e40af', '#7e22ce', '#be123c'];
 
-// elements with no value for the current colour mode
+// elements with no value for the current color mode
 export const NO_DATA_COLOR = '#4b5563';

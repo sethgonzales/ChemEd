@@ -16,7 +16,7 @@ const pairKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
  * Same atoms (by id) with the same electrons and bond orders. Unlike
  * sameStructure, resonance forms with equivalent shapes count as different.
  */
-export function sameLabelled(a: LewisStructure, b: LewisStructure) {
+export function sameLabeled(a: LewisStructure, b: LewisStructure) {
   const atomKey = (s: LewisStructure) =>
     s.atoms
       .map((x) => `${x.id}:${x.symbol}:${x.lonePairs}:${x.radicals}`)
@@ -108,7 +108,7 @@ export function applyArrows(
       atom(to.id).lonePairs += 1;
       continue;
     }
-    // bond to a neighbouring bond: the pair slides across the shared atom
+    // bond to a neighboring bond: the pair slides across the shared atom
     const shared = [from.a, from.b].find((x) => x === to.a || x === to.b);
     if (
       shared === undefined ||
@@ -144,7 +144,7 @@ function checkArrows(forms: LewisStructure[]): Feedback[] {
     }
     const { structure, problems } = applyArrows(form, form.arrows);
     problems.forEach((p) => feedback.push(prefixed(i, p)));
-    if (problems.length || !sameLabelled(structure, next)) {
+    if (problems.length || !sameLabeled(structure, next)) {
       feedback.push({
         kind: 'resonance',
         message: `Your arrows on form ${i + 1} don't lead to form ${i + 2}.`,
@@ -195,7 +195,7 @@ export function assessResonance(
   let repeats = false;
   const unique: LewisStructure[] = [];
   forms.forEach((form, i) => {
-    const first = forms.findIndex((other) => sameLabelled(other, form));
+    const first = forms.findIndex((other) => sameLabeled(other, form));
     if (first < i) {
       repeats = true;
       feedback.push({

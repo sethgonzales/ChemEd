@@ -7,7 +7,7 @@ export interface Substance {
   meltC: number; // °C at 1 atm
   boilC: number; // °C at 1 atm
   fusionKJ: number; // ΔH of fusion, kJ/mol
-  vaporizationKJ: number; // ΔH of vaporisation at the boiling point, kJ/mol
+  vaporizationKJ: number; // ΔH of vaporization at the boiling point, kJ/mol
   heatCapacity: { solid: number; liquid: number; gas: number }; // Cp, J/(mol·K)
   sources: SourceId[]; // where these values come from
 }
@@ -39,7 +39,7 @@ export const SUBSTANCES: Substance[] = [
     boilC: 80.15, // 353.3 K
     fusionKJ: 9.87,
     vaporizationKJ: 30.72,
-    // solid at 273 K, just below melting; liquid at 25 °C; vapour at 95 °C
+    // solid at 273 K, just below melting; liquid at 25 °C; vapor at 95 °C
     heatCapacity: { solid: 118.4, liquid: 135.69, gas: 103.98 },
     sources: ['benzeneWebBook'],
   },
@@ -52,7 +52,7 @@ export const SUBSTANCES: Substance[] = [
     fusionKJ: 2.29,
     vaporizationKJ: 59.11,
     // solid at its melting point, 234.29 K (NIST-JANAF); liquid at 25 °C; the
-    // vapour is single atoms, so Cp = 5/2 R
+    // vapor is single atoms, so Cp = 5/2 R
     heatCapacity: { solid: 28.485, liquid: 27.98, gas: (5 / 2) * R },
     sources: ['mercury', 'janafMercury'],
   },

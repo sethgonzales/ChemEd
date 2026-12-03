@@ -42,7 +42,7 @@ describe('ELECTRONEGATIVITY', () => {
 });
 
 describe('ELECTRONEGATIVITY across the whole table', () => {
-  it('covers the transition metals and f-block, for the colour mode', () => {
+  it('covers the transition metals and f-block, for the color mode', () => {
     expect(ELECTRONEGATIVITY.Fe).toBe(1.83);
     expect(ELECTRONEGATIVITY.Au).toBe(2.54);
     expect(ELECTRONEGATIVITY.W).toBe(2.36);

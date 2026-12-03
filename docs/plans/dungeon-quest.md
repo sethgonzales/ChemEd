@@ -1,6 +1,6 @@
 # Dungeon Quest — plan
 
-Status: **phases 1–6 built** (17 Nov 2026): the engine, the look, the gate, map and home door, a question source for every simulation, and all eight chambers with their villains and rooms. A ninth, Gas Laws (from Balloon Riser, with the Pressure Djinn), joined on 20 Nov 2026. The Alchemist’s final chamber opens once every chosen chamber is cleared: two trials borrowed from them, then 8 HP of mixed questions labelled by topic. See Decisions
+Status: **phases 1–6 built** (17 Nov 2026): the engine, the look, the gate, map and home door, a question source for every simulation, and all eight chambers with their villains and rooms. A ninth, Gas Laws (from Balloon Riser, with the Pressure Djinn), joined on 20 Nov 2026. The Alchemist’s final chamber opens once every chosen chamber is cleared: two trials borrowed from them, then 8 HP of mixed questions labeled by topic. See Decisions
 
 A step-by-step dungeon crawl that strings the simulations' quizzes together as levels. Each level is a chamber: a wall of story text sets up a problem, a few rooms each pose a challenge, and a chemistry boss waits at the end. The dungeon grows with the app: every new simulation adds its questions to the bank and its own chamber to the quest.
 
@@ -92,9 +92,9 @@ The dark comes from an overlay on the theme's own scale, so every theme still wo
 - **The Frost Wyrm**: an ice dragon that steams when hit
 - **The Unbalanced Golem**: mismatched atom boulders, tipping like the balance-beam scale
 - **The Precipitate Slime**: a clear ooze with solid clouding inside it
-- **The Acid Hydra**: heads made of flasks, each in a different indicator colour
+- **The Acid Hydra**: heads made of flasks, each in a different indicator color
 - **The Voltaic Wraith**: a ghost crackling between two electrodes
-- **The Pressure Djinn**: a swirling gas spirit in a stoppered flask. It swells as it attacks and shrinks when hit. On defeat the stopper pops and it hisses away as vapour.
+- **The Pressure Djinn**: a swirling gas spirit in a stoppered flask. It swells as it attacks and shrinks when hit. On defeat the stopper pops and it hisses away as vapor.
 - **The Alchemist**: the final boss, wearing a bit of every other villain
 
 **Every villain has the same frames:**
@@ -149,8 +149,8 @@ Logins and Firestore progress, avatars and unlocks, free movement around a map, 
 7. **Length:** about 5 minutes per chamber.
 8. **Replays:** cleared chambers can be replayed with new questions for more stars. The best score is kept.
 9. **Look:** dark and spooky, with animated chemistry villains and the Guide in a hooded cape with a lamp (see The look).
-10. **Villains approved** (17 Nov 2026): Seth approved the first sketches of all nine villains ([gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd)). They're drawn on a 40 × 40 grid with an automatic dark outline. Defeat breaks each villain into its substance: gravel, bone dust, steam, loose atoms, yellow sludge, acid, sparks or smoke. Before a villain goes in the app, its chemistry gets cited, for example lead(II) iodide's yellow, and the direction electrons flow in a zinc–copper cell. The Golem's atom colours are art, so the app doesn't call them CPK (decided 17 Nov 2026).
-11. **The Guide's quest outfit approved** (17 Nov 2026), [gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd): a deep hood that covers the hair and ears, goggles down over the eyes, and a cloak with a gold clasp, closed round the front except for a sliver of coat and flannel at the chest. It holds a flickering lantern in front of it in both hands, a little right of centre.
+10. **Villains approved** (17 Nov 2026): Seth approved the first sketches of all nine villains ([gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd)). They're drawn on a 40 × 40 grid with an automatic dark outline. Defeat breaks each villain into its substance: gravel, bone dust, steam, loose atoms, yellow sludge, acid, sparks or smoke. Before a villain goes in the app, its chemistry gets cited, for example lead(II) iodide's yellow, and the direction electrons flow in a zinc–copper cell. The Golem's atom colors are art, so the app doesn't call them CPK (decided 17 Nov 2026).
+11. **The Guide's quest outfit approved** (17 Nov 2026), [gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd): a deep hood that covers the hair and ears, goggles down over the eyes, and a cloak with a gold clasp, closed round the front except for a sliver of coat and flannel at the chest. It holds a flickering lantern in front of it in both hands, a little right of center.
 12. **Topics and course** (17 Nov 2026): entering the dungeon, students tick the topics their class has covered and choose General Chemistry or AP Chemistry. The ticked topics decide which chambers, bosses and questions appear, and the course decides how hard the questions are. The final boss asks about the chosen topics only, and stars are kept for each course.
 13. **A new question after a miss** (17 Nov 2026): a wrong answer costs a heart and brings a new question at the same level, so the student can't work through the choices on one question.
 14. **The question sources** (17 Nov 2026), each built from its simulation's data and functions, so an answer always matches what the simulation shows:

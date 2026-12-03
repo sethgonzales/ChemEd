@@ -84,10 +84,10 @@ describe('the anode, close up', () => {
   it('dissolves atoms as the cell wears the electrode, each freeing its electrons', () => {
     const start = lens('anode');
     const after = run(start, 60, { to: 0.5 });
-    expect(after.oxidised).toBeGreaterThan(5);
-    expect(after.electronsReleased).toBe(2 * after.oxidised); // Zn → Zn²⁺ + 2e⁻
+    expect(after.oxidized).toBeGreaterThan(5);
+    expect(after.electronsReleased).toBe(2 * after.oxidized); // Zn → Zn²⁺ + 2e⁻
     expect(of(after, 'atom').length).toBe(
-      of(start, 'atom').length - after.oxidised,
+      of(start, 'atom').length - after.oxidized,
     );
     expect(after.reduced).toBe(0);
   });
@@ -109,7 +109,7 @@ describe('the anode, close up', () => {
     const random = seeded(3);
     const input = { dt: DT, current: 0.11, concentration: 1, wear: 0.5 };
     let before = lens('anode');
-    while (!before.oxidised) before = stepLens(before, input, random);
+    while (!before.oxidized) before = stepLens(before, input, random);
     const after = stepLens(before, input, random);
     const electrons = of(before, 'electron');
     expect(electrons).toHaveLength(2);
@@ -117,11 +117,11 @@ describe('the anode, close up', () => {
       expect(after.particles.find((p) => p.id === e.id)!.x).toBeLessThan(e.x);
   });
 
-  it('frees one electron per silver atom, three per aluminium atom', () => {
+  it('frees one electron per silver atom, three per aluminum atom', () => {
     const silver = run(lens('anode', { metal: 'Ag' }), 30, { to: 0.5 });
-    expect(silver.electronsReleased).toBe(silver.oxidised);
+    expect(silver.electronsReleased).toBe(silver.oxidized);
     const al = run(lens('anode', { metal: 'Al' }), 30, { to: 0.5 });
-    expect(al.electronsReleased).toBe(3 * al.oxidised);
+    expect(al.electronsReleased).toBe(3 * al.oxidized);
   });
 
   it('shows the wear so far when opened partway through a run', () => {
@@ -137,7 +137,7 @@ describe('the cathode, close up', () => {
     const after = run(start, 60, { to: 0.5 });
     expect(after.reduced).toBeGreaterThan(5);
     expect(after.electronsArrived).toBe(2 * after.reduced); // Cu²⁺ + 2e⁻ → Cu
-    expect(after.oxidised).toBe(0);
+    expect(after.oxidized).toBe(0);
   });
 
   it('builds the surface outwards without shifting the atoms already there', () => {
@@ -161,7 +161,7 @@ describe('electrons, one per unit of charge, each visible', () => {
     const random = seeded(7);
     const input = { dt: DT, current: 0.11, concentration: 1, wear: 0.1 };
     let l = lens(spot, { metal });
-    const done = () => l.oxidised + l.reduced;
+    const done = () => l.oxidized + l.reduced;
     while (!done()) l = stepLens(l, input, random);
     const count = of(l, 'electron').length;
     let min = Infinity;
@@ -192,17 +192,17 @@ describe('electrons, one per unit of charge, each visible', () => {
 
 describe('pace', () => {
   it('reacts in step with the cell’s wear, and not at all while it stands still', () => {
-    const some = run(lens('anode'), 60, { to: 0.25 }).oxidised;
-    const more = run(lens('anode'), 60, { to: 0.5 }).oxidised;
+    const some = run(lens('anode'), 60, { to: 0.25 }).oxidized;
+    const more = run(lens('anode'), 60, { to: 0.5 }).oxidized;
     expect(more / some).toBeGreaterThan(1.7);
     expect(more / some).toBeLessThan(2.3);
-    expect(run(lens('anode'), 30).oxidised).toBe(0);
+    expect(run(lens('anode'), 30).oxidized).toBe(0);
     expect(run(lens('cathode'), 30).reduced).toBe(0);
   });
 
   it('moves at most two atoms a second, even when the cell races ahead', () => {
     const after = run(lens('anode'), 1, { from: 1, to: 1 });
-    expect(after.oxidised).toBeLessThanOrEqual(2);
+    expect(after.oxidized).toBeLessThanOrEqual(2);
   });
 
   it('keeps the ions moving even when no current flows', () => {

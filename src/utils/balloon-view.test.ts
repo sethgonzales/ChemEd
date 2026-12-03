@@ -96,7 +96,7 @@ describe('gaugeArc', () => {
     expect(slots[0].y).toBeCloseTo(slots[3].y);
   });
 
-  it('spaces them so neighbours never overlap', () => {
+  it('spaces them so neighbors never overlap', () => {
     for (let i = 1; i < slots.length; i++) {
       const apart = Math.hypot(
         slots[i].x - slots[i - 1].x,

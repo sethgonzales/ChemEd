@@ -2,7 +2,7 @@ import { Painter } from '~/utils/pixel-painter';
 
 // The Frost Wyrm, boss of States of Matter: an ice dragon coiled in falling
 // snow. It breathes frost when it attacks, and when beaten it sublimes
-// straight to vapour, rising away as steam.
+// straight to vapor, rising away as steam.
 
 const SIZE = 40; // art pixels square
 const FLAKES = 7;

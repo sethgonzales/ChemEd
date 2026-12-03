@@ -5,7 +5,7 @@ export const GA_ID = 'G-50LM34LYS7';
 /** Only the built site counts visits, so developing doesn't skew the numbers */
 export const analyticsOn = (env = process.env.NODE_ENV) => env === 'production';
 
-/** gtag's setup, with Google signals and ad personalisation off: usage only */
+/** gtag's setup, with Google signals and ad personalization off: usage only */
 export const analyticsScript = () => `
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}

@@ -153,7 +153,7 @@ const waterSkeleton = () =>
   skeletonEditor(MOLECULES.find((m) => m.id === 'water')!).structure;
 
 describe('snapPosition', () => {
-  it('snaps an atom with one neighbour to a bond length at a multiple of 30°', () => {
+  it('snaps an atom with one neighbor to a bond length at a multiple of 30°', () => {
     const s = waterSkeleton(); // H (atom 1) is bonded only to O at the origin
     const p = snapPosition(s, 1, { x: 1.7, y: -0.4 });
     expect(Math.hypot(p.x, p.y)).toBeCloseTo(1);
@@ -162,7 +162,7 @@ describe('snapPosition', () => {
   });
 
   it('snaps other atoms to a quarter-bond grid', () => {
-    const s = waterSkeleton(); // O has two neighbours
+    const s = waterSkeleton(); // O has two neighbors
     expect(snapPosition(s, 0, { x: 0.33, y: -0.6 })).toEqual({
       x: 0.25,
       y: -0.5,

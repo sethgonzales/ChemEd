@@ -102,7 +102,7 @@ const molesFor = (p: number, v: number, t: number) =>
  */
 function floatingVolume(height: number, load: number, t: number) {
   const air = airAt(height);
-  // helium's density, ρ = PM/RT: the moles in one cubic metre, times M
+  // helium's density, ρ = PM/RT: the moles in one cubic meter, times M
   const helium = HELIUM_MOLAR_MASS * solveGas({ p: air.pressure, v: 1, t }).n;
   return load / (air.density - helium);
 }

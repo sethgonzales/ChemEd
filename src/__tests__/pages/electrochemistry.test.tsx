@@ -53,13 +53,13 @@ describe('Electrochemistry page: Voltaic cell', () => {
     expect(button('Connect')).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('reads 1.10 V once connected, with zinc oxidised at the anode', async () => {
+  it('reads 1.10 V once connected, with zinc oxidized at the anode', async () => {
     render(<Electrochemistry />);
     await userEvent.click(button('Connect'));
     expect(button('Connect')).toHaveAttribute('aria-pressed', 'true');
     expect(voltage()).toHaveTextContent('1.10 V');
     expect(status()).toHaveTextContent(
-      /zinc is oxidised at the anode.*Cu²⁺ is reduced at the cathode/i,
+      /zinc is oxidized at the anode.*Cu²⁺ is reduced at the cathode/i,
     );
     expect(cellPicture()).toHaveAccessibleName(
       /electrons flow through the wire from the zinc on the left to the copper on the right/i,
@@ -292,7 +292,7 @@ describe('Electrochemistry page: the particle lens', () => {
     render(<Electrochemistry />);
     await userEvent.click(button('Connect'));
     await userEvent.click(zoom(/zoom in on the left electrode/i));
-    expect(screen.queryByText(/oxidised:|reduced:/i)).toBeNull();
+    expect(screen.queryByText(/oxidized:|reduced:/i)).toBeNull();
     expect(screen.queryByTestId('lens-count')).toBeNull();
   });
 });

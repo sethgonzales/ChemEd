@@ -49,7 +49,7 @@ Recommended order (smallest and most independent first):
 
 **Snapping** (pure `snapPosition(structure, atomId, point)`):
 
-- An atom bonded to exactly one neighbour snaps to one bond length from it at the nearest 30° angle.
+- An atom bonded to exactly one neighbor snaps to one bond length from it at the nearest 30° angle.
 - Otherwise it snaps to a quarter-bond-length grid.
 - New atoms dropped on an atom already use `nextAtomPosition`. A **Snap** switch (on by default) turns it off.
 
@@ -60,7 +60,7 @@ Recommended order (smallest and most independent first):
 
 **Tests first:**
 
-- `snapPosition`: one-neighbour polar snap (length 1, multiple of 30°), grid snap, unbonded atoms
+- `snapPosition`: one-neighbor polar snap (length 1, multiple of 30°), grid snap, unbonded atoms
 - `cleanUp`: every bond length 1, no atoms overlapping, electrons and bond orders unchanged, separate fragments kept apart
 - page: a moved atom snaps; the Clean Up button tidies and Undo restores
 
@@ -74,7 +74,7 @@ Recommended order (smallest and most independent first):
 
 **Export:**
 
-- **PNG** and **SVG** downloads of a clean drawing: no badges, hit areas or highlights, with explicit colours instead of Tailwind classes so the file stands alone.
+- **PNG** and **SVG** downloads of a clean drawing: no badges, hit areas or highlights, with explicit colors instead of Tailwind classes so the file stands alone.
 - **MOL file** (`toMolfile(structure)`, MDL V2000): atoms with coordinates (y flipped), bonds with orders, formal charges as `M  CHG` and unpaired electrons as `M  RAD`. Lone pairs are implied by valence, as in every chemistry format, so Octet recomputes and draws them.
 
 **Open in Octet Draw:**

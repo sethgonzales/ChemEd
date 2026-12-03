@@ -7,7 +7,7 @@ interface Props {
   children: ReactNode; // the label
 }
 
-/** A labelled on/off setting, styled to match the app's controls */
+/** A labeled on/off setting, styled to match the app's controls */
 export default function Setting({ checked, onChange, children }: Props) {
   return (
     <label className="flex items-center gap-2 text-sm cursor-pointer">

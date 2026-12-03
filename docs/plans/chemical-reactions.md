@@ -2,7 +2,7 @@
 
 Status: **done** (16 Nov 2026): Explore, Sort and Predict, with the Guide's tips, the Sources footer and the door open on the home map.
 
-Students meet the classic reaction types by seeing what happens to the atoms, then practise telling them apart, and (optionally) predicting what a reaction makes.
+Students meet the classic reaction types by seeing what happens to the atoms, then practice telling them apart, and (optionally) predicting what a reaction makes.
 
 ## What already exists
 
@@ -12,7 +12,7 @@ Students meet the classic reaction types by seeing what happens to the atoms, th
 
 ## The types (proposed)
 
-The five classic types, recognised from the shape of a balanced equation, so classifying needs no new data:
+The five classic types, recognized from the shape of a balanced equation, so classifying needs no new data:
 
 | Type               | Pattern               | Example                     |
 | ------------------ | --------------------- | --------------------------- |
@@ -26,7 +26,7 @@ AP Chemistry groups reactions differently (precipitation, acid–base, redox). T
 
 ## Activities (proposed)
 
-1. **Explore**: pick a type, then an example; a particle view shows the atoms as coloured balls regrouping from reactants to products (bonds breaking and forming), with the pattern (A + BC → AC + B) and the balanced equation beside it.
+1. **Explore**: pick a type, then an example; a particle view shows the atoms as colored balls regrouping from reactants to products (bonds breaking and forming), with the pattern (A + BC → AC + B) and the balanced equation beside it.
 2. **Sort**: the Guide deals equations; the student names the type of each. Feedback explains the pattern that decides it. Streaks and a running score, like the other practice modes.
 3. **Predict** (stretch): given reactants and a type, the student builds the products. Single replacement needs an **activity series** and double replacement needs **solubility rules**, both of which must be sourced and cited before use.
 
@@ -34,7 +34,7 @@ AP Chemistry groups reactions differently (precipitation, acid–base, redox). T
 
 - `classify(reaction)`: the type, from the shape (number of reactants and products, which are elements, O₂ + CₓHᵧ(Oz) → CO₂ + H₂O).
 - `regroup(reaction)`: which atoms go where, to drive the particle view.
-- Tests: every example on the page classifies as its labelled type; edge cases (a synthesis of two compounds, CaO + CO₂ → CaCO₃; a combustion that's also a synthesis-looking shape) decide the way textbooks do.
+- Tests: every example on the page classifies as its labeled type; edge cases (a synthesis of two compounds, CaO + CO₂ → CaCO₃; a combustion that's also a synthesis-looking shape) decide the way textbooks do.
 
 ## Decisions (16 Nov 2026)
 

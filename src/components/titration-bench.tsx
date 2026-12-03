@@ -30,11 +30,11 @@ import {
 import { useDrips } from '~/utils/use-drips';
 import { useHold } from '~/utils/use-hold';
 
-const MILLILITRE = 1; // mL added by "Add 1 mL"
-const MILLILITRE_DROPS = 4; // drops drawn for "Add 1 mL" (a real one is ~20)
+const MILLILITER = 1; // mL added by "Add 1 mL"
+const MILLILITER_DROPS = 4; // drops drawn for "Add 1 mL" (a real one is ~20)
 
 const ENDPOINT_TIP =
-  'The indicator changed colour: that’s the endpoint. Stop and read the burette!';
+  'The indicator changed color: that’s the endpoint. Stop and read the burette!';
 
 /** The indicator picker both tabs use */
 export function IndicatorDropdown({
@@ -108,11 +108,11 @@ export default function TitrationBench({
 
   const pH = phAfter(analyte, concentration, volume);
   const colorName = indicatorColorName(indicator, pH);
-  // the colour titrant flashes where it lands, near a colour change
+  // the color titrant flashes where it lands, near a color change
   const swirlAt = (v: number) => swirl(analyte, concentration, indicator, v);
   const upTo = Math.max(volume, curve?.upTo ?? 0);
 
-  // The Guide names the endpoint the first time titrant changes the colour; a
+  // The Guide names the endpoint the first time titrant changes the color; a
   // fresh flask (back to 0 mL) re-arms the Guide. Switching indicator doesn't count.
   const { say } = useGuide();
   const startColor = indicatorColorName(
@@ -171,8 +171,8 @@ export default function TitrationBench({
           <Button
             disabled={stopped}
             onClick={() => {
-              add(MILLILITRE);
-              drip(MILLILITRE_DROPS, swirlAt(addTitrant(volume, MILLILITRE)));
+              add(MILLILITER);
+              drip(MILLILITER_DROPS, swirlAt(addTitrant(volume, MILLILITER)));
             }}
           >
             Add 1 mL

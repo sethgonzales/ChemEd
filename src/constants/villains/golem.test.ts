@@ -17,7 +17,7 @@ function panHeights(rows: string[]) {
 }
 
 describe('the Unbalanced Golem', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {
@@ -26,7 +26,7 @@ describe('the Unbalanced Golem', () => {
     }
   });
 
-  it('is a heap of boulders in four colours', () => {
+  it('is a heap of boulders in four colors', () => {
     const rows = draw(0, 0).join('');
     for (const boulder of ['C', 'O', 'H', 'N']) expect(rows).toContain(boulder);
   });

@@ -29,19 +29,19 @@ export const DRAWING_ZOOM = 1.5; // drawn larger than the sizes here, so symbols
 const PADDING = 44;
 const BRACKET_MARGIN = 34; // brackets sit this far outside the outermost atoms
 const BRACKET_SERIF = 8; // length of a bracket's top and bottom strokes
-const ATOM_RADIUS = 13; // bonds stop this far from an atom's centre
+const ATOM_RADIUS = 13; // bonds stop this far from an atom's center
 const MAX_TRIM_SHARE = 0.3; // ...but never trim more than this share of a short bond
 const OPEN_END_RADIUS = 4;
-const HIT_RADIUS = 18; // big enough to tap on a phone, small enough not to swallow neighbours
+const HIT_RADIUS = 18; // big enough to tap on a phone, small enough not to swallow neighbors
 const LABEL_RADIUS = 11; // white disc behind a symbol, so bonds don't run through it
-const PAIR_DISTANCE = 20; // lone pair from the atom's centre
+const PAIR_DISTANCE = 20; // lone pair from the atom's center
 const PAIR_GAP = 3.5; // half the space between a pair's two dots
 const DOT_RADIUS = 2;
 const BOND_GAP = 4; // between the lines of a double or triple bond
 
 const ORDER_NAME = { 1: 'single', 2: 'double', 3: 'triple' } as const;
 
-/** Full size, unless the drawing reaches past the panel's edges from its centre */
+/** Full size, unless the drawing reaches past the panel's edges from its center */
 export function fitZoom(
   size: { width: number; height: number } | null,
   reach: { x: number; y: number },
@@ -182,7 +182,7 @@ export function targetOf(el: Element | null): Target | null {
 export function pointIn(svg: SVGSVGElement, clientX: number, clientY: number) {
   const rect = svg.getBoundingClientRect();
   if (!rect.width || !rect.height) return null;
-  // the drawing's origin is the panel's centre, scaled by the current zoom
+  // the drawing's origin is the panel's center, scaled by the current zoom
   const zoom = Number(svg.dataset.zoom ?? 1);
   return {
     x: (clientX - rect.left - rect.width / 2) / zoom / SCALE,
@@ -504,12 +504,12 @@ function endPoint(
   }
   // arrows to an atom stop just short of its symbol
   const a = atom(end.id);
-  const centre = { x: a.x * SCALE, y: a.y * SCALE };
-  if (!toward) return centre;
-  const d = Math.hypot(toward.x - centre.x, toward.y - centre.y) || 1;
+  const center = { x: a.x * SCALE, y: a.y * SCALE };
+  if (!toward) return center;
+  const d = Math.hypot(toward.x - center.x, toward.y - center.y) || 1;
   return {
-    x: centre.x + ((toward.x - centre.x) / d) * PAIR_DISTANCE,
-    y: centre.y + ((toward.y - centre.y) / d) * PAIR_DISTANCE,
+    x: center.x + ((toward.x - center.x) / d) * PAIR_DISTANCE,
+    y: center.y + ((toward.y - center.y) / d) * PAIR_DISTANCE,
   };
 }
 
@@ -524,7 +524,7 @@ function describeEnd(
   return symbol(end.id);
 }
 
-/** A curved electron-pushing arrow, bowing away from the molecule's centre */
+/** A curved electron-pushing arrow, bowing away from the molecule's center */
 function Arrow({
   structure,
   arrow,
@@ -538,7 +538,7 @@ function Arrow({
   onTap: Props['onTap'];
   onPress: Props['onPress'];
 }) {
-  const centre = {
+  const center = {
     x:
       (structure.atoms.reduce((s, a) => s + a.x, 0) / structure.atoms.length) *
       SCALE,
@@ -565,7 +565,7 @@ function Arrow({
     const uy = other.y - atom.y;
     const u = Math.hypot(ux, uy) || 1;
     let side = { x: -uy / u, y: ux / u };
-    if (side.x * (bondMid.x - centre.x) + side.y * (bondMid.y - centre.y) < 0) {
+    if (side.x * (bondMid.x - center.x) + side.y * (bondMid.y - center.y) < 0) {
       side = { x: -side.x, y: -side.y };
     }
     start = { x: bondMid.x + side.x * 6, y: bondMid.y + side.y * 6 };
@@ -584,7 +584,7 @@ function Arrow({
     x: -(end.y - start.y) / length,
     y: (end.x - start.x) / length,
   };
-  if (normal.x * (mid.x - centre.x) + normal.y * (mid.y - centre.y) < 0) {
+  if (normal.x * (mid.x - center.x) + normal.y * (mid.y - center.y) < 0) {
     normal = { x: -normal.x, y: -normal.y };
   }
   const bulge = Math.max(ARROW_MIN_BULGE, length * ARROW_BULGE);
@@ -692,7 +692,7 @@ const LewisCanvas = forwardRef<SVGSVGElement, Props>(function LewisCanvas(
         bottom: Math.max(...ys) + BRACKET_MARGIN,
       }
     : { left: -60, top: -30, right: 60, bottom: 30 };
-  // The drawing's origin sits at the panel's centre at a fixed scale, so
+  // The drawing's origin sits at the panel's center at a fixed scale, so
   // adding atoms never shifts the picture. It only zooms out when the drawing
   // outgrows the panel. Leave room for brackets and their charge.
   const pad = structure.bracket ? BRACKET_MARGIN + 24 : PADDING;
@@ -724,7 +724,7 @@ const LewisCanvas = forwardRef<SVGSVGElement, Props>(function LewisCanvas(
         onTap({ kind: 'canvas', x: point?.x ?? NaN, y: point?.y ?? NaN });
       }}
     >
-      {/* origin at the panel's centre; plain pixels inside */}
+      {/* origin at the panel's center; plain pixels inside */}
       <svg x="50%" y="50%" overflow="visible">
         <g transform={`scale(${zoom})`}>
           {!structure.atoms.length && (

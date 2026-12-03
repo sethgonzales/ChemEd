@@ -127,7 +127,7 @@ interface Props {
   crossed?: IElementData[]; // picks already tried and wrong, crossed out
 }
 
-/** All 118 elements in the standard layout, coloured by mode, with arrow keys */
+/** All 118 elements in the standard layout, colored by mode, with arrow keys */
 export default function PeriodicGrid({
   selected,
   onSelect,

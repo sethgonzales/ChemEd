@@ -27,7 +27,7 @@ function describe(
 ) {
   const parts = [
     `pH curve: pH ${current.pH.toFixed(2)} after ${mL(current.volume)} mL.`,
-    `${indicator.name} changes colour from pH ${indicator.low} to ${indicator.high}.`,
+    `${indicator.name} changes color from pH ${indicator.low} to ${indicator.high}.`,
   ];
   if (markers) {
     const eq = markers.equivalences.map(mL);
@@ -78,7 +78,7 @@ export default function PhCurve({
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       className="w-full max-w-md h-auto"
     >
-      {/* where the indicator changes colour */}
+      {/* where the indicator changes color */}
       <rect
         x={PAD.left}
         y={y(indicator.high)}

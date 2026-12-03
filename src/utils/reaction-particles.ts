@@ -11,7 +11,7 @@ type Slot = { molecule: number; slot: number };
 export type AtomMove = { element: string; from: Slot; to: Slot };
 
 const MAX_SCALE = 16; // px per atom radius; small reactions stop growing here
-const GAP = 0.6; // atom radii of clear space between neighbouring molecules
+const GAP = 0.6; // atom radii of clear space between neighboring molecules
 
 /** One molecule per coefficient, each drawn as its particles */
 export function molecules(
@@ -115,7 +115,7 @@ export function layout(
   const scale = lo;
   const rows = pack(boxes, scale, width, height)!;
 
-  // centre each row, and the rows on the stage, spreading spare height evenly
+  // center each row, and the rows on the stage, spreading spare height evenly
   const spare =
     (height - rows.reduce((n, r) => n + r.h, 0)) / (rows.length + 1);
   const positions: { x: number; y: number; r: number }[][] = [];

@@ -430,8 +430,8 @@ describe('real gas legs', () => {
 
   it('have a bank of whole 50 L cylinders', () => {
     for (const g of many) {
-      const litres = balloonFor(g).bank! * 1000;
-      expect(Math.abs(litres / 50 - Math.round(litres / 50))).toBeLessThan(
+      const liters = balloonFor(g).bank! * 1000;
+      expect(Math.abs(liters / 50 - Math.round(liters / 50))).toBeLessThan(
         1e-9,
       );
     }

@@ -12,8 +12,8 @@ export type DoorArt = { rows: string[]; palette: Record<string, string> };
 
 /**
  * Tug of Bonds, drawn abstract: a big atom and a small one (sodium's and
- * fluorine's colours) on a taut rope, its pair of electrons pulled past the
- * dashed centre line toward the small one, which streaks with the harder pull
+ * fluorine's colors) on a taut rope, its pair of electrons pulled past the
+ * dashed center line toward the small one, which streaks with the harder pull
  */
 function tugDoor(): DoorArt {
   const [width, height, rope, middle] = [48, 24, 11, 24];
@@ -21,7 +21,7 @@ function tugDoor(): DoorArt {
     Array<string>(width).fill('.'),
   );
   const put = (x: number, y: number, p: string) => (grid[y][x] = p);
-  // the centre line, dashed, behind everything
+  // the center line, dashed, behind everything
   for (let y = 1; y < height - 1; y++) if (y % 3 !== 1) put(middle, y, 'd');
   // the rope, twisted
   for (let x = 10; x < 39; x++) put(x, rope, x % 3 ? 'r' : 'R');
@@ -61,7 +61,7 @@ function tugDoor(): DoorArt {
       r: '#a16207', // the rope
       R: '#854d0e',
       e: '#facc15', // the pair of electrons
-      d: '#a8a29e', // the centre line
+      d: '#a8a29e', // the center line
       s: '#e7e5e4', // motion streaks
     },
   };
@@ -205,7 +205,7 @@ export const DOOR_ART = {
       '................................................',
     ],
     palette: {
-      O: '#ef4444', // oxygen, red as in CPK colours
+      O: '#ef4444', // oxygen, red as in CPK colors
       o: '#b91c1c',
       H: '#e2e8f0', // hydrogen
       h: '#94a3b8',
@@ -307,7 +307,7 @@ export const DOOR_ART = {
       C: '#9ca3af', // chains
       P: '#fbbf24', // pans
       p: '#b45309',
-      N: '#f8fafc', // hydrogen, white as in CPK colours
+      N: '#f8fafc', // hydrogen, white as in CPK colors
       M: '#ef4444', // oxygen, red
     },
   },
@@ -469,7 +469,7 @@ export const DOOR_ART = {
       c: '#9a5a32',
       S: '#f1f5f9', // salt bridge
       G: '#e2e8f0', // beaker glass
-      L: '#bae6fd', // zinc nitrate, nearly colourless
+      L: '#bae6fd', // zinc nitrate, nearly colorless
       l: '#e0f2fe',
       U: '#3b82f6', // copper(II) nitrate, blue
       u: '#60a5fa',

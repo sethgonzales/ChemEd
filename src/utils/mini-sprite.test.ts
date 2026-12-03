@@ -7,7 +7,7 @@ describe('halfSize (a sprite seen from far off)', () => {
     expect(rows.every((r) => r.length === 2)).toBe(true);
   });
 
-  it('keeps the colour most of each 2 × 2 block shows', () => {
+  it('keeps the color most of each 2 × 2 block shows', () => {
     expect(halfSize(['SSKK', 'SHKK'])).toEqual(['SK']);
   });
 
@@ -15,7 +15,7 @@ describe('halfSize (a sprite seen from far off)', () => {
     expect(halfSize(['.G', '..'])).toEqual(['G']);
   });
 
-  it('prefers a colour to the outline when they tie, so faces don’t turn dark', () => {
+  it('prefers a color to the outline when they tie, so faces don’t turn dark', () => {
     expect(halfSize(['KS', 'SK'])).toEqual(['S']);
   });
 

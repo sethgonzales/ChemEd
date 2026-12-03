@@ -1,7 +1,7 @@
 import type { Balloon } from '~/utils/balloon';
 
 // Balloon Riser's world, one leg at a time: the platform you're on, the next
-// one, and the country between. Heights are metres above sea level, so each
+// one, and the country between. Heights are meters above sea level, so each
 // weather station reads the standard atmosphere there. The balloon's size and
 // load, and the places themselves, are game values, not measurements.
 

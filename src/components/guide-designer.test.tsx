@@ -36,8 +36,8 @@ describe('the Guide’s design screen', () => {
     renderDesigner();
     const groups = {
       Body: ['Body type', 'Skin tone'],
-      Face: ['Face shape', 'Eye colour', 'Facial hair'],
-      Hair: ['Hair style', 'Hair colour'],
+      Face: ['Face shape', 'Eye color', 'Facial hair'],
+      Hair: ['Hair style', 'Hair color'],
       Clothes: ['Shirt', 'Lab coat', 'Goggles'],
     };
     for (const [name, choices] of Object.entries(groups)) {
@@ -53,7 +53,7 @@ describe('the Guide’s design screen', () => {
       within(group('Hair style')).getByRole('radio', { name: 'Curly' }),
     );
     fireEvent.click(
-      within(group('Hair colour')).getByRole('radio', { name: 'Pink' }),
+      within(group('Hair color')).getByRole('radio', { name: 'Pink' }),
     );
     fireEvent.click(tab('Face'));
     fireEvent.click(

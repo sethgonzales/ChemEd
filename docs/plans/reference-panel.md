@@ -45,7 +45,7 @@ Spotted while reading the packet; none of these is checked yet.
 - REVIEW: "STP = 1.0 atm and 273 K" on page 4. Check against IUPAC's current definition, and decide which the app uses.
 - REVIEW: solubility rule iii on page 5 says "Hg²⁺ᵀ", which looks like a typo, maybe for the mercury(I) ion. Check against the source.
 - REVIEW: on page 3, potassium in the activity series is struck through by a table border, and the diatomic elements box overlaps "Aqueous (aq)". Layout only, not facts.
-- Rounded values (R = 0.0821, 6.02 × 10²³, K = °C + 273): decide whether the cheat sheet shows the rounded classroom values, labelled as rounded, beside the exact ones the simulations use.
+- Rounded values (R = 0.0821, 6.02 × 10²³, K = °C + 273): decide whether the cheat sheet shows the rounded classroom values, labeled as rounded, beside the exact ones the simulations use.
 
 ## Steps
 

@@ -62,7 +62,7 @@
 /*
  * A panel with an 8-bit outline. The outline and fill are layers behind the
  * content, so menus and tooltips can still spill out of the panel. Set the
- * colours with --frame-fill and --frame-outline.
+ * colors with --frame-fill and --frame-outline.
  */
 @utility pixel-frame {
   position: relative;
@@ -97,7 +97,7 @@
   );
 }
 
-/* A stepped archway, filled dark and tinted with the door's colour (--door) */
+/* A stepped archway, filled dark and tinted with the door's color (--door) */
 @utility door-arch {
   background:
     linear-gradient(to top, var(--door) 0 4px, transparent 4px),
@@ -302,7 +302,7 @@
   }
 }
 
-/* Pixel ooze dripping off an edge, in the theme's accent colour: drips of
+/* Pixel ooze dripping off an edge, in the theme's accent color: drips of
    every length, some with a bulb or a falling drop */
 @utility ooze-drips {
   display: var(--ooze, block); /* none in themes without goo */
@@ -414,7 +414,7 @@ body {
 
 /* Titrant leaving the burette: drops fall (speeding up, like gravity) to the
    liquid, --fall below the tip; a held tap runs a stream. With reduced
-   motion neither shows, and the level and colour just change in place. */
+   motion neither shows, and the level and color just change in place. */
 @keyframes burette-drop {
   from {
     transform: translateY(0);
@@ -474,7 +474,7 @@ body {
   }
 }
 
-/* A drop of titrant briefly colours the liquid where it lands, then swirling
+/* A drop of titrant briefly colors the liquid where it lands, then swirling
    mixes it in: it grows and fades, peaking at --strength. */
 @keyframes burette-swirl {
   0% {

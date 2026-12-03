@@ -41,7 +41,7 @@ type Part = keyof GuideLook;
 type Option = { id: string; name: string };
 
 // A choice shows its options either as pictures of the Guide wearing them,
-// or as colour swatches
+// or as color swatches
 type Choice = {
   part: Part;
   label: string;
@@ -74,7 +74,7 @@ const CHOICES: Record<Part, Choice> = {
   },
   eyes: {
     part: 'eyes',
-    label: 'Eye colour',
+    label: 'Eye color',
     options: EYE_COLORS,
     kind: 'swatch',
     color: (id) => EYE_COLORS[id].color,
@@ -93,7 +93,7 @@ const CHOICES: Record<Part, Choice> = {
   },
   hairColor: {
     part: 'hairColor',
-    label: 'Hair colour',
+    label: 'Hair color',
     options: HAIR_COLORS,
     kind: 'swatch',
     color: (id) => HAIR_COLORS[id].light,
@@ -173,7 +173,7 @@ function ChoiceGroup({
           if (choice.kind === 'swatch')
             face = (
               <span
-                // a faint edge, so dark colours still show on the dark button
+                // a faint edge, so dark colors still show on the dark button
                 className="block size-8 ring-1 ring-inset ring-white/25"
                 style={{ backgroundColor: choice.color(id) }}
               />

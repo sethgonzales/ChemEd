@@ -73,18 +73,18 @@ export function viewSize(frameWidth: number, windowHeight: number) {
 export const GUESSED_WIDTH = 400 * CSS_PER_ART;
 
 // the balloon's gauges arc over its top, from low on the left to low on the
-// right, degrees from the right, anticlockwise
+// right, degrees from the right, counterclockwise
 const ARC_FROM = 165;
 const ARC_TO = 15;
-const ARC_GAP = 4; // CSS px between neighbouring gauges
+const ARC_GAP = 4; // CSS px between neighboring gauges
 
 /**
  * Where n gauges of a width sit on an arc over the balloon, CSS px from the
- * middle of its envelope (y down): wide enough that neighbours don't overlap
+ * middle of its envelope (y down): wide enough that neighbors don't overlap
  */
 export function gaugeArc(n: number, width: number) {
   const step = n > 1 ? (ARC_FROM - ARC_TO) / (n - 1) : 0;
-  // neighbours a chord apart: 2r·sin(step/2) is a gauge wide plus the gap
+  // neighbors a chord apart: 2r·sin(step/2) is a gauge wide plus the gap
   const radius =
     n > 1 ? (width + ARC_GAP) / (2 * Math.sin((step * Math.PI) / 360)) : width;
   return Array.from({ length: n }, (_, i) => {

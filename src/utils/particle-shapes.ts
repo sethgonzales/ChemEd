@@ -25,7 +25,7 @@ const radiusOf = (label: string) =>
 
 /*
  * Shapes are trees: each bond gives the direction (degrees, 0 = right,
- * 90 = down) from an atom to its neighbour, which sits touching it. A bond
+ * 90 = down) from an atom to its neighbor, which sits touching it. A bond
  * marked `spin` turns its whole branch to point that way, so a template drawn
  * pointing right (an OH, say) can be attached facing any direction.
  */
@@ -138,7 +138,7 @@ function chain(backbone: string[]): Node {
         (a) => b + a,
       );
     } else {
-      // away from both neighbours
+      // away from both neighbors
       const [a, b] = bonds.map(unit);
       const away = direction({ x: -(a.x + b.x), y: -(a.y + b.y) });
       hydrogens =
@@ -240,14 +240,14 @@ function ionic(
 
   // one partner in the middle, the others round it, facing outward
   if (cations === 1 || anions === 1) {
-    const [centre, outer, n] =
+    const [center, outer, n] =
       cations === 1
         ? [cationNode(), anionNode, anions]
         : [anionNode(), cationNode, cations];
-    centre.bonds.push(
+    center.bonds.push(
       ...spread(n).map((angle) => ({ angle, node: outer(), spin: true })),
     );
-    return centre;
+    return center;
   }
   // otherwise a zigzag, the more numerous ion at both ends
   const [many, few] =
@@ -275,18 +275,18 @@ export function shapeOf(formula: string, kept: string[]): Particle[] {
       const atoms = Object.entries(parseCompound(formula))
         .sort((a, b) => a[1] - b[1])
         .flatMap(([e, n]) => Array<string>(n).fill(e));
-      const [centre, ...outer] = atoms;
+      const [center, ...outer] = atoms;
       const step = 360 / Math.max(outer.length, 1);
       shape = place(
         atom(
-          centre,
+          center,
           ...outer.map((e, i): [number, Node] => [i * step, atom(e)]),
         ),
         [],
       );
     }
   }
-  // centred on its bounding box
+  // centerd on its bounding box
   const xs = shape.flatMap((p) => [p.x - p.r, p.x + p.r]);
   const ys = shape.flatMap((p) => [p.y - p.r, p.y + p.r]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2;

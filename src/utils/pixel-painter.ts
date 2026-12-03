@@ -35,7 +35,7 @@ export class Painter {
       for (let i = 0; i < w; i++) this.set(x + i, y + j, key, outline);
   }
 
-  /** Every pixel whose centre is inside the ellipse */
+  /** Every pixel whose center is inside the ellipse */
   ellipse(
     cx: number,
     cy: number,

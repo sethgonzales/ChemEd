@@ -1,5 +1,5 @@
 // A sprite at half size, for a character seen from far off (the balloon's
-// rider). Each 2 × 2 block becomes the colour it shows most; the outline only
+// rider). Each 2 × 2 block becomes the color it shows most; the outline only
 // wins when nothing else does, so faces stay light, and a block with anything
 // in it stays drawn, so thin details like goggle straps survive.
 

@@ -16,12 +16,12 @@ const hash = (n: number) => {
 };
 
 const SPREAD = 0.45; // the last pixels start to go this far through
-const FALL = 50; // art pixels travelled at full speed
+const FALL = 50; // art pixels traveled at full speed
 const DRIFT = 16; // art pixels of sideways drift
 
 /**
  * A beaten villain breaking up into its dust: each pixel lets go in its own
- * time, takes on the dust's colour, and falls (dir 1) or rises (dir -1) away.
+ * time, takes on the dust's color, and falls (dir 1) or rises (dir -1) away.
  * progress runs from 0 (whole) to 1 (gone).
  */
 export function defeatRows(

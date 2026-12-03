@@ -16,7 +16,7 @@ const round = (n: number) => Math.round(n * 100) / 100;
 
 type Run = { x: number; y: number; width: number; fill: string };
 
-// One rectangle per run of same-coloured pixels in a row
+// One rectangle per run of same-colored pixels in a row
 function runs(rows: string[], palette: Props['palette']): Run[] {
   return rows.flatMap((row, y) => {
     const out: Run[] = [];

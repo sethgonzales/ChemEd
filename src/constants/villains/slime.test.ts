@@ -10,7 +10,7 @@ const where = (rows: string[], key: string) =>
 const top = (rows: string[]) => rows.findIndex((r) => r.includes('L'));
 
 describe('the Precipitate Slime', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {

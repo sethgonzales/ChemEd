@@ -301,7 +301,7 @@ export function airDevices(balloon: Balloon, flight: Flight): Device[] {
     {
       name: 'Altimeter',
       reading: `${fmt(r.altitude)} m`,
-      measures: 'How high the basket is, in metres above sea level.',
+      measures: 'How high the basket is, in meters above sea level.',
       picture: <HeightStaff value={r.altitude} max={3000} />,
     },
     {

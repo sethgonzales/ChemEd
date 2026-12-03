@@ -283,11 +283,11 @@ describe('Tug of Bonds, on a wide screen', () => {
     const ring = screen.getByRole('region', { name: 'The tug of war' });
     const sodium = within(ring).getByRole('note', { name: 'Sodium says' });
     const fluorine = within(ring).getByRole('note', { name: 'Fluorine says' });
-    // each centred over its own bro: sodium's left of the middle, fluorine's right
-    const centre = (el: HTMLElement) =>
+    // each centerd over its own bro: sodium's left of the middle, fluorine's right
+    const center = (el: HTMLElement) =>
       parseFloat(el.style.left.match(/calc\(([\d.]+)%/)![1]);
-    expect(centre(sodium)).toBeLessThan(50);
-    expect(centre(fluorine)).toBeGreaterThan(50);
+    expect(center(sodium)).toBeLessThan(50);
+    expect(center(fluorine)).toBeGreaterThan(50);
     const column = screen.getByRole('region', {
       name: 'Your Guide, the referee',
     }).parentElement!;
@@ -370,7 +370,7 @@ describe('Tug of Bonds’ pickers', () => {
     expect(picker).not.toHaveClass('font-sans');
   });
 
-  it('wears each bro’s own colour, apart from the call buttons', async () => {
+  it('wears each bro’s own color, apart from the call buttons', async () => {
     const u = user();
     render(<TugOfBonds />);
     const left = screen.getByRole('button', { name: /^Left bro/ });

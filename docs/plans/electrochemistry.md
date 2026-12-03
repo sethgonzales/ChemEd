@@ -50,7 +50,7 @@ Electrolysis uses four more couples from the same page (`ELECTROLYSIS_POTENTIALS
 | O₂ + 4H⁺ + 4e⁻ → 2H₂O | +1.229 | Atkins                |
 | Cl₂ + 2e⁻ → 2Cl⁻      | +1.36  | Atkins                |
 
-Constants: F = 96 485.332 12 C/mol and R = 8.314 462 618 J/(mol·K), exact in the 2019 SI (CODATA 2018). Solution colours (Cu²⁺ blue, Ni²⁺ green, Fe²⁺ pale green, the rest colourless) are approximate and described as such. Each beaker holds 0.1 L, and the bulb and cell together are 10 Ω (model choices, not data).
+Constants: F = 96 485.332 12 C/mol and R = 8.314 462 618 J/(mol·K), exact in the 2019 SI (CODATA 2018). Solution colors (Cu²⁺ blue, Ni²⁺ green, Fe²⁺ pale green, the rest colorless) are approximate and described as such. Each beaker holds 0.1 L, and the bulb and cell together are 10 Ω (model choices, not data).
 
 Molten NaCl will use the Na⁺/Na and Cl₂/Cl⁻ couples as an approximation; the true potentials in the melt differ, and the page will say so.
 
@@ -69,15 +69,15 @@ Still to build:
 - Phase 2: `cellReaction(cell)`: the half-equations, the overall equation, n and the reaction quotient Q for the worked Nernst readout.
 - Phase 3: `particles(…)`: the lens's particle model (atoms in the lattice, ions in solution, electrons in the metal), stepped like States of Matter's, with seeded randomness in tests.
 
-Behaviour tests: the Daniell cell reads 1.10 V; swapping the electrodes picks the same anode; Mg | Ag gives the largest voltage on the list; the voltage falls as the cell runs and reaches 0 at equilibrium; no salt bridge → no current; plating 1 A for 965 s deposits ≈ 0.318 g of Cu; electrolysis of water gives twice the volume of H₂ as O₂; in the lens, anions drift towards the anode compartment through the salt bridge and cations towards the cathode.
+Behavior tests: the Daniell cell reads 1.10 V; swapping the electrodes picks the same anode; Mg | Ag gives the largest voltage on the list; the voltage falls as the cell runs and reaches 0 at equilibrium; no salt bridge → no current; plating 1 A for 965 s deposits ≈ 0.318 g of Cu; electrolysis of water gives twice the volume of H₂ as O₂; in the lens, anions drift towards the anode compartment through the salt bridge and cations towards the cathode.
 
 ## UI
 
 - **Layout** (`design-cohesion.md`): `Container`, Galvanic/Electrolytic `Tabs`, metal `Dropdown`s, a `Stage` with the two beakers, wire, meter and salt bridge (SVG) and the particle lens; buttons with **Connect** (or **Power on**) as the accent; then `Setting`s.
 - **Reuse:** the beaker and liquid drawing from `titration-apparatus.tsx`; the round lens from `burette-close-up.tsx`; the particle canvas and its stepping from States of Matter; `Slider` for concentrations and voltage.
-- **Colour roles:** particles and electrons in `secondary-500` (matter); correct predictions green; errors red as usual.
+- **Color roles:** particles and electrons in `secondary-500` (matter); correct predictions green; errors red as usual.
 - **Phones:** beakers side by side but narrower; the lens opens full-width beneath the Stage.
-- **Accessibility:** a live summary ("Zn | Cu cell, 1.07 V, zinc is oxidised"); the Stage and lens are `role="img"` with descriptions; electrodes are focusable to open the lens by keyboard.
+- **Accessibility:** a live summary ("Zn | Cu cell, 1.07 V, zinc is oxidized"); the Stage and lens are `role="img"` with descriptions; electrodes are focusable to open the lens by keyboard.
 - **Reduced motion:** no moving electrons or particles; arrows show the flow instead.
 - **The Guide:** "An Ox, Red Cat" (anode oxidation, reduction cathode), why the salt bridge is needed, why the cell runs down.
 - **Home map:** a new sealed door (art: two beakers and a lit bulb) while it's built, unsealed at the end.

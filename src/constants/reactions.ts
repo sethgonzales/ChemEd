@@ -44,8 +44,8 @@ export const REACTIONS: BalancingReaction[] = [
     answer: [2, 1, 2],
   },
   {
-    id: 'aluminium-oxide',
-    name: 'Aluminium oxide',
+    id: 'aluminum-oxide',
+    name: 'Aluminum oxide',
     level: 1,
     equation: 'Al + O2 -> Al2O3',
     answer: [4, 3, 2],
@@ -125,8 +125,8 @@ export const REACTIONS: BalancingReaction[] = [
     answer: [1, 2, 1, 1],
   },
   {
-    id: 'aluminium-copper-sulfate',
-    name: 'Aluminium and copper sulfate',
+    id: 'aluminum-copper-sulfate',
+    name: 'Aluminum and copper sulfate',
     level: 3,
     equation: 'Al + CuSO4 -> Al2(SO4)3 + Cu',
     answer: [2, 3, 1, 3],
@@ -146,8 +146,8 @@ export const REACTIONS: BalancingReaction[] = [
     answer: [2, 1, 2, 1],
   },
   {
-    id: 'sulfuric-acid-neutralisation',
-    name: 'Neutralising sulfuric acid',
+    id: 'sulfuric-acid-neutralization',
+    name: 'Neutralizing sulfuric acid',
     level: 3,
     equation: 'H2SO4 + NaOH -> Na2SO4 + H2O',
     answer: [1, 2, 1, 2],
@@ -177,7 +177,7 @@ export const REACTIONS: BalancingReaction[] = [
   },
   {
     id: 'ostwald',
-    name: 'Oxidising ammonia (Ostwald process)',
+    name: 'Oxidizing ammonia (Ostwald process)',
     level: 4,
     equation: 'NH3 + O2 -> NO + H2O',
     answer: [4, 5, 4, 6],

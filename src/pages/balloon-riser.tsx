@@ -64,7 +64,7 @@ const SCIENTISTS: Record<string, string> = {
 const starText = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
 // the Guide's words float in the sky with no card behind them, part of the
-// scene, in whatever colour the scene gives them
+// scene, in whatever color the scene gives them
 const IN_SKY = 'bg-transparent p-0 text-inherit';
 
 // the launch field, where every flight starts: what you see before one

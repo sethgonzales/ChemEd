@@ -56,7 +56,7 @@ function solutionSlots(random: () => number) {
 /** Packed rows on the floor, one heap per solid, side by side */
 function heaps(groups: string[], sizes: number[]) {
   const d = 2 * BEAKER_BOX.radius;
-  const centres = groups.map(
+  const centers = groups.map(
     (_, i) => (BEAKER_BOX.width * (i + 1)) / (groups.length + 1),
   );
   return groups.map((_, g) =>
@@ -65,7 +65,7 @@ function heaps(groups: string[], sizes: number[]) {
       const inRow = Math.min(PER_ROW, sizes[g] - row * PER_ROW);
       const k = i % PER_ROW;
       return {
-        x: centres[g] + (k - (inRow - 1) / 2) * d,
+        x: centers[g] + (k - (inRow - 1) / 2) * d,
         y: SOLID_ROWS[row] ?? SOLID_ROWS[SOLID_ROWS.length - 1],
       };
     }),

@@ -2,7 +2,7 @@ import { Painter } from '~/utils/pixel-painter';
 
 // The Orbital Lich, boss of Electron Configurations: a hooded skeleton circled
 // by an s orbital (a sphere, with its two electrons) and a turning p orbital,
-// whose two lobes are drawn in two colours for the wavefunction's two signs.
+// whose two lobes are drawn in two colors for the wavefunction's two signs.
 
 const SIZE = 40; // art pixels square
 const S_RADIUS = 16; // art pixels

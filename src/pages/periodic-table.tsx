@@ -222,12 +222,12 @@ export default function PeriodicTable() {
         COVALENT_RADIUS_SOURCE,
         CATEGORY_SOURCE,
       ]}
-      description="Click any element to see its details, or search for one. Colour the table to see its patterns."
+      description="Click any element to see its details, or search for one. Color the table to see its patterns."
       className="gap-4"
     >
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
         <Dropdown
-          label={`Colour: ${COLOR_MODES[colorMode]}`}
+          label={`Color: ${COLOR_MODES[colorMode]}`}
           className="w-full sm:w-64"
           menuClassName="w-64"
         >

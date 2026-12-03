@@ -117,22 +117,22 @@ describe('Periodic Table page', () => {
   });
 });
 
-describe('Periodic Table page: colour modes', () => {
+describe('Periodic Table page: color modes', () => {
   const cell = (name: RegExp) => screen.getByRole('button', { name });
   const pick = async (mode: string) => {
-    await userEvent.click(screen.getByRole('button', { name: /^Colour:/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Color:/ }));
     await userEvent.click(screen.getByRole('button', { name: mode }));
   };
 
-  it('colours by block to begin with', () => {
+  it('colors by block to begin with', () => {
     render(<PeriodicTable />);
     expect(
-      screen.getByRole('button', { name: 'Colour: Block' }),
+      screen.getByRole('button', { name: 'Color: Block' }),
     ).toBeInTheDocument();
     expect(cell(/^26\s*Fe/)).toHaveStyle({ backgroundColor: BLOCK_COLORS.d });
   });
 
-  it('colours metals, metalloids and nonmetals, with a legend', async () => {
+  it('colors metals, metalloids and nonmetals, with a legend', async () => {
     render(<PeriodicTable />);
     await pick('Metals and nonmetals');
     expect(cell(/^26\s*Fe/)).toHaveStyle({

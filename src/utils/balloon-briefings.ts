@@ -42,7 +42,7 @@ function shown(g: GasLeg) {
   };
 }
 
-// helium's van der Waals constants and R, in the litre-and-bar units they're
+// helium's van der Waals constants and R, in the liter-and-bar units they're
 // tabled in
 const VDW_A = (HELIUM_VAN_DER_WAALS.a * 10).toFixed(4); // L²·bar/mol²
 const VDW_B = (HELIUM_VAN_DER_WAALS.b * 1000).toFixed(4); // L/mol
@@ -187,11 +187,11 @@ export function hint(g: GasLeg): string {
     case 'boyle':
       return `Boyle’s law: with the temperature and the helium fixed, P₁V₁ = P₂V₂. P₁ and V₁ are ours now, on the balloon gauge and the volume meter. P₂ is the air pressure at ${g.leg.to.name}: its weather station reads it.`;
     case 'real':
-      return `Two steps. In the balloon the helium’s thin, so the ideal gas law works: n = PV ÷ RT, with P the air pressure on the balloon gauge, T on the helium thermometer and V the volume I need. Packed into the bank it isn’t, so use van der Waals: (P + an²/V²)(V − nb) = nRT, so P = nRT ÷ (V − nb) − an²/V². For helium a = ${VDW_A} L²·bar/mol² and b = ${VDW_B} L/mol; with V in litres, use R = ${R_BAR} L·bar/(mol·K) and P comes out in bar.`;
+      return `Two steps. In the balloon the helium’s thin, so the ideal gas law works: n = PV ÷ RT, with P the air pressure on the balloon gauge, T on the helium thermometer and V the volume I need. Packed into the bank it isn’t, so use van der Waals: (P + an²/V²)(V − nb) = nRT, so P = nRT ÷ (V − nb) − an²/V². For helium a = ${VDW_A} L²·bar/mol² and b = ${VDW_B} L/mol; with V in liters, use R = ${R_BAR} L·bar/(mol·K) and P comes out in bar.`;
     case 'dalton':
       return `Dalton’s law: each gas in the mix fills the balloon as if it were alone, so the partial pressures add up, P = p(He) + p(air), and each gas’s moles follow from its own: n = pV/RT. The air’s partial pressure is on the gas analyser, V₁ on the volume meter and T on the helium thermometer: that gives the air’s moles. At the volume I need, the total pressure on the balloon gauge gives all the moles; the helium is what’s left. R = ${R} J/(mol·K), with P in pascals.`;
     case 'ideal':
-      return `The ideal gas law: PV = nRT, so n = PV ÷ RT, with P in pascals, V in cubic metres, T in kelvin and R = ${R} J/(mol·K). Filling, the balloon’s slack, so P is the air pressure: the balloon gauge or the barometer reads it. T is on the helium thermometer, and V is the volume I need.`;
+      return `The ideal gas law: PV = nRT, so n = PV ÷ RT, with P in pascals, V in cubic meters, T in kelvin and R = ${R} J/(mol·K). Filling, the balloon’s slack, so P is the air pressure: the balloon gauge or the barometer reads it. T is on the helium thermometer, and V is the volume I need.`;
     case 'combined':
       return `The combined gas law: with the helium fixed, P₁V₁/T₁ = P₂V₂/T₂, with T in kelvin. P₁, V₁ and T₁ are ours now, on the balloon gauge, the volume meter and the helium thermometer. P₂ is the air pressure at ${g.leg.to.name}: its weather station reads it. T₂ is the heater’s new setting.`;
     case 'charles':

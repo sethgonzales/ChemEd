@@ -18,11 +18,11 @@ export interface Couple {
   charge: number; // electrons per ion reduced
   eStandard: number; // V vs SHE, 25 °C, 1 M
   solution: string; // a soluble salt of the ion
-  color: string; // the solution's colour, roughly; transparent if colourless
+  color: string; // the solution's color, roughly; transparent if colorless
   source: SourceId;
 }
 
-const COLOURLESS = '#00000000';
+const COLORLESS = '#00000000';
 
 // Standard reduction potentials as tabulated in the cited data page, which
 // credits each row: Mg, Zn, Ni, Ag from the CRC Handbook (Vanýsek); Al from
@@ -35,17 +35,17 @@ export const COUPLES: Couple[] = [
     charge: 2,
     eStandard: -2.372,
     solution: 'Mg(NO₃)₂',
-    color: COLOURLESS,
+    color: COLORLESS,
     source: 'electrodePotentials',
   },
   {
     id: 'Al',
-    metal: 'Aluminium',
+    metal: 'Aluminum',
     ion: 'Al³⁺',
     charge: 3,
     eStandard: -1.662,
     solution: 'Al(NO₃)₃',
-    color: COLOURLESS,
+    color: COLORLESS,
     source: 'electrodePotentials',
   },
   {
@@ -55,7 +55,7 @@ export const COUPLES: Couple[] = [
     charge: 2,
     eStandard: -0.7618,
     solution: 'Zn(NO₃)₂',
-    color: COLOURLESS,
+    color: COLORLESS,
     source: 'electrodePotentials',
   },
   {
@@ -85,7 +85,7 @@ export const COUPLES: Couple[] = [
     charge: 2,
     eStandard: -0.126,
     solution: 'Pb(NO₃)₂',
-    color: COLOURLESS,
+    color: COLORLESS,
     source: 'electrodePotentials',
   },
   {
@@ -105,7 +105,7 @@ export const COUPLES: Couple[] = [
     charge: 1,
     eStandard: 0.7996,
     solution: 'AgNO₃',
-    color: COLOURLESS,
+    color: COLORLESS,
     source: 'electrodePotentials',
   },
 ];

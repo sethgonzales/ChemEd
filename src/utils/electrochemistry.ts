@@ -308,7 +308,7 @@ export interface Product {
   product: string;
   moles: number;
   grams: number;
-  litres?: number; // gases, as an ideal gas at 25 °C and 1 atm
+  liters?: number; // gases, as an ideal gas at 25 °C and 1 atm
 }
 
 /** Faraday's law: what `amps` for `seconds` makes at each electrode */
@@ -325,7 +325,7 @@ export function electrolysis(
       moles,
       grams: moles * p.atoms * molarMass(p.element),
       ...(p.gas && {
-        litres: ((moles * GAS_CONSTANT * ROOM_TEMPERATURE) / ATMOSPHERE) * 1000,
+        liters: ((moles * GAS_CONSTANT * ROOM_TEMPERATURE) / ATMOSPHERE) * 1000,
       }),
     };
   };
@@ -335,7 +335,7 @@ export function electrolysis(
 
 /**
  * The least voltage that drives the reaction: the gap between the E° of the
- * couple reduced at the cathode and the one oxidised at the anode. Real cells
+ * couple reduced at the cathode and the one oxidized at the anode. Real cells
  * need more (overpotential); molten NaCl uses 25 °C aqueous values, roughly.
  */
 export function minimumVoltage(setup: ElectrolysisSetup) {
@@ -413,7 +413,7 @@ export function checkPrediction(
   const voltsRight = near(worked) || near(reading.voltage);
   const name = ox.metal.toLowerCase();
   const why = {
-    anode: `The anode is the metal with the lower E°: ${name} (${formatPotential(eA)} V), so it’s oxidised.`,
+    anode: `The anode is the metal with the lower E°: ${name} (${formatPotential(eA)} V), so it’s oxidized.`,
     volts: `E°cell = E°cathode − E°anode = ${formatPotential(eC)} − ${bracketed(eA)} = ${worked.toFixed(2)} V.`,
   };
   const verdict: PredictionVerdict =

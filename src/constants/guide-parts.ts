@@ -4,7 +4,7 @@
 // quest's cloak, the referee's shirt, the flight jacket), so any Guide can
 // wear them: K outline, S/s skin, H/h hair, B brows, b facial hair, w eye
 // whites, E irises, M mouth, C/c lab coat, R/r shirt, P legs, F shoes, and
-// G/g/L goggles. Colours are palette swaps, so they need no art of their own.
+// G/g/L goggles. Colors are palette swaps, so they need no art of their own.
 
 type Rows = Record<number, string>; // replacement rows, by row number
 
@@ -471,7 +471,7 @@ export const GOGGLES: Record<string, Goggles> = {
   },
 };
 
-/** A colour choice with a shade for its shadows */
+/** A color choice with a shade for its shadows */
 export interface Shaded {
   id: string;
   name: string;
@@ -506,7 +506,7 @@ export const HAIR_COLORS = shaded([
   ['brown', 'Brown', '#6b4a32', '#4f3524'],
   ['auburn', 'Auburn', '#8c3b22', '#6a2a17'],
   ['blonde', 'Blonde', '#d9b56a', '#b8934a'],
-  ['grey', 'Grey', '#9ca3af', '#6b7280'],
+  ['gray', 'Gray', '#9ca3af', '#6b7280'],
   ['pink', 'Pink', '#f472b6', '#db2777'],
   ['blue', 'Blue', '#60a5fa', '#2563eb'],
 ]);
@@ -525,7 +525,7 @@ export const EYE_COLORS: Record<string, EyeColor> = Object.fromEntries(
     ['hazel', 'Hazel', '#7a5a22'],
     ['green', 'Green', '#276a36'],
     ['blue', 'Blue', '#2f68b0'],
-    ['grey', 'Grey', '#5f6b78'],
+    ['gray', 'Gray', '#5f6b78'],
     ['violet', 'Violet', '#7c3aed'],
     ['red', 'Red', '#c81e1e'],
     ['gold', 'Gold', '#8a6306'],
@@ -550,10 +550,10 @@ export const LAB_COATS = shaded([
   ['mint', 'Mint', '#a7f3d0', '#6ee7b7'],
   ['lavender', 'Lavender', '#ddd6fe', '#c4b5fd'],
   ['pink', 'Pink', '#fbcfe8', '#f9a8d4'],
-  ['grey', 'Grey', '#9ca3af', '#6b7280'],
+  ['gray', 'Gray', '#9ca3af', '#6b7280'],
 ]);
 
-/** The colours every Guide shares */
+/** The colors every Guide shares */
 export const FIXED_COLORS = {
   K: '#1f2937', // outline
   w: '#ffffff', // eye whites

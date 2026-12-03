@@ -9,7 +9,7 @@ const lowest = (rows: string[], key: string) =>
 const LIQUIDS = ['1', '2', '3'];
 
 describe('the Acid Hydra', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {
@@ -18,7 +18,7 @@ describe('the Acid Hydra', () => {
     }
   });
 
-  it('has three flask heads, each holding an indicator in its real colour', () => {
+  it('has three flask heads, each holding an indicator in its real color', () => {
     const rows = draw(0, 0);
     for (const key of LIQUIDS) expect(count(rows, key)).toBeGreaterThan(3);
     // methyl orange in acid, then bromothymol blue and phenolphthalein in base

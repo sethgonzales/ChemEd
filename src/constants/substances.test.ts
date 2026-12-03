@@ -17,7 +17,7 @@ describe('SUBSTANCES', () => {
     expect(byId('mercury')).toMatchObject({ meltC: -38.83, boilC: 356.73 });
   });
 
-  it('uses real enthalpies of fusion and vaporisation in kJ/mol', () => {
+  it('uses real enthalpies of fusion and vaporization in kJ/mol', () => {
     expect(byId('water')).toMatchObject({
       fusionKJ: 6.01,
       vaporizationKJ: 40.68,
@@ -32,7 +32,7 @@ describe('SUBSTANCES', () => {
     });
   });
 
-  it('gives monatomic mercury vapour Cp = 5/2 R', () => {
+  it('gives monatomic mercury vapor Cp = 5/2 R', () => {
     expect(byId('mercury').heatCapacity.gas).toBeCloseTo((5 / 2) * 8.314, 2);
   });
 

@@ -2,17 +2,17 @@
 
 ## Simulations
 
-- [x] **Periodic Table**: the shared design, element details, block colours, arrow-key navigation
+- [x] **Periodic Table**: the shared design, element details, block colors, arrow-key navigation
 - [x] **States of Matter**: heat or cool and watch the particles, with a °C / K readout and a described, reduced-motion-friendly canvas
 - [x] **Lewis Structures**: Draw and Quiz modes; toolbar builder with drag and drop; charge/δ marks and ion brackets; snapping and Clean Up; resonance forms with curved arrows ([plan](docs/plans/lewis-structures-next.md))
 - [x] **Reaction Balancing** (split out of Chemical Reactions, 13 Nov 2026): practice levels, your own equation, Show answer, and a balance-beam scale that only levels when every element matches ([plan](docs/plans/reaction-balancing.md))
 - [x] **Electron Configurations**: Explore (mini periodic table, orbital diagram with drop-in electrons, Bohr shell view, notation, exceptions) and Build (pick an element and charge, tap boxes to draw the diagram, type the notation, Check), with the Guide's tips, hints and cheers ([plan](docs/plans/electron-configurations.md))
-- [x] **Titrations**: Lab (strong, weak and polyprotic acids and bases; three indicators; burette with drops, a stream and fading colour swirls; a stirred flask; a burette close-up for reading the meniscus to 0.01 mL; live pH curve with equivalence and pKa markers) and Unknown (find a hidden concentration, with feedback on endpoint and calculation) ([plan](docs/plans/titrations.md))
+- [x] **Titrations**: Lab (strong, weak and polyprotic acids and bases; three indicators; burette with drops, a stream and fading color swirls; a stirred flask; a burette close-up for reading the meniscus to 0.01 mL; live pH curve with equivalence and pKa markers) and Unknown (find a hidden concentration, with feedback on endpoint and calculation) ([plan](docs/plans/titrations.md))
 - [x] **Chemical Reactions** (16 Nov 2026): Explore (particle pictures of the five types, with AP tags), Sort (classify dealt equations) and Predict (build the products of single and double replacements from ions, with states, graded with the net ionic equation and spectators), with the Guide's tips and cited sources ([plan](docs/plans/chemical-reactions.md))
 - [ ] **Molecular Geometry and Hybridization**: build or pick a molecule, count its electron domains, and see its electron geometry and molecular geometry in 3D (VSEPR: linear to octahedral, with lone pairs bending the shape and squeezing bond angles). Predict the central atom's hybridization (sp, sp², sp³, sp³d, sp³d²) and model it: atomic orbitals mixing into hybrids, then overlapping into σ and π bonds. Could start from a Lewis structure drawn in Lewis Structures.
 - [ ] **Tug of Bonds**: a game where pixel-art element bros, arms sized by their Pauling electronegativity, play tug of war over a bond's electron pair. Call it, hit Go, and the pair stays put (nonpolar), leans (polar) or gets stolen (ionic), with the Guide refereeing on its stand. Part 2 pulls several ropes on one central atom for molecular geometry and polarity ([plan](docs/plans/tug-of-bonds.md))
   - [x] Phase 1 (1 Dec 2026): the two-bro tug, OpenStax's ΔEN guide and its metal + nonmetal exceptions, crowns and lines, the Guide as referee, the home door, its theme, and its Dungeon Quest question source
-  - [x] Ions (3 Dec 2026): after an ionic tug both bros blink, then settle as ions, charges shown (OpenStax 2.6) and resized by their ionic radius (Shannon 1976, via Wikipedia); the tug centred on a taller beach; any bro on the left, the right picker kept to clean matches
+  - [x] Ions (3 Dec 2026): after an ionic tug both bros blink, then settle as ions, charges shown (OpenStax 2.6) and resized by their ionic radius (Shannon 1976, via Wikipedia); the tug centerd on a taller beach; any bro on the left, the right picker kept to clean matches
   - [ ] Tune the dialogue and give each bro a personality; a Dungeon Quest chamber; part 2
 - [ ] **Ore mining game**: dig down through a 2D cross-section of the Earth's layers with your sprite, finding ores at the depths and settings where they really occur. Each ore you collect earns coins relative to its worth, and a card pops up saying what it's made of, where it's found, what it's used for, and other facts.
 - [x] **Balloon Riser** (20 Nov 2026; was the gas law balloon game; its sealed door is on the home page, `GAMES` in `src/constants/index.ts`): the Guide flies a sealed gas balloon platform to platform. At each platform it sets the goal, the student reads the instruments (temperature, pressure, volume, height are measurements on the map, not given in the prompt), types a real gas law calculation, and the balloon flies on their answer. Boyle's, Charles's, Gay-Lussac's, Avogadro's, combined and ideal gas laws, with Dalton's law and real gases as AP extras (Graham's law taken out, 20 Nov 2026), and a Dungeon Quest chamber for the gas laws, guarded by the Pressure Djinn ([plan](docs/plans/balloon-riser.md))
@@ -27,7 +27,7 @@
 - [x] **Volume button the same height as the other header buttons** (20 Nov 2026): it sat 38px tall beside the 42px theme and font buttons, as its wrapper didn't let it stretch to the header row.
 - [x] **A header that gives the page back** (18 Nov 2026): inside a simulation the header is one slim row (symbol-only tiles beside the theme, font and sound buttons); on the home page it starts full size and shrinks once you scroll, growing back at the top (`useCompactHeader`).
 - [x] **Volume control in the header** (18 Nov 2026): the sound button opens a panel with a volume slider and Mute, remembered in the browser. Every sound and the music pass through one volume node in `src/utils/sounds.ts`.
-- [x] Periodic Table: more colour modes (metal/nonmetal, electronegativity, atomic radius) and search
+- [x] Periodic Table: more color modes (metal/nonmetal, electronegativity, atomic radius) and search
 - [x] States of Matter: heating curve, choice of substance (water, benzene, mercury)
   - [x] Solid mercury's heat capacity at its melting point (NIST-JANAF, 28.485 J/(mol·K))
   - [x] Ethanol swapped for benzene (16 Nov 2026): no source gave solid ethanol's heat capacity near its melting point, so it had borrowed the liquid's. Benzene has a measured solid Cp of 118.4 J/(mol·K) at 273 K, just below its 5.49 °C melting point (NIST WebBook).
@@ -52,33 +52,33 @@
 ## Dungeon look ([plan](docs/plans/dungeon-theme.md))
 
 - [x] Pixel heading font and `PixelFrame` on the shared components
-- [x] Home map: chamber doors with their own colours, torchlight hover, sealed doors for unbuilt simulations
+- [x] Home map: chamber doors with their own colors, torchlight hover, sealed doors for unbuilt simulations
 - [x] Pixel-art door illustrations
-- [x] Dungeon colour theme (the default), with readable text in every theme
+- [x] Dungeon color theme (the default), with readable text in every theme
 - [x] Sounds: a mute button, a "treasure found" sound on successes, and no hover sounds
-- [x] (16 Nov 2026) The **Dungeon** theme is the only one with header goo; the old purple Classic is now **Periwinkle**. Home page doors in rows of 4 on wide screens. One app pixel, 4px (`PIXEL` in `src/utils/pixel.ts`, `--pixel` in CSS): pixel art draws one art pixel per app pixel (the door drawings redrawn at 48 × 36 with twice the detail, Water's lone pairs now angled to show its tetrahedral shape; the Guide alone stays at its original 96px, off the grid, so it doesn’t crowd the page), and the 8-bit corners, control edges, focus rings and the doors' stone courses step in it. Door drawings sit centred in their arches, with even gaps between rows and columns.
+- [x] (16 Nov 2026) The **Dungeon** theme is the only one with header goo; the old purple Classic is now **Periwinkle**. Home page doors in rows of 4 on wide screens. One app pixel, 4px (`PIXEL` in `src/utils/pixel.ts`, `--pixel` in CSS): pixel art draws one art pixel per app pixel (the door drawings redrawn at 48 × 36 with twice the detail, Water's lone pairs now angled to show its tetrahedral shape; the Guide alone stays at its original 96px, off the grid, so it doesn’t crowd the page), and the 8-bit corners, control edges, focus rings and the doors' stone courses step in it. Door drawings sit centerd in their arches, with even gaps between rows and columns.
 
 ## Integrations and accounts
 
 - [ ] **Set up Firebase** in the `chemed-app` project. Hosting is live at https://chemed-app.web.app (`npm run deploy`, a static export). Firestore exists (nam5) with locked rules; Auth is still to come. (`chemed-6a31a` is the archived original ChemEd: don't deploy there.)
   - [x] **Hosting**: static export (`output: 'export'`) served from `out/`
   - [ ] **Student logins** (Firebase Auth), with each student's progress saved (Firestore).
-- [x] **Design your Guide** (3 Dec 2026): each visit brings a Guide at random (about half with a feminine lean, so few have facial hair), kept only once the student makes it theirs from the header (nothing blocks the way in), and it's the Guide everywhere: in the corner, the games and all copy. Choices: body type, face shape, skin tone (human tones plus a few fun ones), hair, shirt colour, lab coat colour and goggles, stored in the browser as a few short ids. Called "Guide" for now, built so it can be named later. No achievements for now ([plan](docs/plans/avatar-builder.md)).
+- [x] **Design your Guide** (3 Dec 2026): each visit brings a Guide at random (about half with a feminine lean, so few have facial hair), kept only once the student makes it theirs from the header (nothing blocks the way in), and it's the Guide everywhere: in the corner, the games and all copy. Choices: body type, face shape, skin tone (human tones plus a few fun ones), hair, shirt color, lab coat color and goggles, stored in the browser as a few short ids. Called "Guide" for now, built so it can be named later. No achievements for now ([plan](docs/plans/avatar-builder.md)).
 - [ ] **About me and Contact** in a site footer: a short About section and a Contact button. Not decided yet.
   - A first draft of About, to rework: "I'm Seth, a former chemistry teacher in Portland, Oregon, who became a developer. I built ChemEd to make chemistry visual and fun: something you can see, poke at and play with, not just read about."
   - Contact as a form that keeps my email hidden. Options: a Google Form (simplest, replies in my Google account), or a ChemEd-styled form that sends through a form service such as Formspree.
 - [ ] **Google Analytics** to track usage (GA4, loaded client-side so the site stays a static export).
 - [ ] **[atom-animation](https://github.com/matt765/atom-animation)**: ⚠️ **blocked on permission.**
-  - Licence: "Personal Use License" — use and study for personal/educational purposes only; **modification and redistribution are prohibited**. Forking it into ChemEd and deploying it would break that.
-  - Next step: ask the author (Mateusz Wyrębek, @matt765) for permission or a more permissive licence. Until then, only use it as inspiration and write our own code.
+  - License: "Personal Use License" — use and study for personal/educational purposes only; **modification and redistribution are prohibited**. Forking it into ChemEd and deploying it would break that.
+  - Next step: ask the author (Mateusz Wyrębek, @matt765) for permission or a more permissive license. Until then, only use it as inspiration and write our own code.
 
 ## Done
 
 - [x] **The Guide, the in-app helper**: an 8-bit character (first a fixed likeness of Seth, now designed by each student) in the bottom corner on desktop, giving tips, hints and encouragement ([plan](docs/plans/guide.md))
 - [x] **[Octet-Draw](https://github.com/SamChemMan/Octet-Draw)** as the reference for Lewis Structures. We wrote our own code rather than forking it, so no Apache-2.0 notices are needed; "Open in Octet Draw" was dropped.
-- [x] Shared design across simulations: `Container`, `Stage`, `Tabs`, `Button`, `Dropdown`, `Setting` and the colour roles in CLAUDE.md ([plan](docs/plans/design-cohesion.md))
+- [x] Shared design across simulations: `Container`, `Stage`, `Tabs`, `Button`, `Dropdown`, `Setting` and the color roles in CLAUDE.md ([plan](docs/plans/design-cohesion.md))
 - [x] Themed checkbox component (`Setting`)
 - [x] Esc no longer exits simulations
 - [x] Periodic Table data fixes: synthetic masses as `[266]`; La/Ac in group 3 with Lu/Lr in the f-block
-- [x] Accessibility: arrow keys and `aria-pressed` on the Periodic Table, readable block colours, a described States of Matter canvas
+- [x] Accessibility: arrow keys and `aria-pressed` on the Periodic Table, readable block colors, a described States of Matter canvas
 - [x] Replace the default README

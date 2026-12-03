@@ -527,7 +527,7 @@ describe('Lewis Structures page: quiz', () => {
       } as DOMRect);
     }
 
-    it('snaps a moved atom to a bond length from its neighbour', async () => {
+    it('snaps a moved atom to a bond length from its neighbor', async () => {
       renderQuiz();
       await userEvent.click(tool('Select'));
       layOut();

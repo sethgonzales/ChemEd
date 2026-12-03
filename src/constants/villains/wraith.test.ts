@@ -7,7 +7,7 @@ const count = (rows: string[], key: string) =>
 const E = (metal: string) => COUPLES.find((c) => c.id === metal)!.eStandard;
 
 describe('the Voltaic Wraith', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {
@@ -18,7 +18,7 @@ describe('the Voltaic Wraith', () => {
 
   it('haunts a cell of a zinc anode (−, left) and a copper cathode (+, right)', () => {
     const rows = draw(0, 0);
-    // zinc has the lower E°, so it's oxidised: the anode
+    // zinc has the lower E°, so it's oxidized: the anode
     expect(E('Zn')).toBeLessThan(E('Cu'));
     expect(rows[20][1]).toBe('Z');
     expect(rows[20][38]).toBe('C');

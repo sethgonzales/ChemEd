@@ -14,7 +14,7 @@ function renderDropdown(closeOnClickAway?: boolean) {
 }
 
 describe('Dropdown', () => {
-  it('can colour its button, e.g. to match what it picks', () => {
+  it('can color its button, e.g. to match what it picks', () => {
     render(
       <Dropdown label="Sodium" style={{ backgroundColor: '#aabbcc' }}>
         <DropdownItem onSelect={() => {}}>Sodium</DropdownItem>

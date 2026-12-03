@@ -70,7 +70,7 @@ function joints(d: number): { front: Joints; back: Joints } {
   };
 }
 
-/** A colour lightened (by > 0) or darkened (by < 0) by a fraction */
+/** A color lightened (by > 0) or darkened (by < 0) by a fraction */
 function shade(hex: string, by: number) {
   const n = parseInt(hex.slice(1), 16);
   const channel = (shift: number) => {
@@ -81,7 +81,7 @@ function shade(hex: string, by: number) {
   return `#${channel(16)}${channel(8)}${channel(0)}`;
 }
 
-/** In a body d across, sitting on the hips: a disc, by each pixel's centre */
+/** In a body d across, sitting on the hips: a disc, by each pixel's center */
 const inBody = (d: number, x: number, y: number) => {
   const r = d / 2;
   return (x + 0.5 - r) ** 2 + (y + 0.5 - (HIP - r)) ** 2 <= r * r;
@@ -107,7 +107,7 @@ function inLimb(p: Point, a: Point, b: Point, ra: number, rb: number) {
   return Math.hypot(p[0] - q[0], p[1] - q[1]) <= ra + (rb - ra) * t;
 }
 
-/** Where p is in an oval centred on c, long along a to b: 1 at its edge */
+/** Where p is in an oval centerd on c, long along a to b: 1 at its edge */
 function ovalAt(
   p: Point,
   c: Point,
@@ -234,7 +234,7 @@ function armMap(bro: Bro, at: Joints, spriteWidth: number) {
 const mirror = (rows: string[]) =>
   rows.map((row) => [...row].reverse().join(''));
 
-/** The arm's colours: the back arm a shade darker, as it's further away */
+/** The arm's colors: the back arm a shade darker, as it's further away */
 const armPalette = (color: string, darker: number) => ({
   A: shade(color, -darker),
   a: shade(color, -darker - 0.22),
@@ -333,7 +333,7 @@ export function broSprite(
   };
 }
 
-// the arms' colours, collapsed to the body's few for a flat drawing
+// the arms' colors, collapsed to the body's few for a flat drawing
 const FLAT: Record<string, string> = {
   A: 'A',
   a: 'A',
@@ -346,7 +346,7 @@ const FLAT: Record<string, string> = {
 
 /**
  * The sprite as one map at the body's density, for small drawings like the
- * door: an art pixel takes an arm's colour if the arm covers half of it, the
+ * door: an art pixel takes an arm's color if the arm covers half of it, the
  * back arm only where the body leaves room.
  */
 export function flatSprite(sprite: ReturnType<typeof broSprite>) {

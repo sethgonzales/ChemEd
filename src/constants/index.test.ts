@@ -26,7 +26,7 @@ describe('SIMULATIONS', () => {
     expect(DOOR_ART[sim.art]).toBeDefined();
   });
 
-  it('gives every simulation its own colour', () => {
+  it('gives every simulation its own color', () => {
     const colors = SIMULATIONS.map((s) => s.color);
     expect(new Set(colors).size).toBe(colors.length);
   });
@@ -51,7 +51,7 @@ describe('GAMES', () => {
     );
   });
 
-  it.each(GAMES)('$title has door art and its own colour', (game) => {
+  it.each(GAMES)('$title has door art and its own color', (game) => {
     expect(DOOR_ART[game.art]).toBeDefined();
     const colors = [...SIMULATIONS, ...GAMES].map((s) => s.color);
     expect(colors.filter((c) => c === game.color)).toHaveLength(1);

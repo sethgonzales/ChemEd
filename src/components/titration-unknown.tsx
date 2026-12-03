@@ -25,8 +25,8 @@ const REVEAL_PAST = 5;
 // The Guide's nudge after a wrong answer, by what went wrong
 const HINTS = {
   early:
-    'Your maths fits your reading, so the endpoint was off. Did the colour change inside the steep jump?',
-  late: 'Your maths fits your reading, but you went past the equivalence point. Slow to drops near the colour change.',
+    'Your maths fits your reading, so the endpoint was off. Did the color change inside the steep jump?',
+  late: 'Your maths fits your reading, but you went past the equivalence point. Slow to drops near the color change.',
   calculation:
     'Moles of titrant = M × L. At 1:1 that’s the moles in the flask, so divide by 0.02500 L.',
 };

@@ -2,7 +2,7 @@ import { BLOCK_COLORS } from '~/constants/blocks';
 import { Painter } from '~/utils/pixel-painter';
 
 // The Element Sphinx, boss of the Periodic Table: a stone sphinx whose
-// headdress is element tiles in the table's s, p, d and f block colours. One
+// headdress is element tiles in the table's s, p, d and f block colors. One
 // tile glows at a time, as if it were thinking of an element.
 
 const SIZE = 40; // art pixels square

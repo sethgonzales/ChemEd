@@ -2,7 +2,7 @@ import { INDICATORS } from '~/constants/titrations';
 import { Painter } from '~/utils/pixel-painter';
 
 // The Acid Hydra, boss of Titrations: three heads, each a conical flask of an
-// indicator in its real colour (from the lab's cited indicator data), with
+// indicator in its real color (from the lab's cited indicator data), with
 // acid fumes rising from their necks.
 
 const SIZE = 40; // art pixels square
@@ -13,7 +13,7 @@ const FLASK_ROWS = 8; // art pixels tall
 const FLASK_WIDTH = 11; // art pixels, at the base
 
 const fract = (n: number) => n - Math.floor(n);
-// a colour without its alpha, as the painter's palette wants
+// a color without its alpha, as the painter's palette wants
 const solid = (c: string) => c.slice(0, 7);
 const [methylOrange, bromothymolBlue, phenolphthalein] = INDICATORS;
 

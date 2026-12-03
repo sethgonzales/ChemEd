@@ -12,7 +12,7 @@ const MORTAR = 1; // wall units between stones
 const BLOCK = 24; // wall units, a block's usual length
 const BLOCK_SPREAD = 5; // wall units longer or shorter, at most, in the first course
 const JITTER = 3; // wall units a joint may stray from the middle of the stone below
-export const SHADES = 4; // stone colours to pick from
+export const SHADES = 4; // stone colors to pick from
 const MOSS_TOP = 0.04; // chance a stone at the top is mossy
 const MOSS_FLOOR = 0.55; // chance one by the floor is
 

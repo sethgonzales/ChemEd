@@ -35,7 +35,7 @@ const ids = (o: Record<string, unknown>) => Object.keys(o);
 const count = (rows: string[], letters: string) =>
   [...rows.join('')].filter((p) => letters.includes(p)).length;
 
-// every shape a Guide can take (colours are palette swaps, checked apart)
+// every shape a Guide can take (colors are palette swaps, checked apart)
 const shapes: GuideLook[] = ids(BUILDS).flatMap((build) =>
   ids(FACES).flatMap((face) =>
     ids(HAIR_STYLES).flatMap((hair) =>
@@ -133,7 +133,7 @@ describe('composeGuide', () => {
           const { rows, palette } = composeGuide(look, frame, goggles);
           expect(rows).toHaveLength(GUIDE_HEIGHT);
           for (const row of rows) expect(row).toHaveLength(GUIDE_WIDTH);
-          // every pixel has a colour
+          // every pixel has a color
           for (const p of new Set(rows.join('')))
             if (p !== '.') expect(palette[p]).toBeDefined();
         }
@@ -210,7 +210,7 @@ describe('composeGuide', () => {
     }
   });
 
-  it('colours each choice: skin, hair, eyes, shirt, lab coat', () => {
+  it('colors each choice: skin, hair, eyes, shirt, lab coat', () => {
     const look: GuideLook = {
       ...DEFAULT_LOOK,
       skin: 'purple',

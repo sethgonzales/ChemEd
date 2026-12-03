@@ -17,7 +17,7 @@ beforeEach(() => {
 });
 
 describe('ThemeProvider', () => {
-  it('defaults to the dungeon theme and applies its colours', () => {
+  it('defaults to the dungeon theme and applies its colors', () => {
     render(
       <ThemeProvider>
         <ShowTheme />

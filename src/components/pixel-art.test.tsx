@@ -26,7 +26,7 @@ describe('PixelArt', () => {
     expect(img).toHaveAttribute('height', String(2 * 2 * PIXEL));
   });
 
-  it('draws one rectangle per run of a colour, skipping transparent pixels', () => {
+  it('draws one rectangle per run of a color, skipping transparent pixels', () => {
     render(<PixelArt {...art} label="Runs" />);
     const rects = [...screen.getByRole('img').querySelectorAll('rect')];
     expect(

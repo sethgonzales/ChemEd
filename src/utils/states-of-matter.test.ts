@@ -75,8 +75,8 @@ function median(values: number[]) {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
-// Ids of each particle's touching (or nearly touching) neighbours
-function neighbourSets(sim: Simulation) {
+// Ids of each particle's touching (or nearly touching) neighbors
+function neighborSets(sim: Simulation) {
   return sim.particles.map(
     (p) =>
       new Set(
@@ -91,12 +91,12 @@ function neighbourSets(sim: Simulation) {
   );
 }
 
-// How far particles wander and how many swap out most of their neighbours
+// How far particles wander and how many swap out most of their neighbors
 function measureFlow(sim: Simulation, tempC: number, seconds: number) {
   const start = sim.particles.map((p) => ({ ...p.pos }));
-  const before = neighbourSets(sim);
+  const before = neighborSets(sim);
   run(sim, tempC, seconds);
-  const after = neighbourSets(sim);
+  const after = neighborSets(sim);
 
   const displacement = median(
     sim.particles.map((p, i) =>

@@ -18,7 +18,7 @@ Interactive chemistry simulations for students. Next.js 15 (pages router), React
 
 Follow red → green → refactor. No implementation code is written before a failing test exists for it.
 
-1. **Red** — Write a test that describes the new behaviour. Run it and confirm it fails for the expected reason (not a typo or import error). Show the failing output.
+1. **Red** — Write a test that describes the new behavior. Run it and confirm it fails for the expected reason (not a typo or import error). Show the failing output.
 2. **Green** — Write the minimum implementation that makes the test pass. Run the suite and confirm it passes.
 3. **Refactor** — Clean up while keeping the suite green. Re-run tests after every refactor.
 4. Before calling work done, run `npm test`, `npm run lint` and `npx tsc --noEmit`, and report the results honestly.
@@ -33,7 +33,7 @@ Bug fixes start with a test that reproduces the bug.
 
 - Tests live next to the code they cover: `foo.ts` → `foo.test.ts`, `card.tsx` → `card.test.tsx`. **Exception:** page tests go in `src/__tests__/pages/`, because Next.js turns every file under `src/pages/` into a route and the build fails.
 - Keep simulation logic (physics, chemistry rules, data lookups) in pure functions under `src/utils/` so it can be tested without a browser. Pages and components should be thin wrappers that render state and wire up input.
-- Test simulation behaviour by stepping the model and asserting on observable outcomes (e.g. "a gas fills the container", "hotter particles move faster"), not on internal constants.
+- Test simulation behavior by stepping the model and asserting on observable outcomes (e.g. "a gas fills the container", "hotter particles move faster"), not on internal constants.
 - Physics uses randomness; assert on averages over many particles and steps with sensible tolerances, or seed/mock `Math.random`, so tests aren't flaky.
 - Components: use React Testing Library (`@testing-library/react`, `@testing-library/user-event`). Query by role, label or text the way a user would, not by class names.
 - Canvas drawing isn't worth testing pixel by pixel; test the state that drives it.
@@ -46,11 +46,12 @@ Bug fixes start with a test that reproduces the bug.
 - Tunable simulation values are named constants at the top of their module, with units in a comment (e.g. `// px/s^2`).
 - Use the `~/` import alias for `src/`.
 - Keep changes scoped to the task; mention unrelated issues rather than fixing them silently.
-- **Every fact must be checked and cited before it goes in the app.** Any real-world value or property (element data, constants, configurations, pKa, E°, phase data and so on) is checked against an authoritative source first: IUPAC, NIST, CRC or a peer-reviewed paper, or a Wikipedia page that cites one. Its source is added to `src/constants/sources.ts`, referenced next to the data, and listed in the page's Sources footer. Never add an uncited value, or an estimate that isn't labelled as one.
+- **Every fact must be checked and cited before it goes in the app.** Any real-world value or property (element data, constants, configurations, pKa, E°, phase data and so on) is checked against an authoritative source first: IUPAC, NIST, CRC or a peer-reviewed paper, or a Wikipedia page that cites one. Its source is added to `src/constants/sources.ts`, referenced next to the data, and listed in the page's Sources footer. Never add an uncited value, or an estimate that isn't labeled as one.
 - **No guessing on facts.** Anything stated as fact (in the app, its copy and dialogue, the docs and plans, or your replies) comes from a source you actually checked, not from memory. If no source can be found, don't state it as fact: leave it out, or flag it for review in your reply (and with a `REVIEW:` note beside it in a plan or doc). Say plainly when something is unverified. Creative choices are fine and need no source (names, characters, dialogue, art, game rules, how a value is drawn on screen), as long as they don't present a claim as fact.
 - **A new simulation adds its Dungeon Quest questions.** Give it a question source in `src/utils/quest-sources.ts`, built from the data the simulation already uses and cites, with levels for both General Chemistry and AP. A test fails until it has one.
 - Every simulation must work on a phone: touch input, narrow screens, no horizontal page scroll.
 - Accessibility: interactive elements need accessible names, and controls must work by keyboard.
+- **American English** everywhere: app copy, code, comments and docs (color, center, liter, milliliter, meter, vapor, neighbor, gray, aluminum, oxidized, labeled). Titles and quotations from sources keep their published spelling.
 - **The Guide** (the character each student designs) is always written with a capital G: in app copy, accessible names, code comments, docs and plans ("the Guide", "your Guide", "the Guide's goggles"). Identifiers and file names keep their usual casing (`guideName`, `GuideSprite`, `guide-look.ts`). It has no pronouns, since it can look like anyone: name it, or reword.
 
 ## Design
@@ -63,7 +64,7 @@ Every simulation follows the same structure (see `docs/plans/design-cohesion.md`
 4. One row of `Button`s, with at most one accent ("main") action.
 5. `Setting` checkboxes last.
 
-Colour roles (theme scale only, so every theme works):
+Color roles (theme scale only, so every theme works):
 
 - Stage background `primary-600`; controls `primary-700` (hover `primary-800`).
 - Accent `secondary-500` / `text-secondary`: matter (particles, molecule chips) and the selected tab, tool or main action. Not for decoration.

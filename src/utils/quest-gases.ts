@@ -128,7 +128,7 @@ const START: Record<Quantity, [number, number]> = {
   t: [250, 450], // K
   n: [0.2, 5], // mol
 };
-// m³: 100 to 450 mL, so even doubled it's under a litre
+// m³: 100 to 450 mL, so even doubled it's under a liter
 const GLASSWARE: [number, number] = [0.0001, 0.00045];
 // how far a quantity changes: a factor below or above 1, never close to it
 const SCALE: Record<Quantity, [number, number]> = {
@@ -170,7 +170,7 @@ function given(
 /**
  * Where a problem's gas starts, and the unit each given and the answer use:
  * one per quantity, or mixed for AP. Half of AP's gases are in glassware,
- * the only ones measured in millilitres, so none reads "13,000 mL".
+ * the only ones measured in milliliters, so none reads "13,000 mL".
  */
 function setUp(rng: Rng, course: Course) {
   const glassware = course === 'ap' && rng() < 0.5;

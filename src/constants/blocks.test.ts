@@ -6,20 +6,20 @@ extend([a11yPlugin]);
 
 describe('BLOCK_COLORS', () => {
   it.each(Object.entries(BLOCK_COLORS))(
-    'the %s-block colour keeps white text readable',
+    'the %s-block color keeps white text readable',
     (_, color) => {
       expect(colord('#ffffff').contrast(color)).toBeGreaterThanOrEqual(4.5);
     },
   );
 
-  it('gives each block its own colour', () => {
+  it('gives each block its own color', () => {
     expect(new Set(Object.values(BLOCK_COLORS)).size).toBe(4);
   });
 });
 
 describe('CATEGORY_COLORS and NO_DATA_COLOR', () => {
   it.each([...Object.entries(CATEGORY_COLORS), ['no data', NO_DATA_COLOR]])(
-    'the %s colour keeps white text readable',
+    'the %s color keeps white text readable',
     (_, color) => {
       expect(colord('#ffffff').contrast(color)).toBeGreaterThanOrEqual(4.5);
     },

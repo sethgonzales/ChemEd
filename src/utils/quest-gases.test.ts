@@ -72,7 +72,7 @@ describe('gas law problems', () => {
       expect(units).toContain(u);
   });
 
-  it('give volumes in millilitres only at glassware sizes, under a litre', () => {
+  it('give volumes in milliliters only at glassware sizes, under a liter', () => {
     for (const seed of SEEDS) {
       const p = roomProblem(createRng(seed), 'ap', seed % 2);
       for (const g of p.givens)

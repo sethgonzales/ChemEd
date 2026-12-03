@@ -5,11 +5,11 @@ export const PAGE_TIPS: Record<string, string[]> = {
   '/': [
     "Pick a simulation to get started. I'll meet you there with tips.",
     'Not sure where to start? States of Matter is a good warm-up.',
-    'Change the colours with the theme picker in the top-right corner.',
+    'Change the colors with the theme picker in the top-right corner.',
   ],
   '/periodic-table': [
     'Click any element to see its details, like atomic mass and electron configuration.',
-    'The colours show each element’s block: s, p, d or f.',
+    'The colors show each element’s block: s, p, d or f.',
     'Main-group elements in the same column have the same number of valence electrons, so they behave alike.',
   ],
   '/states-of-matter': [
@@ -24,7 +24,7 @@ export const PAGE_TIPS: Record<string, string[]> = {
     'Most atoms want 8 electrons around them. Hydrogen only wants 2.',
     'Press Check your work when you’re done, then hover over any flagged atom to see what’s wrong.',
     'Made a mistake? Ctrl+Z undoes it, and Ctrl+Y redoes it.',
-    'Switch to Quiz to practise real molecules and get them graded.',
+    'Switch to Quiz to practice real molecules and get them graded.',
   ],
   '/electron-configurations': [
     'Explore any element on the table, then switch to Build and draw its orbital diagram yourself.',
@@ -44,9 +44,9 @@ export const PAGE_TIPS: Record<string, string[]> = {
     'Try Your own equation to balance any reaction you type in.',
   ],
   '/titrations': [
-    'Add titrant a drop or a millilitre at a time, or hold Pour. Slow down near the colour change!',
+    'Add titrant a drop or a milliliter at a time, or hold Pour. Slow down near the color change!',
     'The equivalence point is where moles of titrant equal moles of analyte. The curve is steepest there.',
-    'Pick an indicator that changes colour inside the steep jump, or your endpoint will miss.',
+    'Pick an indicator that changes color inside the steep jump, or your endpoint will miss.',
     'Weak acids buffer: halfway to equivalence, pH = pKa. Turn on Mark equivalence points to see it.',
     'In Unknown: moles of titrant = M × L. At 1:1, divide by the flask’s 0.02500 L.',
     'Phosphoric acid gives up its protons one at a time. Look for two jumps.',

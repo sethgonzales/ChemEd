@@ -5,11 +5,11 @@ import { Painter } from '~/utils/pixel-painter';
 // like dew.
 
 const SIZE = 40; // art pixels square
-const CX = 20; // the web's centre
+const CX = 20; // the web's center
 const CY = 19;
 const SPOKES = 8;
 const SPOKE_LENGTH = 26; // art pixels, past the grid's edge
-const RINGS = [7, 13, 19]; // the web's rings, art pixels from the centre
+const RINGS = [7, 13, 19]; // the web's rings, art pixels from the center
 const TWIST = 0.2; // rad, so no spoke runs straight down the thread
 // lone pairs caught in the web: [between spoke k and k + 1, on ring r]
 const LONE_PAIRS = [

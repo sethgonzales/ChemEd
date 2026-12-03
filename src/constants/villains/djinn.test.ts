@@ -10,7 +10,7 @@ const widest = (rows: string[]) =>
   );
 
 describe('the Pressure Djinn', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     for (const [t, attack] of [
       [0, 0],
       [1.3, 0],
@@ -45,7 +45,7 @@ describe('the Pressure Djinn', () => {
     expect(widest(draw(0, 1))).toBeGreaterThan(widest(draw(0, 0)));
   });
 
-  it('hisses away as vapour, rising, when beaten', () => {
+  it('hisses away as vapor, rising, when beaten', () => {
     expect(DJINN.dust).toEqual({ key: 'D', dir: -1 });
     expect(palette.D).toBeDefined();
   });

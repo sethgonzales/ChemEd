@@ -68,13 +68,13 @@ const inRange = (pH: number) =>
   INDICATORS.filter((i) => i.low <= pH && pH <= i.high);
 const CLEAR = SINGLE.filter((a) => inRange(equivalencePh(a)).length === 1);
 
-/** Which indicator changes colour at the equivalence point? */
+/** Which indicator changes color at the equivalence point? */
 export function indicatorQuestion(rng: Rng): QuickQuestion {
   const a = pick(rng, CLEAR);
   const pH = equivalencePh(a);
   const right = inRange(pH)[0];
   return {
-    prompt: `Which indicator changes colour right at the equivalence point of ${titration(a)}?`,
+    prompt: `Which indicator changes color right at the equivalence point of ${titration(a)}?`,
     about: a.name,
     ...textChoices(
       rng,

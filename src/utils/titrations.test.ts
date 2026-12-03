@@ -109,14 +109,14 @@ describe('equivalenceVolumes', () => {
 describe('indicatorColor', () => {
   const rgba = (css: string) => css.match(/[\d.]+/g)!.map(Number);
 
-  it('shows the low colour below the range and the high colour above it', () => {
+  it('shows the low color below the range and the high color above it', () => {
     const mo = indicator('methyl-orange');
     expect(indicatorColor(mo, 2)).toBe(indicatorColor(mo, 3.1));
     expect(indicatorColor(mo, 6)).toBe(indicatorColor(mo, 4.4));
     expect(indicatorColor(mo, 2)).not.toBe(indicatorColor(mo, 6));
   });
 
-  it('keeps phenolphthalein colourless in acid and pink in base', () => {
+  it('keeps phenolphthalein colorless in acid and pink in base', () => {
     const php = indicator('phenolphthalein');
     expect(rgba(indicatorColor(php, 7))[3]).toBe(0);
     const [r, g, b, a] = rgba(indicatorColor(php, 11));
@@ -143,9 +143,9 @@ describe('checkAnswer', () => {
 });
 
 describe('indicatorColorName', () => {
-  it('names the colour the flask shows', () => {
+  it('names the color the flask shows', () => {
     const php = indicator('phenolphthalein');
-    expect(indicatorColorName(php, 7)).toBe('colourless');
+    expect(indicatorColorName(php, 7)).toBe('colorless');
     expect(indicatorColorName(php, 9)).toBe('pale pink');
     expect(indicatorColorName(php, 11)).toBe('pink');
     const btb = indicator('bromothymol-blue');
@@ -252,11 +252,11 @@ describe('swirl', () => {
   const hcl = analyte('hcl');
   const php = indicator('phenolphthalein');
 
-  it('shows nothing far from the colour change', () => {
+  it('shows nothing far from the color change', () => {
     expect(swirl(hcl, C, php, 10)).toBeNull();
   });
 
-  it('flashes the colour to come, stronger the closer it is', () => {
+  it('flashes the color to come, stronger the closer it is', () => {
     // phenolphthalein turns pink just past 25 mL
     const near = swirl(hcl, C, php, 24)!;
     const nearer = swirl(hcl, C, php, 24.9)!;
@@ -266,13 +266,13 @@ describe('swirl', () => {
     expect(nearer.strength).toBeLessThanOrEqual(1);
   });
 
-  it('stops once the colour has changed for good', () => {
+  it('stops once the color has changed for good', () => {
     expect(swirl(hcl, C, php, 30)).toBeNull();
   });
 
-  it('fades the colour away for a base, toward the acid colour', () => {
+  it('fades the color away for a base, toward the acid color', () => {
     const s = swirl(analyte('naoh'), C, php, 24.5)!;
-    expect(s.color).toBe(indicatorColor(php, 0)); // colourless
+    expect(s.color).toBe(indicatorColor(php, 0)); // colorless
   });
 
   it('flashes early when the indicator changes before equivalence', () => {

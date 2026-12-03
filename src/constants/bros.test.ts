@@ -13,7 +13,7 @@ describe('the bros', () => {
     for (const b of BROS) expect(b.en).toBe(ELECTRONEGATIVITY[b.symbol]);
   });
 
-  it('each have a name and a colour of their own', () => {
+  it('each have a name and a color of their own', () => {
     for (const b of BROS) expect(b.name).not.toBe('');
     const colors = BROS.map((b) => b.color);
     expect(new Set(colors).size).toBe(colors.length);

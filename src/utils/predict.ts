@@ -17,7 +17,7 @@ export interface Prediction {
   equation: string; // balanced, with states
   netIonic: string;
   spectators: string[];
-  ionic: { left: IonicTerm[]; right: IonicTerm[] }; // complete, before cancelling
+  ionic: { left: IonicTerm[]; right: IonicTerm[] }; // complete, before canceling
 }
 
 export type IonicTerm = { text: string; spectator: boolean };

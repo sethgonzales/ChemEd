@@ -35,7 +35,7 @@ const potentials = () => [
 
 /**
  * Most active first. A lower E° means the metal gives up electrons more
- * readily, so it is oxidised by the ions of any metal below it.
+ * readily, so it is oxidized by the ions of any metal below it.
  */
 export const activitySeries = () =>
   potentials()

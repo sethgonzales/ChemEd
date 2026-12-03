@@ -15,7 +15,7 @@ import { PIXEL } from '~/utils/pixel';
 import { useMedia } from '~/utils/use-media';
 
 const HEIGHT = 96; // px: big enough to read, small enough to stay out of the way
-const FLICKER_MS = 150; // between flame colours
+const FLICKER_MS = 150; // between flame colors
 
 interface Props {
   frame?: GuideFrame;
@@ -24,7 +24,7 @@ interface Props {
   cloak?: boolean; // hooded, with a lantern, for the Dungeon Quest
 }
 
-/** The lantern's flame colours, changing every so often unless motion is reduced */
+/** The lantern's flame colors, changing every so often unless motion is reduced */
 function useFlame(on: boolean) {
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
   const [step, setStep] = useState(0);

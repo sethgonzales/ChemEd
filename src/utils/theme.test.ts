@@ -23,7 +23,7 @@ const LEVELS = [
 describe('generateColorScale', () => {
   const scale = generateColorScale('#8186e4');
 
-  it('returns levels 50–900 with the base colour at 500', () => {
+  it('returns levels 50–900 with the base color at 500', () => {
     expect(Object.keys(scale)).toEqual(LEVELS);
     expect(scale['500']).toBe('#8186e4');
   });
@@ -36,12 +36,12 @@ describe('generateColorScale', () => {
   });
 
   // pure black and white can't get any darker or lighter, so they're exempt
-  const themeColours = Object.values(THEME).flatMap((t) => [
+  const themeColors = Object.values(THEME).flatMap((t) => [
     t.primary,
     t.secondary,
   ]);
   it.each(
-    [...new Set(themeColours)].filter(
+    [...new Set(themeColors)].filter(
       (c) => !['#000000', '#ffffff'].includes(c),
     ),
   )('gives %s ten distinct shades', (base) => {
@@ -66,7 +66,7 @@ describe('applyTheme', () => {
 });
 
 describe('themeVariables', () => {
-  it('lists every CSS variable a theme sets, scales and text colours included', () => {
+  it('lists every CSS variable a theme sets, scales and text colors included', () => {
     const vars = themeVariables('dungeon');
     expect(vars['--primary-500']).toBe(THEME.dungeon.primary);
     expect(vars['--secondary-500']).toBe(THEME.dungeon.secondary);

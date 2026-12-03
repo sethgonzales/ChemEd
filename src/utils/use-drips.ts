@@ -11,7 +11,7 @@ export type Flash = Swirl & { id: number; delay: number; duration: number }; // 
 
 /**
  * Drops falling from the burette, each cleared once it has landed, and the
- * colour flash (swirl) where the last of them lands, cleared once it fades.
+ * color flash (swirl) where the last of them lands, cleared once it fades.
  */
 export function useDrips() {
   const [drops, setDrops] = useState<Drop[]>([]);

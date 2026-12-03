@@ -37,7 +37,7 @@ const about = (e: IElementData) => `${e.name} (${e.symbol})`;
 export function locateQuestion(rng: Rng, level: number): QuickQuestion {
   const pool = periodicPool(level);
   const e = pick(rng, pool);
-  // neighbours in its group or period make the closest wrong answers
+  // neighbors in its group or period make the closest wrong answers
   const near = pool.filter(
     (o) => o !== e && (o.group === e.group || o.period === e.period),
   );

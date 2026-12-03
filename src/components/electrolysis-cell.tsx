@@ -13,7 +13,7 @@ const SUPPLY = { x: 116, y: 6, width: 88, height: 36 };
 const BEAKER = { x: 50, width: 220, top: 96, bottom: 214 };
 const LIQUID_TOP = 112;
 const ELECTRODE = { width: 12, top: 70, bottom: 200 };
-const X = { cathode: 110, anode: 210 }; // electrode centres
+const X = { cathode: 110, anode: 210 }; // electrode centers
 const TUBE = { halfWidth: 18, top: 100, bottom: 196 }; // inverted gas tubes
 export const TUBE_ML = 100; // a full tube
 const PLATE_SCALE = 0.5; // g of metal that fully thins or coats an electrode (drawing scale)
@@ -21,9 +21,9 @@ const COAT = 8; // the thickest coat, SVG units
 const THIN = 0.6; // the most of its width an anode loses
 const BUBBLES = 4; // rising from each gassing electrode
 
-// rough colours, for the drawing only
+// rough colors, for the drawing only
 const COPPER = '#c47a4a';
-const INERT = '#6b7280'; // a grey for the inert electrodes
+const INERT = '#6b7280'; // a gray for the inert electrodes
 const SODIUM = '#d1d5db';
 const CHLORINE = '#d9f99d'; // chlorine is pale yellow-green
 const MOLTEN = '#fb923c';
@@ -39,7 +39,7 @@ interface Props {
 }
 
 const tubeFill = (p: Product) =>
-  Math.min(1, ((p.litres ?? 0) * 1000) / TUBE_ML);
+  Math.min(1, ((p.liters ?? 0) * 1000) / TUBE_ML);
 
 /** A power supply driving a reaction in one beaker, with tubes catching any gas */
 export default function ElectrolysisCell({
@@ -57,7 +57,7 @@ export default function ElectrolysisCell({
   const describe = (side: Electrode) => {
     const p = products[side];
     if (ELECTROLYSIS[setup][side].gas)
-      return `${(p.litres! * 1000).toFixed(1)} mL of ${p.product} in the tube over the ${side}`;
+      return `${(p.liters! * 1000).toFixed(1)} mL of ${p.product} in the tube over the ${side}`;
     if (copper && side === 'anode')
       return `the copper anode has lost ${p.grams.toFixed(3)} g`;
     return `${p.grams.toFixed(3)} g of ${p.product} on the ${side}`;

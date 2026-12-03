@@ -38,7 +38,7 @@ const SKY_ROOM = 6; // art px more sky above that, for the controls and bubbles
 const MIDDLE = WIDTH / 2;
 const MAX_SCALE = PIXEL * 1.5; // CSS px per art px, at most
 // art px more beach to the right, when the Guide's words play on it (and as much
-// on the left, to keep the tug centred)
+// on the left, to keep the tug centerd)
 const WORDS_ROOM = 50;
 const BUBBLE_GAP = 2; // art px from the top of a bro's head (or crown) to their bubble's tail
 const CROWN_HEIGHT = 5; // art px the crown sits above the head
@@ -426,7 +426,7 @@ export default function TugScene({
         const tailAt = pct(HEIGHT - headY + BUBBLE_GAP, height);
         return (
           <Fragment key={side}>
-            {/* centred over the bro, but kept on the beach */}
+            {/* centerd over the bro, but kept on the beach */}
             <div
               role="note"
               aria-label={`${bro.name} says`}

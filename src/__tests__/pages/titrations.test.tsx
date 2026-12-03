@@ -39,7 +39,7 @@ describe('Titrations page: Lab', () => {
     expect(volume()).toHaveTextContent('0.00 mL');
   });
 
-  it('adds a drop or a millilitre at a time', async () => {
+  it('adds a drop or a milliliter at a time', async () => {
     render(<Titrations />);
     await userEvent.click(button('Add drop'));
     expect(volume()).toHaveTextContent('0.05 mL');
@@ -50,7 +50,7 @@ describe('Titrations page: Lab', () => {
   it('turns phenolphthalein pink past the equivalence point', async () => {
     render(<Titrations />);
     const flask = () => screen.getByRole('img', { name: /flask/i });
-    expect(flask()).toHaveAccessibleName(/colourless/);
+    expect(flask()).toHaveAccessibleName(/colorless/);
     for (let i = 0; i < 26; i++) await userEvent.click(button('Add 1 mL'));
     expect(flask()).toHaveAccessibleName(/pink/);
     expect(Number(ph().textContent!.match(/[\d.]+/)![0])).toBeGreaterThan(11);
@@ -141,14 +141,14 @@ describe('Titrations page: pH curve', () => {
     expect(curve()).toHaveAccessibleName(/pH 1.03 after 1.00 mL/);
   });
 
-  it('shades the indicator’s colour change on the curve', async () => {
+  it('shades the indicator’s color change on the curve', async () => {
     render(<Titrations />);
     expect(curve()).toHaveAccessibleName(
-      /phenolphthalein changes colour from pH 8.3 to 10/i,
+      /phenolphthalein changes color from pH 8.3 to 10/i,
     );
     await pick(/^Indicator:/, /Methyl orange/);
     expect(curve()).toHaveAccessibleName(
-      /methyl orange changes colour from pH 3.1 to 4.4/i,
+      /methyl orange changes color from pH 3.1 to 4.4/i,
     );
   });
 
@@ -313,7 +313,7 @@ describe('Titrations page: drips and pouring', () => {
     expect(drops()).toHaveLength(0);
   });
 
-  it('runs a burst of drops for a millilitre', () => {
+  it('runs a burst of drops for a milliliter', () => {
     render(<Titrations />);
     fireEvent.click(button('Add 1 mL'));
     expect(drops().length).toBeGreaterThan(1);
@@ -331,9 +331,9 @@ describe('Titrations page: drips and pouring', () => {
 });
 
 describe('Titrations page: the Guide', () => {
-  it('points out the endpoint at the first colour change', async () => {
+  it('points out the endpoint at the first color change', async () => {
     render(<Titrations />);
-    // at 25 mL the pH is 7.00, still colourless for phenolphthalein
+    // at 25 mL the pH is 7.00, still colorless for phenolphthalein
     for (let i = 0; i < 25; i++) fireEvent.click(button('Add 1 mL'));
     expect(mockSay).not.toHaveBeenCalled();
     fireEvent.click(button('Add 1 mL')); // 26 mL: pink
@@ -386,7 +386,7 @@ describe('Titrations page: the Guide', () => {
   });
 });
 
-describe('Titrations page: colour swirls', () => {
+describe('Titrations page: color swirls', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
   const wait = (ms: number) => act(() => jest.advanceTimersByTime(ms));

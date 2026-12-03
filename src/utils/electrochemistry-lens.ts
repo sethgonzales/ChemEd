@@ -54,7 +54,7 @@ export interface Lens {
   particles: LensParticle[];
   nextId: number;
   wait: number; // s until the next atom may react
-  oxidised: number;
+  oxidized: number;
   reduced: number;
   electronsReleased: number;
   electronsArrived: number;
@@ -91,7 +91,7 @@ export const metalEdge = (lens: Lens) =>
   Math.max(0, ...atoms(lens).map((a) => a.x + COLUMN / 2));
 const owed = (lens: Lens, wear: number) =>
   lens.spot === 'anode'
-    ? Math.round(wear * ANODE_LOSS) - lens.oxidised
+    ? Math.round(wear * ANODE_LOSS) - lens.oxidized
     : Math.round(wear * CATHODE_GAIN) - lens.reduced;
 
 function adder(lens: Lens): Add {
@@ -117,7 +117,7 @@ export function createLens(
     particles: [],
     nextId: 0,
     wait: 0,
-    oxidised: 0,
+    oxidized: 0,
     reduced: 0,
     electronsReleased: 0,
     electronsArrived: 0,
@@ -141,7 +141,7 @@ export function createLens(
       lens.particles = lens.particles.filter(
         (p) => p !== surfaceAtom(lens, random),
       );
-      lens.oxidised += 1;
+      lens.oxidized += 1;
       lens.electronsReleased += lens.charge;
     } else {
       add({ kind: 'atom', label: metal, ...freeSlot(lens, random)! });
@@ -193,7 +193,7 @@ export function stepLens(
   if (next.wait === 0 && owed(next, wear) > 0) {
     const reacted =
       lens.spot === 'anode'
-        ? oxidise(next, add, random)
+        ? oxidize(next, add, random)
         : reduce(next, add, random);
     if (reacted) next.wait = MIN_GAP;
   }
@@ -241,7 +241,7 @@ const lane = (y: number, i: number, n: number) =>
   clamp(y + (i - (n - 1) / 2) * ELECTRON_LANE, EDGE, 1 - EDGE);
 
 // M → Mⁿ⁺ + ne⁻: a surface atom leaves as an ion, its electrons stay in the metal
-function oxidise(lens: Lens, add: Add, random: () => number) {
+function oxidize(lens: Lens, add: Add, random: () => number) {
   const atom = surfaceAtom(lens, random);
   if (!atom) return false;
   lens.particles = lens.particles.filter((p) => p !== atom);
@@ -262,7 +262,7 @@ function oxidise(lens: Lens, add: Add, random: () => number) {
       to: { x: 0, y: lane(atom.y, i, lens.charge) },
       speed: ELECTRON_SPEED,
     });
-  lens.oxidised += 1;
+  lens.oxidized += 1;
   lens.electronsReleased += lens.charge;
   return true;
 }

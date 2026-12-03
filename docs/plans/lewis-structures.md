@@ -63,9 +63,9 @@ The data gets its own tests: every answer must pass `checkStructure`, use exactl
 - **SVG, not canvas,** so atoms, bonds and lone pairs are real, accessible, tappable elements
 - **Touch-first controls:** tap a bond to cycle single → double → triple → none; tap an atom to add a lone pair, long-press or use a button to remove one. No dragging needed.
 - **Electron budget bar:** "18 of 24 valence electrons placed"
-- **Live per-atom badges:** electron count (e.g. "8 ✓", "6 !") and formal charge, using icon + text, not colour alone
+- **Live per-atom badges:** electron count (e.g. "8 ✓", "6 !") and formal charge, using icon + text, not color alone
 - **Check button:** runs `checkStructure` and highlights problems
-- Reuse `Container`, `Slider`, `cn`, theme colours and the `ELEMENTS` data
+- Reuse `Container`, `Slider`, `cn`, theme colors and the `ELEMENTS` data
 
 ### Modes
 

@@ -81,7 +81,7 @@ function explain(cell: Cell, reading: CellReading, connected: boolean) {
     default: {
       const anode = cell[reading.anode!].electrode;
       const cathode = coupleFor(cell[reading.cathode!].electrode).ion;
-      return `${capital(metalName(anode))} is oxidised at the anode (−) and ${cathode} is reduced at the cathode (+).`;
+      return `${capital(metalName(anode))} is oxidized at the anode (−) and ${cathode} is reduced at the cathode (+).`;
     }
   }
 }

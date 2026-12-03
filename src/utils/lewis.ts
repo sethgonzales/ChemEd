@@ -364,7 +364,7 @@ export function checkStructure(s: LewisStructure, target: Target): Feedback[] {
   return feedback;
 }
 
-/** Adjacency: atom id → neighbour id → bond order */
+/** Adjacency: atom id → neighbor id → bond order */
 function adjacency(s: LewisStructure) {
   const adj = new Map<number, Map<number, number>>();
   for (const a of s.atoms) adj.set(a.id, new Map());
@@ -433,7 +433,7 @@ export const sameStructure = (a: LewisStructure, b: LewisStructure) =>
     (o) => o,
   );
 
-/** Same atoms bonded to the same neighbours, ignoring electrons. */
+/** Same atoms bonded to the same neighbors, ignoring electrons. */
 export const sameSkeleton = (a: LewisStructure, b: LewisStructure) =>
   isomorphic(
     a,

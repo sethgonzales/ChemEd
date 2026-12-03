@@ -39,15 +39,15 @@ describe('balloonOutfit', () => {
     expect(rows[16]).toContain('Z');
   });
 
-  it('has a colour for every letter it uses', () => {
-    const colours = { ...PALETTE, ...BALLOON_PALETTE };
+  it('has a color for every letter it uses', () => {
+    const colors = { ...PALETTE, ...BALLOON_PALETTE };
     const letters = new Set(balloonOutfit(plain).join('').replace(/\./g, ''));
-    for (const l of letters) expect(colours).toHaveProperty(l);
+    for (const l of letters) expect(colors).toHaveProperty(l);
   });
 });
 
 describe('riders', () => {
-  it('the student’s Guide rides by default, in its own frames and colours', () => {
+  it('the student’s Guide rides by default, in its own frames and colors', () => {
     const look = { ...DEFAULT_LOOK, skin: 'purple', coat: 'mint' };
     const rider = guideRider(look);
     expect(rider.name).toBe('Your Guide');

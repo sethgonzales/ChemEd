@@ -31,7 +31,7 @@ export const generateColorScale = (base: string): Record<string, string> => {
 export const DEFAULT_THEME: ThemeName = 'dungeon';
 export const THEME_STORAGE_KEY = 'chem.theme';
 
-/** Every CSS variable a theme sets on <html>: both colour scales, the text colours and whether the header drips */
+/** Every CSS variable a theme sets on <html>: both color scales, the text colors and whether the header drips */
 export function themeVariables(name: ThemeName): Record<string, string> {
   const { primary, secondary, primaryText, secondaryText } = THEME[name];
   const vars: Record<string, string> = {};
@@ -54,9 +54,9 @@ export function themeVariables(name: ThemeName): Record<string, string> {
 }
 
 /**
- * A script for <head> that sets the saved (or default) theme's colours before
+ * A script for <head> that sets the saved (or default) theme's colors before
  * the first paint, so a refresh doesn't flash white while React loads. The
- * colours are worked out here, at build time, so the script only copies them.
+ * colors are worked out here, at build time, so the script only copies them.
  */
 export function themeScript() {
   const all = Object.fromEntries(

@@ -13,26 +13,26 @@ Everything here is a creative choice (art, wording, rules), so nothing needs a s
 3. **Nothing in the way** (changed by Seth, 3 Dec 2026; it was a design screen that couldn't be skipped): a first-time student gets a Guide made at random and goes straight into the app. The Guide's introduction says it can be changed, and the header has a button that opens the design screen.
 4. **No name yet:** it's "Guide". But copy, data and code are written so a name can be added later, picked from a list or typed in.
 5. **Only a Guide the student made is kept** (Seth, 3 Dec 2026): until they change it on the design screen, every visit brings a new Guide at random, and nothing is stored. A wiped browser starts over the same way. No codes, no accounts.
-6. **No achievements:** they'd need more stored data than we want. Unlockable hats or coat colours could come back if logins ever do.
+6. **No achievements:** they'd need more stored data than we want. Unlockable hats or coat colors could come back if logins ever do.
 7. **The student's Guide replaces the first Guide entirely:** in the corner, in every game and in every line of copy. A code review checks that the first Guide's old name is nowhere left.
 8. **Minimal storage:** the browser keeps only the student's choices (a handful of short ids). The app holds all the art and assembles the Guide from them.
-9. **Eye colour and facial hair are choices too**, and hair and eye colours include a few fun ones. Every doc and code comment says "Guide" instead of the old name, not just the app.
+9. **Eye color and facial hair are choices too**, and hair and eye colors include a few fun ones. Every doc and code comment says "Guide" instead of the old name, not just the app.
 10. **Face shape is a choice:** the current face plus round and pointed.
 
 ## What the student chooses
 
 All parts are drawn on the first Guide's 20 × 30 grid with its palette letters, so every outfit that already exists still fits: the wet labs' goggles down, the quest's cloak and lantern, the referee's shirt and flag, the balloon's flight jacket.
 
-| Choice          | Options                                                     | Colour slots it fills                                                      |
+| Choice          | Options                                                     | Color slots it fills                                                      |
 | --------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Body type       | 3 builds                                                    | Outline `K`, legs `P`, shoes `F`                                           |
 | Face shape      | 3 (classic, round, pointed)                                 | Outline `K`, skin `S`                                                      |
 | Skin tone       | 8 human tones, plus purple, green and blue for fun          | `S`, `s` (shadow)                                                          |
-| Hair            | 11 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
-| Eye colour      | 6 natural, plus violet, red and gold for fun                | `E`                                                                        |
-| Facial hair     | None, stubble, mustache, goatee, full beard                 | `b`, in a shade of the hair colour (not `H`, which the quest's hood hides) |
-| Shirt colour    | 7 (pink added after review)                                 | `R`, `r` (the colours the first Guide's flannel used)                      |
-| Lab coat colour | 6                                                           | `C`, `c`                                                                   |
+| Hair            | 11 styles and bald, in 8 colors (6 natural, pink and blue) | `H`, `h`                                                                   |
+| Eye color      | 6 natural, plus violet, red and gold for fun                | `E`                                                                        |
+| Facial hair     | None, stubble, mustache, goatee, full beard                 | `b`, in a shade of the hair color (not `H`, which the quest's hood hides) |
+| Shirt color    | 7 (pink added after review)                                 | `R`, `r` (the colors the first Guide's flannel used)                      |
+| Lab coat color | 6                                                           | `C`, `c`                                                                   |
 | Goggles         | 3 kinds (classic, round, visor)                             | `G`, `g`, `L`; up on the head, down over the eyes in wet labs              |
 
 - The eyes' shape, the brows and the mouth are drawn the same for everyone, in one friendly style, so the blink and talk frames work on every combination.
@@ -110,7 +110,7 @@ One small key in the browser, `chem.guide`:
 
 Each step is test-first, and each art step is reviewed from screenshots before going further.
 
-1. **Art** (done, 3 Dec 2026). The 3 builds, the skin tones, 2 hair styles, the eye colours, 2 kinds of facial hair, shirt and coat colours and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
+1. **Art** (done, 3 Dec 2026). The 3 builds, the skin tones, 2 hair styles, the eye colors, 2 kinds of facial hair, shirt and coat colors and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
 2. **The Guide as data** (done, 3 Dec 2026): the parts, `composeGuide`, `loadGuide` / `saveGuide` and `useGuide()`.
 3. **The design screen** and the header button (done, 3 Dec 2026), then made non-blocking: a random Guide on the first visit, and an introduction that says it can be changed.
 4. **The student's Guide takes the first Guide's place in the art** (done, 3 Dec 2026): the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
@@ -122,4 +122,4 @@ After each step: the TODO and the ChemEd guide brought up to date, then commit a
 ## Later
 
 - **Names:** picked from a list or typed in. Typed names would need a filter, as students will type anything. The stored format and `guideName()` are ready for either.
-- Unlockable hats and coat colours, if achievements come back with logins.
+- Unlockable hats and coat colors, if achievements come back with logins.

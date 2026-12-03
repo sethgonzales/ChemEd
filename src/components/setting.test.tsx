@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import Setting from './setting';
 
 describe('Setting', () => {
-  it('is a labelled checkbox that reports changes', async () => {
+  it('is a labeled checkbox that reports changes', async () => {
     const onChange = jest.fn();
     render(
       <Setting checked={false} onChange={onChange}>

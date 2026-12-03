@@ -16,7 +16,7 @@ interface Props {
   label?: ReactNode; // the chosen option, or a faded placeholder
   children: ReactNode;
   className?: string;
-  style?: CSSProperties; // the button's, e.g. a colour to match what it picks
+  style?: CSSProperties; // the button's, e.g. a color to match what it picks
   closeOnClickAway?: boolean;
   ariaLabel?: string; // when the button's text alone doesn't say what it picks
   menuClassName?: string;

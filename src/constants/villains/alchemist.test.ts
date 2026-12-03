@@ -7,12 +7,12 @@ const count = (rows: string[], key: string) =>
   rows.join('').split(key).length - 1;
 const top = (rows: string[], key: string) =>
   rows.findIndex((r) => r.includes(key));
-const INDICATOR_COLOURS = new Set(
+const INDICATOR_COLORS = new Set(
   INDICATORS.flatMap((i) => i.colors.map((c) => c.slice(0, 7))),
 );
 
 describe('the Alchemist', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {
@@ -36,7 +36,7 @@ describe('the Alchemist', () => {
     expect(count(rows, 'Y') + count(rows, 'y')).toBeGreaterThan(4); // the staff’s tile
   });
 
-  it('carries a flask that turns through the indicators’ colours', () => {
+  it('carries a flask that turns through the indicators’ colors', () => {
     const seen = new Set<string>();
     for (let t = 0; t < 12; t += 0.25) {
       const rows = draw(t, 0);
@@ -44,7 +44,7 @@ describe('the Alchemist', () => {
         if (count(rows, key)) seen.add(palette[key]);
     }
     expect(seen.size).toBeGreaterThan(3);
-    for (const c of seen) expect(INDICATOR_COLOURS.has(c)).toBe(true);
+    for (const c of seen) expect(INDICATOR_COLORS.has(c)).toBe(true);
   });
 
   it('raises its flask and its eyes turn red when it attacks', () => {

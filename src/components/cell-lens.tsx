@@ -128,7 +128,7 @@ function Particle({ p }: { p: LensParticle }) {
   const r = RADIUS[p.kind];
   if (p.kind === 'electron')
     return <circle cx={x} cy={y} r={r} className="fill-secondary-500" />;
-  // matter in the accent colour; anions hollow so the two charges read apart
+  // matter in the accent color; anions hollow so the two charges read apart
   const filled = p.kind !== 'anion';
   return (
     <g>

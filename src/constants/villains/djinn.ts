@@ -14,7 +14,7 @@ const TAIL = 14; // puffs from the flask's neck up to its body
 export const DJINN = {
   name: 'The Pressure Djinn',
   size: SIZE,
-  dust: { key: 'D', dir: -1 }, // hisses away as vapour, rising
+  dust: { key: 'D', dir: -1 }, // hisses away as vapor, rising
   palette: {
     K: '#0b0a10', // outline
     G: '#c4b5fd', // the gas it's made of
@@ -26,7 +26,7 @@ export const DJINN = {
     f: '#7dd3fc', // the glass's edge and shine
     C: '#a16207', // the cork
     c: '#713f12', // the cork, shaded
-    D: '#ddd6fe', // vapour
+    D: '#ddd6fe', // vapor
   },
   /** t: seconds, for the swirl and breathing; attack: 0 to 1 */
   draw(t: number, attack: number): string[] {

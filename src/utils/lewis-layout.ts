@@ -1,6 +1,6 @@
 import type { LewisStructure, Skeleton } from './lewis';
 
-// Angles are in degrees, anticlockwise from the right; positions are in bond
+// Angles are in degrees, counterclockwise from the right; positions are in bond
 // lengths with y pointing down, as in SVG.
 
 export const toPoint = (angle: number) => {
@@ -16,19 +16,19 @@ const angleBetween = (a: number, b: number) => {
 /** Gives each skeleton atom a position: a tree spreading out from the most-bonded atom. */
 export function layoutSkeleton(skeleton: Skeleton): Skeleton {
   const { atoms, bonds } = skeleton;
-  const neighbours = atoms.map((_, i) =>
+  const neighbors = atoms.map((_, i) =>
     bonds.flatMap(([a, b]) => (a === i ? [b] : b === i ? [a] : [])),
   );
 
-  const root = neighbours.reduce(
-    (best, n, i) => (n.length > neighbours[best].length ? i : best),
+  const root = neighbors.reduce(
+    (best, n, i) => (n.length > neighbors[best].length ? i : best),
     0,
   );
   const placed = atoms.map(() => ({ x: 0, y: 0 }));
   const visited = new Set([root]);
 
-  // the root's neighbours go evenly round it, one pointing up when there are 3
-  const first = neighbours[root];
+  // the root's neighbors go evenly round it, one pointing up when there are 3
+  const first = neighbors[root];
   const start = first.length === 3 ? 90 : 0;
   const queue: { atom: number; angle: number }[] = [];
   first.forEach((n, i) => {
@@ -42,7 +42,7 @@ export function layoutSkeleton(skeleton: Skeleton): Skeleton {
   // further atoms fan out away from the atom they hang off
   while (queue.length) {
     const { atom, angle } = queue.shift()!;
-    const next = neighbours[atom].filter((n) => !visited.has(n));
+    const next = neighbors[atom].filter((n) => !visited.has(n));
     const spread = next.length > 1 ? 240 / next.length : 0;
     next.forEach((n, i) => {
       const a = angle + (i - (next.length - 1) / 2) * spread;
@@ -53,7 +53,7 @@ export function layoutSkeleton(skeleton: Skeleton): Skeleton {
     });
   }
 
-  // Object.is(-0, 0) is false in tests; normalise
+  // Object.is(-0, 0) is false in tests; normalize
   const tidy = (v: number) => (Math.abs(v) < 1e-12 ? 0 : v);
   return {
     atoms: atoms.map((atom, i) => ({
@@ -139,19 +139,19 @@ const tidyZero = (v: number) => (Math.abs(v) < 1e-12 ? 0 : v);
 
 /**
  * Where a dragged or dropped atom settles: one bond length from its only
- * neighbour at the nearest multiple of 30°, otherwise on a quarter-bond grid.
+ * neighbor at the nearest multiple of 30°, otherwise on a quarter-bond grid.
  */
 export function snapPosition(
   s: LewisStructure,
   id: number,
   point: { x: number; y: number },
 ): { x: number; y: number } {
-  const neighbours = s.bonds.flatMap((b) =>
+  const neighbors = s.bonds.flatMap((b) =>
     b.a === id ? [b.b] : b.b === id ? [b.a] : [],
   );
   const anchor =
-    neighbours.length === 1
-      ? s.atoms.find((a) => a.id === neighbours[0])
+    neighbors.length === 1
+      ? s.atoms.find((a) => a.id === neighbors[0])
       : undefined;
   if (anchor) {
     const angle =

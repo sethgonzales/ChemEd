@@ -9,7 +9,7 @@ const count = (rows: string[], key: string) =>
 const glowAt = (rows: string[]) => rows.join('').indexOf('Y');
 
 describe('the Element Sphinx', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {
@@ -18,7 +18,7 @@ describe('the Element Sphinx', () => {
     }
   });
 
-  it('wears a headdress of element tiles in the four block colours', () => {
+  it('wears a headdress of element tiles in the four block colors', () => {
     const rows = draw(0, 0);
     for (const [key, block] of [
       ['R', 's'],

@@ -34,7 +34,7 @@ const otherSprite = FRAMES.idle.map((row, y) => {
 
 describe('the quest outfit', () => {
   it.each(Object.entries(FRAMES))(
-    'keeps the %s frame the full size, in palette colours',
+    'keeps the %s frame the full size, in palette colors',
     (_, frame) => {
       const rows = questOutfit(frame);
       expect(rows).toHaveLength(SPRITE_HEIGHT);
@@ -69,7 +69,7 @@ describe('the quest outfit', () => {
     expect(count(rows, 'Q')).toBeGreaterThan(0); // the clasp
   });
 
-  it('holds a lantern in front of the body, a little right of centre', () => {
+  it('holds a lantern in front of the body, a little right of center', () => {
     const flame = where(questOutfit(FRAMES.idle), 'W');
     expect(flame.length).toBeGreaterThan(0);
     const xs = flame.map(([, x]) => x);

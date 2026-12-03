@@ -124,7 +124,7 @@ describe('elementColor', () => {
   const color = (symbol: string, mode: ColorMode) =>
     elementColor(at(symbol), mode);
 
-  it('colours by block or by metal/nonmetal', () => {
+  it('colors by block or by metal/nonmetal', () => {
     expect(color('Fe', 'block')).toBe(BLOCK_COLORS.d);
     expect(color('Fe', 'category')).toBe(CATEGORY_COLORS.metal);
     expect(color('Si', 'category')).toBe(CATEGORY_COLORS.metalloid);
@@ -139,7 +139,7 @@ describe('elementColor', () => {
     expect(color('C', 'electronegativity')).not.toBe(trendColor(0));
   });
 
-  it('greys out elements with no value', () => {
+  it('grays out elements with no value', () => {
     expect(color('Ne', 'electronegativity')).toBe(NO_DATA_COLOR);
     expect(color('Og', 'radius')).toBe(NO_DATA_COLOR);
     expect(color('Og', 'category')).toBe(NO_DATA_COLOR);

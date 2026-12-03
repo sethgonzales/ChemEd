@@ -7,7 +7,7 @@ export interface Bro {
   symbol: string;
   name: string;
   en: number; // Pauling electronegativity
-  color: string; // their body colour, so each bro is easy to tell apart
+  color: string; // their body color, so each bro is easy to tell apart
   metal: boolean;
 }
 

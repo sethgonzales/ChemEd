@@ -3,25 +3,25 @@ import { INDICATORS } from '~/constants/titrations';
 import { Painter } from '~/utils/pixel-painter';
 
 // The Alchemist, the final boss: it wears a piece of every chamber. An orbital
-// circles its hood, its hem is a row of element tiles in the block colours,
+// circles its hood, its hem is a row of element tiles in the block colors,
 // its staff is topped with the Sphinx's glowing tile, and its flask turns
-// through the indicators' colours (from the lab's cited indicator data).
+// through the indicators' colors (from the lab's cited indicator data).
 
 const SIZE = 40; // art pixels square
 const RING_DOTS = 80;
 const RING = { rx: 12, ry: 3.5, cy: 11 }; // art pixels, the orbital's ellipse
 const ELECTRON_SPEED = 2.5; // rad/s
-const COLOUR_RATE = 0.8; // flask colours a second
+const COLOR_RATE = 0.8; // flask colors a second
 const RAISE = 6; // art pixels the flask lifts as it attacks
 const FLASK = { x: 30, y: 24, r: 3.5 }; // art pixels
 
 const fract = (n: number) => n - Math.floor(n);
 
-// every colour the indicators take, once each, as one-letter palette keys
-const LIQUID_COLOURS = [
+// every color the indicators take, once each, as one-letter palette keys
+const LIQUID_COLORS = [
   ...new Set(INDICATORS.flatMap((i) => i.colors.map((c) => c.slice(0, 7)))),
 ];
-const LIQUIDS = LIQUID_COLOURS.map((_, i) => String.fromCharCode(97 + i)); // a, b, …
+const LIQUIDS = LIQUID_COLORS.map((_, i) => String.fromCharCode(97 + i)); // a, b, …
 
 export const ALCHEMIST = {
   name: 'The Alchemist',
@@ -47,7 +47,7 @@ export const ALCHEMIST = {
     '2': BLOCK_COLORS.p,
     '3': BLOCK_COLORS.d,
     '4': BLOCK_COLORS.f,
-    ...Object.fromEntries(LIQUIDS.map((k, i) => [k, LIQUID_COLOURS[i]])),
+    ...Object.fromEntries(LIQUIDS.map((k, i) => [k, LIQUID_COLORS[i]])),
     D: '#a855f7', // purple smoke
   } as Record<string, string>,
   /** t: seconds, for the orbital, glow and flask; attack: 0 to 1 */
@@ -100,14 +100,14 @@ export const ALCHEMIST = {
     p.ellipse(11.5, 23, 3, 2.5, 'H');
     p.set(9, 23, 'h');
 
-    // the flask, raised to attack, its colour turning
+    // the flask, raised to attack, its color turning
     const fy = FLASK.y - Math.round(attack * RAISE);
-    const liquid = LIQUIDS[Math.floor(t * COLOUR_RATE) % LIQUIDS.length];
+    const liquid = LIQUIDS[Math.floor(t * COLOR_RATE) % LIQUIDS.length];
     p.ellipse(27, fy, 3, 2.5, 'H');
     p.rect(FLASK.x, fy - 6, 2, 3, 'g');
     p.ellipse(FLASK.x + 1, fy, FLASK.r, FLASK.r, 'g');
     p.ellipse(FLASK.x + 1, fy + 1, FLASK.r - 1, FLASK.r - 1.5, liquid, false);
-    // vapour rising from its neck
+    // vapor rising from its neck
     for (let k = 0; k < 3; k++) {
       const f = fract(t * 0.9 + k / 3);
       p.set(

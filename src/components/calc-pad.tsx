@@ -112,7 +112,7 @@ export default function CalcPad({
           {problem}
         </p>
       )}
-      {/* in its surroundings' colour, so it reads on the sky too */}
+      {/* in its surroundings' color, so it reads on the sky too */}
       {hinted && <p className="font-sans text-sm">{hint}</p>}
       {working && <Working />}
     </form>

@@ -10,7 +10,7 @@ const electrons = (rows: string[]) =>
   );
 
 describe('the Orbital Lich', () => {
-  it('fills its grid, in its own colours', () => {
+  it('fills its grid, in its own colors', () => {
     const rows = draw(0, 0);
     expect(rows).toHaveLength(size);
     for (const row of rows) {

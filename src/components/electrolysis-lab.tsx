@@ -58,7 +58,7 @@ const MINIMUM_NOTE: Record<ElectrolysisSetup, string> = {
 };
 
 const sig = (x: number) => String(Number(x.toPrecision(3)));
-const gasFull = (p: Product) => (p.litres ?? 0) * 1000 >= TUBE_ML;
+const gasFull = (p: Product) => (p.liters ?? 0) * 1000 >= TUBE_ML;
 
 /** The Electrolytic tab: a power supply drives a reaction that wouldn't go on its own */
 export default function ElectrolysisLab() {
@@ -83,8 +83,8 @@ export default function ElectrolysisLab() {
     const perSecond = electrolysis(setup, current, 1);
     const fills = Math.min(
       ...[perSecond.cathode, perSecond.anode]
-        .filter((p) => p.litres)
-        .map((p) => TUBE_ML / 1000 / p.litres!),
+        .filter((p) => p.liters)
+        .map((p) => TUBE_ML / 1000 / p.liters!),
     );
     const timer = setInterval(() => {
       setTime((t) => {
@@ -129,8 +129,8 @@ export default function ElectrolysisLab() {
           : 'formed';
     const product = p.product === 'Cu²⁺' ? 'Cu' : p.product;
     const size =
-      p.litres !== undefined
-        ? `${(p.litres * 1000).toFixed(1)} mL (25 °C, 1 atm)`
+      p.liters !== undefined
+        ? `${(p.liters * 1000).toFixed(1)} mL (25 °C, 1 atm)`
         : `${p.grams.toFixed(4)} g`;
     return `${side === 'cathode' ? 'Cathode' : 'Anode'}: ${product} ${verb}, ${sig(p.moles)} mol, ${size}`;
   };

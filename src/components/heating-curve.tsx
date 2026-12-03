@@ -23,7 +23,7 @@ const label = (s: Substance, tempC: number) =>
   `then warms as a gas. The dot marks ${tempC} °C.`;
 
 /**
- * Where everything goes. Each label is centred on its plateau, sliding along
+ * Where everything goes. Each label is centerd on its plateau, sliding along
  * only when the plateau is too short for it, and keeps clear of the dot,
  * which sits mid-plateau at a phase change.
  */
@@ -73,7 +73,7 @@ export function chart(s: Substance, tempC: number) {
     line,
     dot: { x: x(dot.q), y: y(dot.t) },
     labels: [
-      // x is each label's centre, y its baseline
+      // x is each label's center, y its baseline
       { text: 's→l', x: meltX, y: meltY },
       { text: 'l→g', x: boilX, y: boilY },
     ],
@@ -109,7 +109,7 @@ export default function HeatingCurve({
     temperature ?? substance.meltC,
   );
   // each letter on its segment's middle, on a chip that cuts the line, so
-  // it can't stray onto a neighbour or an axis label
+  // it can't stray onto a neighbor or an axis label
   const letters = lettered
     ? line.slice(0, -1).map((a, i) => ({
         text: 'ABCDE'[i],

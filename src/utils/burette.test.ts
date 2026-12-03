@@ -1,7 +1,7 @@
 import { closeUpWindow, scaleMarks } from './burette';
 
 describe('scaleMarks', () => {
-  it('marks every 0.1 mL, longer at each 0.5 mL and labelled at each mL', () => {
+  it('marks every 0.1 mL, longer at each 0.5 mL and labeled at each mL', () => {
     const marks = scaleMarks(23.8, 24.6);
     expect(marks.map((m) => m.volume)).toEqual([
       23.8, 23.9, 24, 24.1, 24.2, 24.3, 24.4, 24.5, 24.6,
@@ -18,7 +18,7 @@ describe('scaleMarks', () => {
 });
 
 describe('closeUpWindow', () => {
-  it('centres on the reading', () => {
+  it('centers on the reading', () => {
     expect(closeUpWindow(24.37)).toEqual({ from: 23.37, to: 25.37 });
   });
 

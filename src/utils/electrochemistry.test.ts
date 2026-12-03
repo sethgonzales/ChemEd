@@ -278,7 +278,7 @@ describe('electrolysis (Faraday’s law)', () => {
     const { cathode, anode } = electrolysis('water', 2, 600);
     expect(cathode.product).toBe('H₂');
     expect(anode.product).toBe('O₂');
-    expect(cathode.litres! / anode.litres!).toBeCloseTo(2, 6);
+    expect(cathode.liters! / anode.liters!).toBeCloseTo(2, 6);
   });
 
   it('makes sodium metal and chlorine gas from molten salt', () => {

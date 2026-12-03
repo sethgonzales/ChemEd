@@ -79,10 +79,10 @@ export const titrantFor = (a: Analyte) => (a.kind === 'acid' ? 'NaOH' : 'HCl');
 export interface Indicator {
   id: string;
   name: string;
-  low: number; // pH where the colour starts to change
+  low: number; // pH where the color starts to change
   high: number; // pH where it has finished
   colors: string[]; // low → high, as #rrggbbaa; a middle stop where the blend isn't a straight mix
-  colorNames: string[]; // one per colour; a two-colour indicator is "pale" between
+  colorNames: string[]; // one per color; a two-color indicator is "pale" between
 }
 
 export const INDICATOR_SOURCE: SourceId = 'indicators';
@@ -110,6 +110,6 @@ export const INDICATORS: Indicator[] = [
     low: 8.3,
     high: 10.0,
     colors: ['#ec489900', '#ec4899e6'],
-    colorNames: ['colourless', 'pink'],
+    colorNames: ['colorless', 'pink'],
   },
 ];

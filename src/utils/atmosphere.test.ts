@@ -19,7 +19,7 @@ describe('airAt (the U.S. Standard Atmosphere, 1976)', () => {
     }
   });
 
-  it('cools by 6.5 K for every kilometre in the troposphere', () => {
+  it('cools by 6.5 K for every kilometer in the troposphere', () => {
     expect(airAt(0).temperature - airAt(1000).temperature).toBeCloseTo(6.5, 6);
   });
 

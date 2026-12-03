@@ -10,7 +10,7 @@ Everything works on phones (touch input, narrow screens) and by keyboard.
 
 | Simulation              | Status      | What students do                                                                                                     |
 | ----------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------- |
-| Periodic Table          | Built       | Pick any element to see its details; colours show each block. Works with arrow keys.                                 |
+| Periodic Table          | Built       | Pick any element to see its details; colors show each block. Works with arrow keys.                                 |
 | States of Matter        | Built       | Heat or cool a substance and watch its particles change phase, with a °C / K readout.                                |
 | Lewis Structures        | Built       | Draw structures (atoms, bonds, lone pairs, charges, resonance forms with curved arrows), check them, or take a quiz. |
 | Reaction Balancing      | Built       | Balance equations on a balance-beam scale: practice levels, or type your own equation.                               |
@@ -48,12 +48,12 @@ Next.js 15 (pages router), React 19, TypeScript, Tailwind 4 and Flowbite React. 
 - `src/components/` — shared UI (`Container`, `Stage`, `Tabs`, `Button`, `Dropdown`, `Setting`, the Guide) and simulation components.
 - `src/utils/` — simulation logic as pure, tested functions (physics, chemistry rules, Lewis checking, equation balancing).
 - `src/constants/` — element data, molecules, reactions, the Guide's tips and parts, and the pixel art.
-- `src/styles/` — themes (Dungeon by default, plus school colour themes).
+- `src/styles/` — themes (Dungeon by default, plus school color themes).
 - `docs/plans/` — the plan behind each feature, with its status and decisions.
 - `TODO.md` — what's done and what's next.
 
 Contributors: see [CLAUDE.md](CLAUDE.md) for the test-first workflow, design rules and coding guidelines.
 
-## Licence
+## License
 
 [MIT](LICENSE)

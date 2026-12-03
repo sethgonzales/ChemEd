@@ -1,7 +1,7 @@
 import { ART_HEIGHT, ART_WIDTH, DOOR_ART } from './door-art';
 
 // groups of touching pixels of a letter, e.g. the dots of a lone pair, as
-// each group's centre
+// each group's center
 function clusters(rows: string[], letter: string) {
   const seen = new Set<string>();
   const groups: { x: number; y: number }[] = [];
@@ -38,7 +38,7 @@ function clusters(rows: string[], letter: string) {
 
 describe('door art', () => {
   it.each(Object.entries(DOOR_ART))(
-    '%s fits its door, is rectangular, and only uses its own colours',
+    '%s fits its door, is rectangular, and only uses its own colors',
     (_, { rows, palette }) => {
       expect(rows.length).toBeLessThanOrEqual(ART_HEIGHT);
       for (const row of rows) {
@@ -84,10 +84,10 @@ describe('door art', () => {
 
 describe('electrons door', () => {
   it('draws its shells as round rings, not squares', () => {
-    const centre = { x: (ART_WIDTH - 1) / 2, y: (ART_HEIGHT - 1) / 2 };
+    const center = { x: (ART_WIDTH - 1) / 2, y: (ART_HEIGHT - 1) / 2 };
     const radii = DOOR_ART.electrons.rows.flatMap((row, y) =>
       [...row].flatMap((p, x) =>
-        p === 'R' ? [Math.hypot(x - centre.x, y - centre.y)] : [],
+        p === 'R' ? [Math.hypot(x - center.x, y - center.y)] : [],
       ),
     );
     // two rings, each a steady distance from the nucleus (electrons sit on
@@ -167,18 +167,18 @@ describe('balancing door', () => {
   const beam = rows
     .map((row, y) => ({ y, s: span(row, 'B') }))
     .find((r) => r.s)!;
-  const centre = (beam.s!.left + beam.s!.right) / 2;
+  const center = (beam.s!.left + beam.s!.right) / 2;
 
   it('draws a level beam, balanced on a pivot under its middle', () => {
     expect(beam.s!.count).toBe(beam.s!.right - beam.s!.left + 1); // unbroken
     const pivot = span(rows[beam.y + 1], 'T');
     expect(pivot).not.toBeNull();
-    expect((pivot!.left + pivot!.right) / 2).toBe(centre);
+    expect((pivot!.left + pivot!.right) / 2).toBe(center);
   });
 
   it('is a mirror image, with molecules in a pan at each end', () => {
     for (const row of rows) {
-      const shape = row.replace(/[^.]/g, '#'); // molecules may differ in colour
+      const shape = row.replace(/[^.]/g, '#'); // molecules may differ in color
       expect(shape).toBe([...shape].reverse().join(''));
     }
     expect(rows.join('')).toMatch(/[MN]/); // atoms in the pans
@@ -226,8 +226,8 @@ describe('tug door', () => {
   const { rows } = DOOR_ART.tug;
   const count = (letters: string) =>
     [...rows.join('')].filter((p) => letters.includes(p)).length;
-  const centre = () => {
-    // the dashed centre line's column
+  const center = () => {
+    // the dashed center line's column
     const xs = rows.flatMap((r) =>
       [...r].flatMap((p, x) => (p === 'd' ? [x] : [])),
     );
@@ -240,12 +240,12 @@ describe('tug door', () => {
     expect(clusters(rows, 'w')).toHaveLength(0); // no eyes
   });
 
-  it('pulls the pair of electrons past the dashed centre line toward the small atom', () => {
+  it('pulls the pair of electrons past the dashed center line toward the small atom', () => {
     const pair = clusters(rows, 'e');
     expect(pair).toHaveLength(2);
-    for (const e of pair) expect(e.x).toBeGreaterThan(centre());
+    for (const e of pair) expect(e.x).toBeGreaterThan(center());
     // dashed: a gap between dashes
-    const column = rows.map((r) => r[centre()]);
+    const column = rows.map((r) => r[center()]);
     expect(column.filter((p) => p === 'd').length).toBeGreaterThan(3);
     expect(column.join('')).toMatch(/d\.+d/);
   });

@@ -40,7 +40,7 @@ const CLOAK = [
   ...Array<string>(8).fill('KVVUVVVVVVVVVVVVUVVK'),
 ];
 
-const LANTERN_X = 9; // a little right of centre, still in front of the body
+const LANTERN_X = 9; // a little right of center, still in front of the body
 const LANTERN_Y = 19;
 const LANTERN = [
   '..KKKK..',

@@ -12,7 +12,7 @@ import {
   applyArrows,
   assessDrawing,
   assessResonance,
-  sameLabelled,
+  sameLabeled,
 } from './lewis-arrows';
 
 const molecule = (id: string) => MOLECULES.find((m) => m.id === id)!;
@@ -48,12 +48,12 @@ const ozoneArrows: CurvedArrow[] = [
   { from: { kind: 'bond', a: 0, b: 1 }, to: { kind: 'atom', id: 1 } },
 ];
 
-describe('sameLabelled', () => {
+describe('sameLabeled', () => {
   it('tells resonance forms apart even though they have the same shape', () => {
     const a = fromAnswer(ozone.skeleton, ozone.answers[0]);
     const b = fromAnswer(ozone.skeleton, ozone.answers[1]);
-    expect(sameLabelled(a, a)).toBe(true);
-    expect(sameLabelled(a, b)).toBe(false);
+    expect(sameLabeled(a, a)).toBe(true);
+    expect(sameLabeled(a, b)).toBe(false);
   });
 
   it('ignores positions, marks and arrows', () => {
@@ -63,7 +63,7 @@ describe('sameLabelled', () => {
       atoms: a.atoms.map((x) => ({ ...x, x: x.x + 3, marks: { charge: 1 } })),
       arrows: ozoneArrows,
     };
-    expect(sameLabelled(a, moved)).toBe(true);
+    expect(sameLabeled(a, moved)).toBe(true);
   });
 });
 
@@ -73,7 +73,7 @@ describe('applyArrows', () => {
     const { structure, problems } = applyArrows(from, ozoneArrows);
     expect(problems).toEqual([]);
     expect(
-      sameLabelled(structure, fromAnswer(ozone.skeleton, ozone.answers[1])),
+      sameLabeled(structure, fromAnswer(ozone.skeleton, ozone.answers[1])),
     ).toBe(true);
     expect(electronsUsed(structure)).toBe(electronsUsed(from));
   });
@@ -93,11 +93,11 @@ describe('applyArrows', () => {
     );
     expect(problems).toEqual([]);
     expect(
-      sameLabelled(structure, fromAnswer(nitrate.skeleton, nitrate.answers[1])),
+      sameLabeled(structure, fromAnswer(nitrate.skeleton, nitrate.answers[1])),
     ).toBe(true);
   });
 
-  it('shifts a bond order to a neighbouring bond', () => {
+  it('shifts a bond order to a neighboring bond', () => {
     const s = fromAnswer(ozone.skeleton, ozone.answers[0]);
     const { structure } = applyArrows(s, [
       { from: { kind: 'bond', a: 0, b: 1 }, to: { kind: 'bond', a: 0, b: 2 } },
@@ -148,7 +148,7 @@ describe('applyArrows', () => {
     for (const [structure, arrow, message] of cases) {
       const result = applyArrows(structure, [arrow]);
       expect(result.problems).toEqual([message]);
-      expect(sameLabelled(result.structure, structure)).toBe(true);
+      expect(sameLabeled(result.structure, structure)).toBe(true);
     }
   });
 });

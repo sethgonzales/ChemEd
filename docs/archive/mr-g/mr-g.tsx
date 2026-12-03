@@ -12,7 +12,7 @@ import { useMedia } from '~/utils/use-media';
 // px. Off the 4px grid on purpose: at 4px pixels he stood 120px tall and got
 // in the way, so he keeps his original size.
 const HEIGHT = 96;
-const FLICKER_MS = 150; // between flame colours
+const FLICKER_MS = 150; // between flame colors
 
 interface Props {
   frame?: Frame;
@@ -21,7 +21,7 @@ interface Props {
   cloak?: boolean; // hooded, with a lantern, for the Dungeon Quest
 }
 
-/** The lantern's flame colours, changing every so often unless motion is reduced */
+/** The lantern's flame colors, changing every so often unless motion is reduced */
 function useFlame(on: boolean) {
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
   const [step, setStep] = useState(0);

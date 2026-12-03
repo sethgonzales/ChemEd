@@ -70,8 +70,8 @@ How the Guide might brief each law (the bracketed values are the student's to re
 ## The world
 
 - **Side-on sky**, scrolling with the balloon: the ground, hills, mesas, towers and mountain ledges as platforms at different heights, with clouds and birds in layers.
-- **An altitude strip** down the side, marked in metres, so heights read like a ruler.
-- **Wind** carries the balloon sideways at a steady game speed. Wind speeds are game values, not real data, and are labelled as such.
+- **An altitude strip** down the side, marked in meters, so heights read like a ruler.
+- **Wind** carries the balloon sideways at a steady game speed. Wind speeds are game values, not real data, and are labeled as such.
 - **The rider is the player's sprite.** The student's own Guide rides in the basket, and gives the briefings and tips by radio, from a small portrait at the side of the scene.
 - **The flying outfit is a layer, not a redrawn sprite**: goggles up, a scarf and a flight jacket, applied to any sprite on the Guide's 20 × 30 grid, the way Dungeon Quest's hooded cape is. Only the top half of the rider shows above the basket, so the outfit only needs those rows.
 - **Music and sound**: a light, breezy theme (not the dungeon's), the heater's roar, the valve's hiss, the treasure sound on landing.
@@ -97,7 +97,7 @@ Each goes in `src/constants/sources.ts` and the page's Sources footer before it'
 - **The gas constant R**: CODATA 2022, via NIST.
 - **Molar masses**: He, H₂, N₂, O₂ and dry air (IUPAC standard atomic weights; the composition of dry air from the U.S. Standard Atmosphere).
 - **van der Waals constants for helium**: CRC Handbook.
-- **The balloon itself** (fabric size, burst pressure, the basket's and the Guide's mass): game values, labelled as such, kept in the range of real balloons.
+- **The balloon itself** (fabric size, burst pressure, the basket's and the Guide's mass): game values, labeled as such, kept in the range of real balloons.
 
 ## Phases (each test-first)
 
@@ -115,7 +115,7 @@ Each goes in `src/constants/sources.ts` and the page's Sources footer before it'
 6. **AP levels**: Dalton's law and real gases.
    - **Dalton's** (built): overnight, air seeped into the envelope and some helium out. A gas analyser reads the air's partial pressure inside; the Guide gives the bigger volume that floats the heavier mix; the student finds the helium to have: n(He) = PV₂/RT − p(air)·V₁/RT. Leaving the air out, or keeping the helium there is, both miss. Flown like Avogadro's.
    - **Graham's** (taken out, 20 Nov 2026): it was built as a long hop with helium leaking through pinholes, but it's more abstract than the core laws, so it's gone from the game and the chamber.
-   - **Real gases** (built): the balloon starts empty; the Guide fills a bank of 50 L cylinders at the depot to about 160–210 bar, then pumps it all in. It gives the volume to float; the bank's volume is on a Cylinder bank instrument. The student finds the moles with PV = nRT (thin in the balloon, ideal is fine), then the bank pressure with van der Waals, P = nRT/(V − nb) − an²/V², with helium's a = 0.0346 L²·bar/mol² and b = 0.0238 L/mol (CRC 53rd ed., via Wikipedia). The ideal answer under-fills by well over the 2% tolerance, so the balloon never leaves. The game takes van der Waals as the gas's true behaviour; real helium at 200 bar deviates from ideal by roughly half what van der Waals predicts, which is fine for teaching the equation but worth knowing.
+   - **Real gases** (built): the balloon starts empty; the Guide fills a bank of 50 L cylinders at the depot to about 160–210 bar, then pumps it all in. It gives the volume to float; the bank's volume is on a Cylinder bank instrument. The student finds the moles with PV = nRT (thin in the balloon, ideal is fine), then the bank pressure with van der Waals, P = nRT/(V − nb) − an²/V², with helium's a = 0.0346 L²·bar/mol² and b = 0.0238 L/mol (CRC 53rd ed., via Wikipedia). The ideal answer under-fills by well over the 2% tolerance, so the balloon never leaves. The game takes van der Waals as the gas's true behavior; real helium at 200 bar deviates from ideal by roughly half what van der Waals predicts, which is fine for teaching the equation but worth knowing.
 7. **Dungeon Quest** (built 20 Nov 2026): a gas laws question source (`src/utils/quest-gases.ts`) and chamber.
    - **Laws covered:** only the core ones from General Chemistry and AP: Boyle's, Charles's, Gay-Lussac's, Avogadro's, combined and ideal. No Graham's law, Dalton's law or real gases.
    - **Chamber:** "Gas Laws", id `gases`, 7th in the topic order (after Chemical Reactions, before Titrations). Its question source is keyed by `/balloon-riser` in `src/utils/quest-sources.ts`. Villain: **the Pressure Djinn**.
@@ -128,7 +128,7 @@ Each goes in `src/constants/sources.ts` and the page's Sources footer before it'
      2. **Which way it goes:** for example "T doubles at constant P: what happens to V?" (doubles, halves, ×4, no change).
      3. **Solve a law:** pick the value. The wrong choices are real slips: forgetting kelvin, flipping the ratio, R in the wrong units.
      - Levels: 1 = which law and which way; 2 = solve one law; 3 = combined and ideal with mixed units. General Chemistry asks levels 1–2, AP asks 2–3.
-   - **Facts:** R, the atmosphere and 0 °C already come from `src/constants/physical.ts` (CODATA, SI Brochure). The only new fact is 760 mmHg = 1 atm, which needs a citation. Every scenario number is generated and labelled as a game value.
+   - **Facts:** R, the atmosphere and 0 °C already come from `src/constants/physical.ts` (CODATA, SI Brochure). The only new fact is 760 mmHg = 1 atm, which needs a citation. Every scenario number is generated and labeled as a game value.
 
 ## Decisions (18 Nov 2026)
 

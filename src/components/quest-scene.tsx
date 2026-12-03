@@ -153,7 +153,7 @@ const STICK = [
 ];
 const IRON = { I: '#57534e', i: '#292524', H: '#92400e', h: '#5b2a0b' };
 
-// the art's pixels as rectangles, a run of one colour to each
+// the art's pixels as rectangles, a run of one color to each
 function pixels(rows: string[], palette: Record<string, string>, top = 0) {
   return rows.flatMap((row, y) =>
     [...row].flatMap((c, x) =>

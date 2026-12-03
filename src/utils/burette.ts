@@ -20,7 +20,7 @@ export function scaleMarks(from: number, to: number): ScaleMark[] {
   return marks;
 }
 
-/** The stretch of scale the close-up shows: centred on the reading where it can be */
+/** The stretch of scale the close-up shows: centerd on the reading where it can be */
 export function closeUpWindow(volume: number) {
   const from = Math.min(
     Math.max(0, volume - CLOSE_UP_SPAN / 2),

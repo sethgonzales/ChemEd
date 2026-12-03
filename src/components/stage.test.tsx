@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import Stage from './stage';
 
 describe('Stage', () => {
-  it('is a labelled region holding its content', () => {
+  it('is a labeled region holding its content', () => {
     render(<Stage label="Particles">content</Stage>);
     expect(screen.getByRole('region', { name: 'Particles' })).toHaveTextContent(
       'content',

@@ -1,6 +1,6 @@
 // Each chamber's scenery, in the mood of its boss: the wall's stone, what
 // grows on it, the torches' flame and light, and one decoration. The gate and
-// map keep the plain, mossy dungeon. Decorative colours only, no data.
+// map keep the plain, mossy dungeon. Decorative colors only, no data.
 
 export type Decor =
   | 'glyphs' // the Sphinx's painted band
@@ -94,7 +94,7 @@ export const BACKDROPS: Record<string, Backdrop> = {
     stones: ['#221e33', '#28233c', '#1d1a2c', '#2f2945'],
     mortar: '#09080e',
     edge: '#4c4470',
-    growth: ['#a78bfa', '#c4b5fd'], // condensed vapour
+    growth: ['#a78bfa', '#c4b5fd'], // condensed vapor
     flame: { core: '#f5f3ff', outer: '#a78bfa', glow: '167 139 250' },
     light: '200 185 255',
     decor: 'gauges',
