@@ -1,7 +1,7 @@
 // Tug of Bonds: two atoms tug on a shared pair of electrons, each pulling with
 // its electronegativity. Pure functions, so a tug can be stepped and tested.
 
-import { broBySymbol } from '~/constants/bros';
+import { BROS, broBySymbol } from '~/constants/bros';
 import { ELECTRONEGATIVITY } from '~/constants/electronegativity';
 import type { SourceId } from '~/constants/sources';
 
@@ -152,3 +152,7 @@ export const rightCalls = (a: string, b: string): BondType[] => [
  */
 export const cleanPair = (a: string, b: string) =>
   canTug(a, b) && !exception(a, b);
+
+/** Who `a` tugs against: `b` if that's a clean match, or else the first bro who is */
+export const partnerFor = (a: string, b: string) =>
+  cleanPair(a, b) ? b : BROS.find((bro) => cleanPair(a, bro.symbol))!.symbol;

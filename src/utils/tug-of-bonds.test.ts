@@ -8,6 +8,7 @@ import {
   exception,
   rightCalls,
   outcome,
+  partnerFor,
   tugScene,
   STEAL_AT,
 } from './tug-of-bonds';
@@ -57,6 +58,15 @@ describe('where the ΔEN guide falls short', () => {
     expect(bondType('Al', 'Cl')).toBe('polar');
     expect(exception('Al', 'Cl')).toBe('not ionic');
     expect(rightCalls('Al', 'Cl')).toEqual(['polar']);
+  });
+
+  it('finds every bro a clean partner, keeping the one they have if it’s clean', () => {
+    for (const b of BROS)
+      expect(cleanPair(b.symbol, partnerFor(b.symbol, b.symbol))).toBe(true);
+    expect(partnerFor('Na', 'Cl')).toBe('Cl'); // already clean: kept
+    const forCarbon = partnerFor('C', 'Na'); // sodium isn't: swapped
+    expect(forCarbon).not.toBe('Na');
+    expect(cleanPair('C', forCarbon)).toBe(true);
   });
 
   it('calls a pair clean when the rules agree: no borderline metal pairs, no two metals', () => {

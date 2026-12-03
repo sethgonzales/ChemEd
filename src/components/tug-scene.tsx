@@ -31,11 +31,12 @@ import type { tugScene } from '~/utils/tug-of-bonds';
 // The scene is drawn in art pixels and scaled to fit, so it's the same picture
 // on a phone as on a desktop and nobody walks out of it.
 const WIDTH = 150; // art px
-const HEIGHT = 66; // art px
+const HEIGHT = 72; // art px, from the top of the beach's sky to its bottom
+const SKY_ROOM = 6; // art px more sky above that, for the controls and bubbles
 const MIDDLE = WIDTH / 2;
 const MAX_SCALE = PIXEL * 1.5; // CSS px per art px, at most
-// art px more beach to the right, when Mr. G's words play on it: the scene
-// runs on sideways rather than growing taller
+// art px more beach to the right, when Mr. G's words play on it (and as much
+// on the left, to keep the tug centred)
 const WORDS_ROOM = 50;
 const BUBBLE_GAP = 2; // art px from the top of a bro's head (or crown) to their bubble's tail
 const CROWN_HEIGHT = 5; // art px the crown sits above the head
@@ -56,6 +57,27 @@ const SNAP_DROP = 6; // art px its pieces fall as they fade
 const MR_G_SCALE = 0.8;
 const STAND_TOP = ROPE_Y - 5;
 const STAND_HALF = 9;
+
+/**
+ * The view, art px: how wide, where its top is (above the beach's sky) and
+ * where the tug sits. With Mr. G's words beside it, the same stretch of beach
+ * goes on the left too, so the tug stays in the middle.
+ */
+export function sceneLayout(onSky: boolean) {
+  const room = onSky ? WORDS_ROOM : 0;
+  const top = -SKY_ROOM;
+  const headTop = STAND_TOP - MR_G_HEIGHT * MR_G_SCALE;
+  return {
+    width: WIDTH + 2 * room,
+    top,
+    height: HEIGHT - top,
+    offset: room,
+    tugAt: room + MIDDLE,
+    wordsFrom: room + WIDTH,
+    headroom: headTop - top, // above Mr. G's head
+    footroom: HEIGHT - GROUND, // below the bros' feet
+  };
+}
 
 const INK = '#1f2937'; // outlines, so labels and electrons read on sky or sand
 
@@ -251,7 +273,7 @@ export default function TugScene({
   quips = [],
 }: Props) {
   const onSky = words != null || controls != null;
-  const width = onSky ? WIDTH + WORDS_ROOM : WIDTH; // art px
+  const { width, top, height, offset, wordsFrom } = sceneLayout(onSky); // art px
   const maxWidth = width * MAX_SCALE;
   const lostIt = (side: 'left' | 'right') =>
     scene.letGo && (side === 'left' ? scene.pair > 0 : scene.pair < 0);
@@ -270,56 +292,59 @@ export default function TugScene({
   const electronsAt = pairAt + (winnerHand - pairAt) * scene.held;
   const svg = (
     <svg
-      viewBox={`0 0 ${width} ${HEIGHT}`}
+      viewBox={`0 ${top} ${width} ${height}`}
       shapeRendering="crispEdges"
       className="mx-auto block w-full"
       style={{ maxWidth }}
     >
-      <TugBeach width={width} height={HEIGHT} />
-      {/* the middle line, drawn in the sand, where an equal share sits */}
-      <line
-        x1={MIDDLE}
-        x2={MIDDLE}
-        y1={STAND_TOP + 2}
-        y2={HEIGHT}
-        strokeWidth={0.5}
-        strokeDasharray="1.5 1.5"
-        stroke="#8a6a3a"
-      />
-      <Referee frame={refereeFrame} flag={flag} />
-      <g role="img" aria-label={label}>
-        {/* the rope, behind the bros' fists, back to their back hands */}
-        <Rope pairAt={pairAt} gone={scene.ropeGone} />
-        <TuggingBro
-          bro={left}
-          side="left"
-          at={scene.left}
-          tilt={tiltOf('left')}
-          pose={poseOf('left')}
-          crowned={crowned[0]}
+      <TugBeach width={width} top={top} height={HEIGHT} />
+      {/* the tug, drawn on its own WIDTH-wide stretch, moved to the middle */}
+      <g transform={`translate(${offset} 0)`}>
+        {/* the middle line, drawn in the sand, where an equal share sits */}
+        <line
+          x1={MIDDLE}
+          x2={MIDDLE}
+          y1={STAND_TOP + 2}
+          y2={HEIGHT}
+          strokeWidth={0.5}
+          strokeDasharray="1.5 1.5"
+          stroke="#8a6a3a"
         />
-        <TuggingBro
-          bro={right}
-          side="right"
-          at={scene.right}
-          tilt={tiltOf('right')}
-          pose={poseOf('right')}
-          crowned={crowned[1]}
-        />
-        {/* the pair of electrons at the rope's middle, or once it's stolen,
-            carried into the winner's hands: wholly theirs */}
-        {[-3, 1].map((dx) => (
-          <rect
-            key={dx}
-            x={electronsAt + dx}
-            y={ROPE_Y - 1}
-            width={2}
-            height={2}
-            stroke={INK}
-            strokeWidth={0.4}
-            className="fill-secondary-500"
+        <Referee frame={refereeFrame} flag={flag} />
+        <g role="img" aria-label={label}>
+          {/* the rope, behind the bros' fists, back to their back hands */}
+          <Rope pairAt={pairAt} gone={scene.ropeGone} />
+          <TuggingBro
+            bro={left}
+            side="left"
+            at={scene.left}
+            tilt={tiltOf('left')}
+            pose={poseOf('left')}
+            crowned={crowned[0]}
           />
-        ))}
+          <TuggingBro
+            bro={right}
+            side="right"
+            at={scene.right}
+            tilt={tiltOf('right')}
+            pose={poseOf('right')}
+            crowned={crowned[1]}
+          />
+          {/* the pair of electrons at the rope's middle, or once it's stolen,
+            carried into the winner's hands: wholly theirs */}
+          {[-3, 1].map((dx) => (
+            <rect
+              key={dx}
+              x={electronsAt + dx}
+              y={ROPE_Y - 1}
+              width={2}
+              height={2}
+              stroke={INK}
+              strokeWidth={0.4}
+              className="fill-secondary-500"
+            />
+          ))}
+        </g>
       </g>
     </svg>
   );
@@ -351,10 +376,10 @@ export default function TugScene({
           tileX + sprite.tile.width / 2 - px,
           tileTop - (crowned[i] ? CROWN_HEIGHT : 0) - py,
         ];
-        const headX = px + dx * Math.cos(turn) - dy * Math.sin(turn);
+        const headX = offset + px + dx * Math.cos(turn) - dy * Math.sin(turn);
         const headY = py + dx * Math.sin(turn) + dy * Math.cos(turn);
         const pct = (v: number, of: number) => `${(v / of) * 100}%`;
-        const tailAt = pct(HEIGHT - headY + BUBBLE_GAP, HEIGHT);
+        const tailAt = pct(HEIGHT - headY + BUBBLE_GAP, height);
         return (
           <Fragment key={side}>
             {/* centred over the bro, but kept on the beach */}
@@ -365,7 +390,7 @@ export default function TugScene({
               style={{
                 width: `${BUBBLE_WIDTH}rem`,
                 bottom: `calc(${tailAt} + ${TAIL}px)`,
-                left: `clamp(0.5rem, calc(${pct(headX, width)} - ${BUBBLE_WIDTH / 2}rem), calc(${pct(WIDTH, width)} - ${BUBBLE_WIDTH + 0.5}rem))`,
+                left: `clamp(0.5rem, calc(${pct(headX, width)} - ${BUBBLE_WIDTH / 2}rem), calc(${pct(wordsFrom, width)} - ${BUBBLE_WIDTH + 0.5}rem))`,
               }}
             >
               {said.map((q) => (

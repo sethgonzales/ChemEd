@@ -1,6 +1,8 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { broBySymbol } from '~/constants/bros';
+import { sceneLayout } from '~/components/tug-scene';
+import { BROS, broBySymbol } from '~/constants/bros';
+import { cleanPair } from '~/utils/tug-of-bonds';
 import TugOfBonds, { TUG_MS } from '~/pages/tug-of-bonds';
 
 const music: (string | null)[] = [];
@@ -124,15 +126,30 @@ describe('Tug of Bonds page', () => {
       expect(right).not.toContain(borderline);
   });
 
-  it('filters the other way too: against carbon, no metals at all', async () => {
+  it('offers every bro on the left, whoever is on the right', async () => {
     const u = user();
     render(<TugOfBonds />);
     await choose(u, 'Left', 'Oxygen');
     await choose(u, 'Right', 'Carbon');
     const left = await offered(u, 'Left');
-    expect(left).toContain('Hydrogen (H)');
-    for (const metal of ['Sodium (Na)', 'Potassium (K)', 'Aluminum (Al)'])
-      expect(left).not.toContain(metal);
+    expect(left).toHaveLength(BROS.length);
+  });
+
+  it('swaps the right bro for a clean partner when the left one doesn’t match them', async () => {
+    const u = user();
+    render(<TugOfBonds />); // sodium against fluorine
+    await choose(u, 'Left', 'Potassium'); // still clean with fluorine: kept
+    expect(
+      screen.getByRole('button', { name: /^Right bro: Fluorine/ }),
+    ).toBeInTheDocument();
+    await choose(u, 'Left', 'Carbon');
+    await choose(u, 'Right', 'Hydrogen');
+    await choose(u, 'Left', 'Sodium'); // sodium and hydrogen aren't clean
+    const right = screen.getByRole('button', { name: /^Right bro/ });
+    expect(right).not.toHaveAccessibleName(/Hydrogen/);
+    const symbol = right.getAttribute('aria-label')!;
+    const bro = BROS.find((b) => symbol.endsWith(b.name))!;
+    expect(cleanPair('Na', bro.symbol)).toBe(true);
   });
 
   it('lists the bros by name and symbol only, without their values', async () => {
@@ -253,8 +270,10 @@ describe('Tug of Bonds, on a wide screen', () => {
       .getAttribute('viewBox')!
       .split(' ')
       .map(Number);
-    expect([x, y, height]).toEqual([0, 0, 66]);
-    expect(width).toBeGreaterThan(150 * 1.2);
+    // as tall as the narrow screen's scene, only wider
+    const narrow = sceneLayout(false);
+    expect([x, y, height]).toEqual([0, narrow.top, narrow.height]);
+    expect(width).toBeGreaterThan(narrow.width * 1.2);
   });
 
   it('puts the pickers, the calls and Go in one row at the top left, wrapping only when it must', () => {

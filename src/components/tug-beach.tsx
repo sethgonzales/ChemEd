@@ -26,7 +26,13 @@ const SPECKS = [
   [145, 58],
   [27, 56],
   [116, 57],
+  [12, 69],
+  [52, 67],
+  [80, 70],
+  [104, 68],
+  [139, 70],
 ];
+const TILE = 150; // art px the specks and glints repeat every, on a wider beach
 const GLINTS = [
   [12, 33, 4],
   [38, 36, 3],
@@ -155,22 +161,28 @@ function Umbrella({ x }: { x: number }) {
 
 export default function TugBeach({
   width,
+  top = 0,
   height,
 }: {
   width: number;
+  top?: number; // art px, above 0, the highest band of sky reaches up to
   height: number;
 }) {
   const band = HORIZON / SKY.length;
   const seaBand = (SHORE - HORIZON) / SEA.length;
+  const tiles = Array.from(
+    { length: Math.ceil(width / TILE) },
+    (_, i) => i * TILE,
+  );
   return (
     <g aria-hidden>
       {SKY.map((fill, i) => (
         <rect
           key={fill}
           x={0}
-          y={i * band}
+          y={i ? i * band : top}
           width={width}
-          height={band}
+          height={i ? band : band - top}
           fill={fill}
         />
       ))}
@@ -188,14 +200,32 @@ export default function TugBeach({
           fill={fill}
         />
       ))}
-      {GLINTS.map(([x, y, w]) => (
-        <rect key={x} x={x} y={y} width={w} height={1} fill="#cfe9f7" />
-      ))}
+      {tiles.flatMap((dx) =>
+        GLINTS.map(([x, y, w]) => (
+          <rect
+            key={dx + x}
+            x={dx + x}
+            y={y}
+            width={w}
+            height={1}
+            fill="#cfe9f7"
+          />
+        )),
+      )}
       <rect x={0} y={SHORE} width={width} height={height - SHORE} fill={SAND} />
       <rect x={0} y={SHORE} width={width} height={2} fill={WET_SAND} />
-      {SPECKS.map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={SPECK} />
-      ))}
+      {tiles.flatMap((dx) =>
+        SPECKS.map(([x, y]) => (
+          <rect
+            key={`${dx + x}-${y}`}
+            x={dx + x}
+            y={y}
+            width={1}
+            height={1}
+            fill={SPECK}
+          />
+        )),
+      )}
       <Palm x={4} />
       <Umbrella x={width - 12} />
     </g>

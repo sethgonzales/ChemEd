@@ -20,6 +20,7 @@ import {
   canTug,
   cleanPair,
   outcome,
+  partnerFor,
   rightCalls,
   tugScene,
   type BondType,
@@ -41,9 +42,12 @@ function BroPicker({
 }: {
   side: 'Left' | 'Right';
   bro: Bro;
-  against: Bro; // the other side's bro: only clean matches for them are offered
+  against?: Bro; // the other side's bro: only clean matches for them are offered
   onPick: (symbol: string) => void;
 }) {
+  const offered = against
+    ? BROS.filter((b) => cleanPair(b.symbol, against.symbol))
+    : BROS;
   return (
     <Dropdown
       label={`${bro.name} (${bro.symbol})`}
@@ -53,7 +57,7 @@ function BroPicker({
       className="text-black hover:brightness-90"
       inline
     >
-      {BROS.filter((b) => cleanPair(b.symbol, against.symbol)).map((b) => (
+      {offered.map((b) => (
         <DropdownItem
           key={b.symbol}
           selected={b === bro}
@@ -149,8 +153,12 @@ export default function TugOfBonds() {
     setPhase('ready');
     setCall(null);
   };
+  // any bro on the left; the right keeps up, swapped for a clean match if needed
   const pick = (side: 'left' | 'right') => (symbol: string) => {
-    (side === 'left' ? setLeft : setRight)(broBySymbol(symbol));
+    if (side === 'left') {
+      setLeft(broBySymbol(symbol));
+      setRight(broBySymbol(partnerFor(symbol, right.symbol)));
+    } else setRight(broBySymbol(symbol));
     reset();
   };
   const go = () => {
@@ -192,7 +200,7 @@ export default function TugOfBonds() {
     <div
       className={cn('flex flex-wrap items-center', onSky ? 'gap-3' : 'gap-2')}
     >
-      <BroPicker side="Left" bro={left} against={right} onPick={pick('left')} />
+      <BroPicker side="Left" bro={left} onPick={pick('left')} />
       <span className="font-pixel">vs</span>
       <BroPicker
         side="Right"
