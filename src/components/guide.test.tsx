@@ -15,6 +15,7 @@ const playThunk = jest.fn();
 jest.mock('~/utils/sounds', () => ({
   useTreasureSound: () => playTreasure,
   useThunk: () => playThunk,
+  useTick: () => () => {}, // the design screen's tabs
 }));
 
 function mockScreen({ desktop = true, reducedMotion = false } = {}) {
@@ -87,6 +88,7 @@ const closeBubble = () =>
 beforeEach(() => {
   jest.useFakeTimers();
   localStorage.clear();
+  saveGuide(DEFAULT_LOOK); // a Guide already designed, so the design screen stays shut
   playTreasure.mockClear();
   playThunk.mockClear();
   sessionStorage.clear();
@@ -320,6 +322,7 @@ describe('Mr. G guide', () => {
     unmount();
 
     localStorage.clear();
+    saveGuide(DEFAULT_LOOK);
     mockScreen({ desktop: false });
     renderGuide();
     expect(screen.getByTestId('visible')).toHaveTextContent('not showing');
@@ -403,5 +406,91 @@ describe('the student’s Guide', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pink coat' }));
     expect(screen.getByTestId('look')).toHaveTextContent('"coat":"pink"');
     expect(loadGuide()).toEqual({ ...DEFAULT_LOOK, coat: 'pink' });
+  });
+});
+
+describe('designing the Guide', () => {
+  const designer = () =>
+    screen.queryByRole('dialog', { name: 'Design your Guide' });
+
+  function App() {
+    const { openDesigner } = useGuide();
+    return (
+      <main data-testid="app">
+        <button onClick={openDesigner}>Change your Guide</button>
+      </main>
+    );
+  }
+
+  const renderApp = () =>
+    render(
+      <GuideProvider>
+        <App />
+      </GuideProvider>,
+    );
+
+  beforeEach(() => {
+    localStorage.clear();
+    delete document.documentElement.dataset.guide;
+  });
+
+  it('opens on a first visit, over an app that can’t be used behind it', () => {
+    renderApp();
+    expect(designer()).toBeInTheDocument();
+    expect(screen.getByTestId('app').closest('[inert]')).not.toBeNull();
+  });
+
+  it('lets the student into the app once their Guide is made, and saves it', () => {
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Let’s go!' }));
+    expect(designer()).not.toBeInTheDocument();
+    expect(screen.getByTestId('app').closest('[inert]')).toBeNull();
+    expect(loadGuide()).not.toBeNull();
+  });
+
+  it('starts with a Guide already made, at random, so Let’s go! works straight away', () => {
+    jest.spyOn(Math, 'random').mockReturnValue(0.99); // the last of everything
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Let’s go!' }));
+    expect(loadGuide()).toMatchObject({ skin: 'blue', hair: 'spiky' });
+    jest.restoreAllMocks();
+  });
+
+  it('stays shut for a student who already has a Guide', () => {
+    saveGuide(DEFAULT_LOOK);
+    renderApp();
+    expect(designer()).not.toBeInTheDocument();
+  });
+
+  it('opens from the app to change the Guide, and closes without saving', () => {
+    saveGuide(DEFAULT_LOOK);
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Change your Guide' }));
+    expect(designer()).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(designer()).not.toBeInTheDocument();
+    expect(loadGuide()).toEqual(DEFAULT_LOOK);
+  });
+
+  it('opens on the Guide the student has, to change', () => {
+    saveGuide({ ...DEFAULT_LOOK, coat: 'pink' });
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Change your Guide' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Let’s go!' }));
+    expect(loadGuide()).toEqual({ ...DEFAULT_LOOK, coat: 'pink' });
+  });
+
+  it('lifts the pre-paint cover once the Guide is made', () => {
+    document.documentElement.dataset.guide = 'new';
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Let’s go!' }));
+    expect(document.documentElement.dataset.guide).toBeUndefined();
+  });
+
+  it('lifts the pre-paint cover at once for a student who has a Guide', () => {
+    document.documentElement.dataset.guide = 'new';
+    saveGuide(DEFAULT_LOOK);
+    renderApp();
+    expect(document.documentElement.dataset.guide).toBeUndefined();
   });
 });

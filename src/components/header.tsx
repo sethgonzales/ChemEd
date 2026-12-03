@@ -6,6 +6,7 @@ import { cn } from '~/utils/cn';
 import { useCompactHeader } from '~/utils/compact-header';
 import { ThemeSelect } from '~/components/theme-select';
 import FontButton from '~/components/font-button';
+import GuideButton from '~/components/guide-button';
 import VolumeButton from '~/components/volume-button';
 import { useBloop } from '~/utils/sounds';
 
@@ -111,6 +112,7 @@ export default function Header({ page }: { page: string }) {
         </div>
         <FontButton />
         <VolumeButton />
+        <GuideButton />
       </div>
       <div
         aria-hidden="true"

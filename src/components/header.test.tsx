@@ -1,6 +1,9 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ThemeProvider } from '~/styles/theme-provider';
+import { GuideProvider } from '~/components/guide';
+import { DEFAULT_LOOK } from '~/utils/guide-look';
+import { saveGuide } from '~/utils/guide-storage';
 import Header from './header';
 
 const playBloop = jest.fn();
@@ -105,5 +108,38 @@ describe('Header', () => {
   it('shows a synthetic element’s mass number in brackets', () => {
     renderHeader();
     expect(screen.getByText('[268]')).toBeInTheDocument(); // dubnium
+  });
+});
+
+describe('the Guide’s button', () => {
+  beforeEach(() => localStorage.clear());
+
+  const renderWithGuide = () =>
+    render(
+      <ThemeProvider>
+        <GuideProvider>
+          <Header page="/" />
+        </GuideProvider>
+      </ThemeProvider>,
+    );
+
+  it('shows the student’s Guide and opens the design screen to change it', async () => {
+    saveGuide(DEFAULT_LOOK);
+    renderWithGuide();
+    const button = screen.getByRole('button', { name: 'Change your Guide' });
+    // the head is decorative: the button's name says what it does
+    expect(button.querySelector('svg rect')).not.toBeNull();
+    await userEvent.click(button);
+    expect(
+      screen.getByRole('dialog', { name: 'Design your Guide' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+  });
+
+  it('isn’t there before the student has a Guide', () => {
+    renderWithGuide();
+    expect(
+      screen.queryByRole('button', { name: 'Change your Guide', hidden: true }),
+    ).not.toBeInTheDocument();
   });
 });

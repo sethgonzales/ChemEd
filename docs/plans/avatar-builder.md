@@ -102,7 +102,7 @@ One small key in the browser, `chem.guide`:
 
 ## Tests
 
-- Page and component tests start with a saved Guide, set up once in Jest's setup, so they aren't blocked by the design screen. The design screen's own tests start with none.
+- Tests that render the `GuideProvider` save a Guide first, so they aren't blocked by the design screen. The design screen's own tests start with none.
 - `composeGuide(choices, frame)` is pure and is tested on its own.
 
 ## Steps
@@ -111,7 +111,7 @@ Each step is test-first, and each art step is reviewed from screenshots before g
 
 1. **Art** (done, 3 Dec 2026). The 3 builds, the skin tones, 2 hair styles, the eye colours, 2 kinds of facial hair, shirt and coat colours and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
 2. **The Guide as data** (done, 3 Dec 2026): the parts, `composeGuide`, `loadGuide` / `saveGuide` and `useGuide()`.
-3. **The design screen** and the header button, with the pre-paint check.
+3. **The design screen** and the header button, with the pre-paint check (done, 3 Dec 2026).
 4. **The Guide takes Mr. G's place in the art:** the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
 5. **The rename:** copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
 6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair).

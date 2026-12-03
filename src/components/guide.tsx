@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { IconX } from '@tabler/icons-react';
+import GuideDesigner from '~/components/guide-designer';
 import MrG from '~/components/mr-g';
 import { IN_GAME_PAGES, QUEST_PAGE, WET_LABS } from '~/constants/guide-tips';
 import { PALETTE, type Frame } from '~/constants/mr-g-sprite';
@@ -20,7 +21,7 @@ import {
   tipsFor,
   withGreeting,
 } from '~/utils/guide';
-import type { GuideLook } from '~/utils/guide-look';
+import { randomLook, type GuideLook } from '~/utils/guide-look';
 import { loadGuide, saveGuide } from '~/utils/guide-storage';
 import { useEscape } from '~/utils/use-escape';
 import { useMedia } from '~/utils/use-media';
@@ -38,7 +39,11 @@ type Guide = {
   visible: boolean; // on screen (desktop, not hidden), so pages can lean on him
   look: GuideLook | null; // the student's Guide; null until they design one
   setLook: (look: GuideLook) => void; // changes it everywhere and saves it
+  openDesigner: () => void; // the design screen, to change the Guide
 };
+
+// the pre-paint script's mark (guideScript): lifted once there's a Guide
+const uncover = () => delete document.documentElement.dataset.guide;
 
 // Without a provider (tests), asking Mr. G to speak does nothing
 const GuideContext = createContext<Guide>({
@@ -46,6 +51,7 @@ const GuideContext = createContext<Guide>({
   visible: false,
   look: null,
   setLook: () => {},
+  openDesigner: () => {},
 });
 
 /** Lets any page ask Mr. G to say something */
@@ -352,11 +358,34 @@ export function GuideProvider({
   useEffect(() => setHidden(readHidden()), []);
   // read after the first paint: the static export can't know it on the server
   const [look, setLookState] = useState<GuideLook | null>(null);
-  useEffect(() => setLookState(loadGuide()), []);
   const setLook = useCallback((next: GuideLook) => {
     setLookState(next);
     saveGuide(next);
   }, []);
+
+  // The design screen: 'first' can't be closed until a Guide is made;
+  // 'change' (from the header) can. It opens on the Guide in `draft`.
+  const [designing, setDesigning] = useState<'first' | 'change' | null>(null);
+  const [draft, setDraft] = useState<GuideLook | null>(null);
+  useEffect(() => {
+    const saved = loadGuide();
+    setLookState(saved);
+    if (saved) uncover();
+    else {
+      // a Guide made at random, so Let's go! works straight away
+      setDraft(randomLook());
+      setDesigning('first');
+    }
+  }, []);
+  const openDesigner = useCallback(() => {
+    setDraft(look ?? randomLook());
+    setDesigning('change');
+  }, [look]);
+  const finishDesign = (made: GuideLook) => {
+    setLook(made);
+    setDesigning(null);
+    uncover();
+  };
   const hide = (value: boolean) => {
     setHidden(value);
     try {
@@ -391,18 +420,37 @@ export function GuideProvider({
 
   return (
     <GuideContext.Provider
-      value={{ say, visible: desktop && !hidden && !inGame, look, setLook }}
+      value={{
+        say,
+        visible: desktop && !hidden && !inGame,
+        look,
+        setLook,
+        openDesigner,
+      }}
     >
-      {children}
-      {!inGame && (
-        <Corner
-          page={page}
-          message={message}
-          say={say}
-          close={close}
-          desktop={desktop}
-          hidden={hidden}
-          hide={hide}
+      {/* the app, out of reach while the design screen is open; covered by
+          globals.css until a first-time student has made their Guide */}
+      <div data-app inert={designing !== null}>
+        {children}
+        {!inGame && designing !== 'first' && (
+          <Corner
+            page={page}
+            message={message}
+            say={say}
+            close={close}
+            desktop={desktop}
+            hidden={hidden}
+            hide={hide}
+          />
+        )}
+      </div>
+      {designing && draft && (
+        <GuideDesigner
+          initial={draft}
+          onDone={finishDesign}
+          onCancel={
+            designing === 'change' ? () => setDesigning(null) : undefined
+          }
         />
       )}
     </GuideContext.Provider>
