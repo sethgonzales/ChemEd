@@ -23,6 +23,10 @@ Follow red → green → refactor. No implementation code is written before a fa
 3. **Refactor** — Clean up while keeping the suite green. Re-run tests after every refactor.
 4. Before calling work done, run `npm test`, `npm run lint` and `npx tsc --noEmit`, and report the results honestly.
 
+## The ChemEd guide
+
+The guide (`docs/guide/`, a PDF) covers every feature of ChemEd: every page and game, all their controls, an answer key for every question, and all the text in the app. **Before every commit, push or deploy, review the guide against the change and bring it up to date**, so it never falls behind the app. Say in your reply what you changed in it, or that it needed nothing.
+
 Bug fixes start with a test that reproduces the bug.
 
 ### What to test and where
@@ -71,7 +75,7 @@ Reuse `Container`, `Tabs`, `Stage`, `Button`, `Dropdown`/`DropdownItem` and `Set
 
 Games (Dungeon Quest, the gas law balloon game) are a different format from the simulations:
 
-- They're listed in `GAMES` (`src/constants/index.ts`), not `SIMULATIONS`, and shown first on the home page as short, wide doors, half a row each. An unbuilt one gets a sealed door.
+- They're listed in `GAMES` (`src/constants/index.ts`), not `SIMULATIONS`, and shown first on the home page as short, wide doors, two to a row (three on wide screens). An unbuilt one gets a sealed door.
 - Their `Container` takes `game`, so its header lines follow the stylized-text setting like the rest of the game.
 - They play inside a full scene of their own (e.g. `QuestScene`), with music and sound, rather than the plain Stage layout above.
 
