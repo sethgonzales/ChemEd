@@ -1,8 +1,8 @@
 # The Guide: a character each student designs
 
-Status: **plan, revised after Seth's review** (3 Dec 2026)
+Status: **built** (3 Dec 2026): steps 1–5 done
 
-Mr. G is replaced, everywhere, by a Guide each student designs the first time they open ChemEd. The Guide does everything Mr. G did: tips in the corner, refereeing Tug of Bonds, riding Balloon Riser's basket, leading the Dungeon Quest in a cloak. It's called **Guide** for now. Names come later, so everything is built for a name the student picks.
+The first Guide, a fixed pixel-art likeness of Seth, is replaced everywhere by a Guide each student designs. It does everything the first Guide did: tips in the corner, refereeing Tug of Bonds, riding Balloon Riser's basket, leading the Dungeon Quest in a cloak. It's called **Guide** for now. Names come later, so everything is built for a name the student picks.
 
 Everything here is a creative choice (art, wording, rules), so nothing needs a source. Open questions are marked **REVIEW**.
 
@@ -14,14 +14,14 @@ Everything here is a creative choice (art, wording, rules), so nothing needs a s
 4. **No name yet:** it's "Guide". But copy, data and code are written so a name can be added later, picked from a list or typed in.
 5. **A wiped browser starts over:** with a new Guide at random. No codes, no accounts.
 6. **No achievements:** they'd need more stored data than we want. Unlockable hats or coat colours could come back if logins ever do.
-7. **The Guide replaces Mr. G entirely:** in the corner, in every game and in every line of copy. A code review checks that no "Mr. G" is left.
+7. **The student's Guide replaces the first Guide entirely:** in the corner, in every game and in every line of copy. A code review checks that the first Guide's old name is nowhere left.
 8. **Minimal storage:** the browser keeps only the student's choices (a handful of short ids). The app holds all the art and assembles the Guide from them.
-9. **Eye colour and facial hair are choices too**, and hair and eye colours include a few fun ones. Every doc and code comment says "Guide" instead of Mr. G, not just the app.
+9. **Eye colour and facial hair are choices too**, and hair and eye colours include a few fun ones. Every doc and code comment says "Guide" instead of the old name, not just the app.
 10. **Face shape is a choice:** the current face plus round and pointed.
 
 ## What the student chooses
 
-All parts are drawn on Mr. G's 20 × 30 grid with his palette letters, so every outfit that already exists still fits: the wet labs' goggles down, the quest's cloak and lantern, the referee's shirt and flag, the balloon's flight jacket.
+All parts are drawn on the first Guide's 20 × 30 grid with its palette letters, so every outfit that already exists still fits: the wet labs' goggles down, the quest's cloak and lantern, the referee's shirt and flag, the balloon's flight jacket.
 
 | Choice          | Options                                                    | Colour slots it fills                                                      |
 | --------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
@@ -31,7 +31,7 @@ All parts are drawn on Mr. G's 20 × 30 grid with his palette letters, so every 
 | Hair            | 9 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
 | Eye colour      | 6 natural, plus violet, red and gold for fun               | `E`                                                                        |
 | Facial hair     | None, stubble, mustache, goatee, full beard                | `b`, in a shade of the hair colour (not `H`, which the quest's hood hides) |
-| Shirt colour    | 7 (pink added after review)                                | `R`, `r` (the colours Mr. G's flannel uses)                                |
+| Shirt colour    | 7 (pink added after review)                                | `R`, `r` (the colours the first Guide's flannel used)                                |
 | Lab coat colour | 6                                                          | `C`, `c`                                                                   |
 | Goggles         | 3 kinds (classic, round, visor)                            | `G`, `g`, `L`; up on the head, down over the eyes in wet labs              |
 
@@ -77,28 +77,28 @@ One small key in the browser, `chem.guide`:
   - One row of `Button`s: Randomize, and Let's go! as the main action.
 - Works on a phone: the Guide on top and the choices scrolling below, all inside the screen.
 
-## Mr. G → Guide
+## From the first Guide to the student's
 
 **In code:**
 
-- `src/constants/mr-g-sprite.ts` (Mr. G's likeness) is replaced by the parts in `src/constants/guide-parts/` and deleted.
-- `mr-g.tsx` becomes `guide-sprite.tsx`, `MR_G` goes, and `Rider` takes the student's Guide.
+- The first Guide's sprite file (Seth's likeness) is replaced by the parts in `src/constants/guide-parts.ts` and deleted.
+- Its component becomes `guide-sprite.tsx` and `your-guide.tsx`, its rider constant goes, and `Rider` takes the student's Guide (`guideRider`).
 - A `useGuide()` context (in `GuideProvider`, which already exists for the tips) gives every component the Guide's look and name.
 
 **In copy:**
 
-- Every "Mr. G" in the app becomes the Guide's name, through one helper (`guideName()`, "Guide" for now). Changing it later is one edit, or reading the name from storage.
+- Every mention of the old name in the app becomes the Guide's name, through one helper (`guideName()`, "Guide" for now). Changing it later is one edit, or reading the name from storage.
 - Lines are written to work with any name: "Guide raises the flag for Fluorine", not "Guide raises his flag".
 - **No pronouns for the Guide**, since it can look like anyone. Today's copy uses "his" (the referee's flag, the goggles), and all of it gets reworded.
-- Lines in the Guide's own voice ("Hi, I'm Mr. G!") become "Hi, I'm your Guide!"
+- Lines in the Guide's own voice (introducing itself by the old name) become "Hi, I'm your Guide!"
 
-**Accessible names:** for example, "Mr. G, in a hooded cloak, carrying a lantern" becomes "Your Guide, in a hooded cloak, carrying a lantern".
+**Accessible names:** for example, the cloaked sprite is now "Your Guide, in a hooded cloak, carrying a lantern".
 
-**The code review:** at the end, a search of `src/`, `docs/`, `CLAUDE.md`, `TODO.md` and `README` for "Mr. G", "Mr G", "MrG", "MR_G" and "mr-g" must come back empty.
+**The code review:** at the end, a search of `src/`, `docs/`, `CLAUDE.md`, `TODO.md` and `README` for the old name in every spelling (with or without the dot or space, and its constant and file names) must come back empty. Done 3 Dec 2026.
 
-**Docs and comments too** (Seth, 3 Dec 2026): code comments, `docs/plans/`, `CLAUDE.md`, `TODO.md` and the README all say "the Guide" instead of Mr. G, and the search covers them all. Mr. G's own plan (`mr-g-guide.md`) is renamed `guide.md`.
+**Docs and comments too** (Seth, 3 Dec 2026): code comments, `docs/plans/`, `CLAUDE.md`, `TODO.md` and the README all say "the Guide" instead of the old name, and the search covers them all. The first Guide's own plan is renamed [`guide.md`](guide.md).
 
-**Door art:** Balloon Riser's and Tug of Bonds' doors don't draw Mr. G. If any door art does, it gets redrawn without him, because a door's static art can't show each student's Guide.
+**Door art:** Balloon Riser's and Tug of Bonds' doors don't draw the first Guide. If any door art does, it gets redrawn without it, because a door's static art can't show each student's Guide.
 
 ## Tests
 
@@ -112,11 +112,11 @@ Each step is test-first, and each art step is reviewed from screenshots before g
 1. **Art** (done, 3 Dec 2026). The 3 builds, the skin tones, 2 hair styles, the eye colours, 2 kinds of facial hair, shirt and coat colours and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
 2. **The Guide as data** (done, 3 Dec 2026): the parts, `composeGuide`, `loadGuide` / `saveGuide` and `useGuide()`.
 3. **The design screen** and the header button (done, 3 Dec 2026), then made non-blocking: a random Guide on the first visit, and an introduction that says it can be changed.
-4. **The Guide takes Mr. G's place in the art:** the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
-5. **The rename:** copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
+4. **The student's Guide takes the first Guide's place in the art** (done, 3 Dec 2026): the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
+5. **The rename** (done, 3 Dec 2026): copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
 6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair), and a medium style added after review (Seth, 3 Dec 2026).
 
-After each step: the TODO and the ChemEd guide brought up to date, then commit and deploy. Steps 4 and 5 should ship together, so the live site never shows a Guide in the art while the copy still says Mr. G.
+After each step: the TODO and the ChemEd guide brought up to date, then commit and deploy. Steps 4 and 5 should ship together, so the live site never shows a Guide in the art while the copy still uses the old name.
 
 ## Later
 

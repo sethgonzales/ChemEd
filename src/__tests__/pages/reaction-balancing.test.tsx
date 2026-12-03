@@ -3,7 +3,7 @@ import { CHEER_DELAY_MS, HINT_PAUSE_MS, NUDGE_AFTER_MS } from '~/utils/guide';
 import userEvent from '@testing-library/user-event';
 import ReactionBalancing from '~/pages/reaction-balancing';
 
-// record what the page asks Mr. G to say
+// record what the page asks the Guide to say
 const mockSay = jest.fn();
 jest.mock('~/components/guide', () => ({
   useGuide: () => ({ say: mockSay }),
@@ -208,7 +208,7 @@ describe('Reaction Balancing page: your own equation', () => {
   });
 });
 
-describe('Reaction Balancing page: Mr. G', () => {
+describe('Reaction Balancing page: the Guide', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     mockSay.mockClear();

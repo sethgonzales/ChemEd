@@ -1,6 +1,6 @@
 # Tug of Bonds — plan
 
-Status: **phase 1 built** (1 Dec 2026): the two-bro tug, with Mr. G refereeing, the home door, its music and the Dungeon Quest question source. Part 2 (molecules) is still to plan in detail.
+Status: **phase 1 built** (1 Dec 2026): the two-bro tug, with the Guide refereeing, the home door, its music and the Dungeon Quest question source. Part 2 (molecules) is still to plan in detail.
 
 A game where two pixel-art elements, each with a personality, play tug of war over a bond. The middle of the rope is the shared pair of electrons. Each element's arms are as big as its electronegativity, so where the pair ends up after **Go** shows the bond type: a draw is nonpolar covalent, a lean is polar covalent, and a steal is ionic. A second part takes the same idea to whole molecules, where several ropes pull on one central atom and the molecule's shape decides whether the pulls cancel.
 
@@ -30,7 +30,7 @@ A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bon
 | F | 3.98 | 6, the only one |
 
 - Arm width is worked out from EN (`armWidth`), so a new element gets the right arms automatically.
-- **Mr. G is the referee**, in a black and white striped shirt (`src/constants/referee-outfit.ts`), up on a lifeguard's chair on the middle line, like his part in Balloon Riser. He makes the calls; his corner tips stay off this page (`IN_GAME_PAGES`).
+- **The Guide is the referee**, in a black and white striped shirt (`src/constants/referee-outfit.ts`), up on a lifeguard's chair on the middle line, like its part in Balloon Riser. It makes the calls; its corner tips stay off this page (`IN_GAME_PAGES`).
 - Each bro gets lines of their own (see Dialogue). Personalities per bro are still to write.
 
 ## A round
@@ -38,7 +38,7 @@ A fixed roster (`BROS` in `src/constants/bros.ts`) of elements used to teach bon
 1. **Pick two bros.** They line up on either side of the rope, the pair of electrons in the middle.
 2. **Call it.** Before Go, the student calls the bond: nonpolar, polar or ionic. This is the learning loop; the animation is the reveal. (Calling which way the pair moves could come later.)
 3. **Go.** A back and forth struggle, then the rope settles.
-4. **Verdict.** Mr. G gives ΔEN, the bond type, which way the pair went and whether the call was right. The winner wears a crown; a draw is a draw. Then the bros have their say: on wide screens in speech bubbles by them, Mr. G's verdict in a column at the bottom right; on phones, under the scene.
+4. **Verdict.** The Guide gives ΔEN, the bond type, which way the pair went and whether the call was right. The winner wears a crown; a draw is a draw. Then the bros have their say: on wide screens in speech bubbles by them, the Guide's verdict in a column at the bottom right; on phones, under the scene.
 
 ## Where the rope ends up
 
@@ -46,15 +46,15 @@ All from ΔEN, the difference in Pauling electronegativity, as pure functions in
 
 - **Cutoffs**: OpenStax Chemistry 2e, Figure 7.8 (`openstaxBonds`): below 0.4 nonpolar covalent, 0.4 to 1.8 polar covalent, above 1.8 ionic. OpenStax calls the table "just a general guide, however, with many exceptions". The other figures seen (0.5 and 2.0 on Wikipedia's Chemical polarity page) have no citation there, so they weren't used.
 - **Covalent**: the pair leans toward the stronger puller, more for a bigger ΔEN. The lean is a drawing choice, not a measured quantity: the nonpolar range is squeezed into a hair's lean so a bond the convention calls nonpolar reads as a draw, while the order of leans still follows ΔEN.
-- **Ionic**: the rope snaps and vanishes; the pair ends up in the stronger bro's hands, wholly transferred, and the loser stumbles back. Mr. G raises his flag on the winner's side (for any winner, ionic or polar).
+- **Ionic**: the rope snaps and vanishes; the pair ends up in the stronger bro's hands, wholly transferred, and the loser stumbles back. The Guide raises the flag on the winner's side (for any winner, ionic or polar).
 - **Near-draws**: C–H (ΔEN 0.35) is nonpolar by the guide; the pair twitches a hair toward carbon. Truly even pairs: C–S (0.03) and P–H (0.01). (All from the cited Pauling values.)
 
 ### Where ΔEN alone misleads
 
 **Only clean examples are offered** (`cleanPair`): each picker lists just the bros that make a clean match with the other side's, so the cases below can't be picked in the game (the Dungeon Quest questions use the same filter). The rules stay in the model in case that changes.
 
-- **Two metals**: no tug; Mr. G asks for a nonmetal on one side. (A game rule, so it states no fact about metallic bonding.)
-- **A metal and a nonmetal under 1.8** (e.g. Na–H, Mg–I): OpenStax 7.2 says "bonding between a metal and a nonmetal is often ionic", with MnI₂ (ΔEN 1.0) as an ionic example. The game treats every metal with a nonmetal as ionic (OpenStax 2.6: "usually"), so the rope is stolen and only ionic is the right call; Mr. G explains that ΔEN is under the line but it's a metal and a nonmetal. Aluminum chloride is the one exception kept (below).
+- **Two metals**: no tug; the Guide asks for a nonmetal on one side. (A game rule, so it states no fact about metallic bonding.)
+- **A metal and a nonmetal under 1.8** (e.g. Na–H, Mg–I): OpenStax 7.2 says "bonding between a metal and a nonmetal is often ionic", with MnI₂ (ΔEN 1.0) as an ionic example. The game treats every metal with a nonmetal as ionic (OpenStax 2.6: "usually"), so the rope is stolen and only ionic is the right call; the Guide explains that ΔEN is under the line but it's a metal and a nonmetal. Aluminum chloride is the one exception kept (below).
 - **Al–Cl** (ΔEN 1.55): OpenStax 2.6 says aluminum chloride, AlCl₃, "is not ionic", so polar is the only right call.
 - **H–F** (ΔEN 1.78 with the CRC values): just under the 1.8 line, so it's polar, and fluorine nearly steals the rope. (OpenStax quotes HF at 1.9 from older values and calls it an exception; with our values it isn't one.)
 - **The loser's ion**: OpenStax 7.1 (`openstaxIonic`): a main-group atom forming a cation "tends to lose all of its valence electrons, thus assuming the electronic structure of the noble gas that precedes it". That's what backs the "noble gas shell underneath" line. Nothing checked says the cation is "more stable" on its own, so the game doesn't say so.
@@ -64,7 +64,7 @@ All from ΔEN, the difference in Pauling electronegativity, as pure functions in
 - Bro talk: they call each other bro, gloat, sulk and hype each other up.
 - Lines are data in `src/constants/tug-lines.ts` (draws, polar, ionic, and fluorine's wins), so they can be tuned without touching the game. Expect several rounds of rewriting.
 - A line that states a fact needs a source, like any other fact in the app; every line must be true of any bro who could say it.
-- Mr. G gives the chemistry after each round (`src/utils/tug-referee.ts`): ΔEN, the bond type and why.
+- The Guide gives the chemistry after each round (`src/utils/tug-referee.ts`): ΔEN, the bond type and why.
 
 ## Part 2: molecular geometry and polarity
 

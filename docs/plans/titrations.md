@@ -63,7 +63,7 @@ Behaviour tests rather than constants: HCl's equivalence pH ≈ 7.00; acetic aci
 - **Keyboard:** Pour also runs while Space or Enter is held down. Each button has an accessible name.
 - **Accessibility:** a live text summary such as "pH 4.76 after 12.50 mL, indicator yellow". The flask and curve are `role="img"` with descriptions.
 - **Reduced motion:** no falling drop animation; the level and colour update in place.
-- **Mr. G:** tips at the first colour change ("That's the endpoint: stop and read the burette!") and at a half-equivalence ("pH = pKa here"). Hints in Unknown mode cover moles = M × L and the mole ratio.
+- **The Guide:** tips at the first colour change ("That's the endpoint: stop and read the burette!") and at a half-equivalence ("pH = pKa here"). Hints in Unknown mode cover moles = M × L and the mole ratio.
 - **Home map:** unseal the Titrations door.
 
 ## Phases (each test-first)
@@ -72,7 +72,7 @@ Behaviour tests rather than constants: HCl's equivalence pH ≈ 7.00; acetic aci
 2. Lab tab: dropdowns, burette controls, flask colour, readouts
 3. pH curve and the equivalence markers
 4. Unknown tab
-5. Mr. G tips, the home door, and sounds (the "treasure" sound on a correct answer)
+5. The Guide tips, the home door, and sounds (the "treasure" sound on a correct answer)
 
 ## Decisions (12 Nov 2026)
 
@@ -84,7 +84,7 @@ Behaviour tests rather than constants: HCl's equivalence pH ≈ 7.00; acetic aci
 6. **pH curve** (phase 3): it's calculated, not recorded, so it plots the engine's pH every 0.1 mL up to the volume added. The indicator's range is always shaded on it. "pH = pKa" markers only appear where pH is within 0.1 of the pKa at half-equivalence, which leaves out H₃PO₄'s first and third protons.
 7. **Unknown tab** (phase 4): only the monoprotic analytes (HCl, acetic acid, NaOH, NH₃), so the mole ratio is always 1:1. H₃PO₄ stays in the Lab. The first round is rolled after the page loads, so the static HTML and the browser match. Check ends the round. Feedback tells three cases apart: correct; maths that fits the student's own reading but an endpoint that came too early or too late (the indicator lesson); and a calculation slip, shown worked from their reading. Check is the main action there, so Pour is a plain button. The indicator choice carries between tabs.
 8. **Unknown shows the curve while titrating** (changed after building). The pH meter and the equivalence markers stay hidden until Check, since the markers would give the answer away.
-9. **Pouring and dripping animation** (added in phase 5): each Add drop drops one drop from the burette tip to the liquid surface, and Add 1 mL a burst of four. Holding Pour runs a flowing stream. These are CSS animations (`burette-drop`, `burette-stream`) that are hidden under reduced motion. Mr. G names the endpoint once per flask, at the first colour change that titrant causes. A correct Unknown answer is a cheer, which plays the treasure sound, and a wrong one gets a hint matched to what went wrong. The home door is unsealed.
+9. **Pouring and dripping animation** (added in phase 5): each Add drop drops one drop from the burette tip to the liquid surface, and Add 1 mL a burst of four. Holding Pour runs a flowing stream. These are CSS animations (`burette-drop`, `burette-stream`) that are hidden under reduced motion. The Guide names the endpoint once per flask, at the first colour change that titrant causes. A correct Unknown answer is a cheer, which plays the treasure sound, and a wrong one gets a hint matched to what went wrong. The home door is unsealed.
 10. **Colour swirls** (changed after building): the flask starts the titrant's pale blue, and the indicator tint fades between colours. Within 1.5 mL of a colour change, each drop flashes the colour to come where it lands, stronger and longer the closer the change is (`swirl`), then mixes away. Pouring shows a steady swirl under the stream.
 11. **Flask and stirrer**: a smaller, taller Erlenmeyer flask (lipped neck, straight-sided cone) on a magnetic stirrer, with a spinning stir bar, circling flow and a slight dip in the surface, to show stirring as good technique. All of it is still under reduced motion.
 12. **Burette close-up**: clicking (or tabbing to and pressing) the burette opens a round lens at the level showing 0.1 mL graduations and the meniscus, so students read its bottom and estimate to 0.01 mL. Clicking again or Escape closes it. The Unknown tab hides the "Added" readout until Check, so the burette is read from its scale; screen readers still get the reading in the flask's description.

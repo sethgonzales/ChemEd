@@ -1,6 +1,6 @@
 # Chemical Reactions — plan
 
-Status: **done** (16 Nov 2026): Explore, Sort and Predict, with Mr. G's tips, the Sources footer and the door open on the home map.
+Status: **done** (16 Nov 2026): Explore, Sort and Predict, with the Guide's tips, the Sources footer and the door open on the home map.
 
 Students meet the classic reaction types by seeing what happens to the atoms, then practise telling them apart, and (optionally) predicting what a reaction makes.
 
@@ -8,7 +8,7 @@ Students meet the classic reaction types by seeing what happens to the atoms, th
 
 - `src/pages/chemical-reactions.tsx`: a placeholder that points to Reaction Balancing.
 - `src/utils/reactions.ts`: `parseCompound`, `parseEquation` and `solve` (balancing). Reused here, so every equation on the page is shown balanced.
-- Reaction Balancing's practice list, the States of Matter particle canvas, and Mr. G (tips, hints, cheers) to reuse.
+- Reaction Balancing's practice list, the States of Matter particle canvas, and the Guide (tips, hints, cheers) to reuse.
 
 ## The types (proposed)
 
@@ -27,7 +27,7 @@ AP Chemistry groups reactions differently (precipitation, acid–base, redox). T
 ## Activities (proposed)
 
 1. **Explore**: pick a type, then an example; a particle view shows the atoms as coloured balls regrouping from reactants to products (bonds breaking and forming), with the pattern (A + BC → AC + B) and the balanced equation beside it.
-2. **Sort**: Mr. G deals equations; the student names the type of each. Feedback explains the pattern that decides it. Streaks and a running score, like the other practice modes.
+2. **Sort**: the Guide deals equations; the student names the type of each. Feedback explains the pattern that decides it. Streaks and a running score, like the other practice modes.
 3. **Predict** (stretch): given reactants and a type, the student builds the products. Single replacement needs an **activity series** and double replacement needs **solubility rules**, both of which must be sourced and cited before use.
 
 ## Engine — `src/utils/reaction-types.ts` (pure, test-first)
@@ -47,12 +47,12 @@ AP Chemistry groups reactions differently (precipitation, acid–base, redox). T
 
 1. ~~Engine: `classify` and the AP tags, tested against the practice list~~ (done 16 Nov 2026)
 2. ~~Explore tab: pick a type and example; the particle view regroups the atoms~~ (done 16 Nov 2026: `src/utils/reaction-particles.ts`, `src/utils/particle-shapes.ts`, `src/components/reaction-particles.tsx`). Polyatomic ions that survive the reaction are one particle; molecules keep their real shapes (bent water, linear CO₂, zigzag chains, the glucose ring); ionic compounds alternate cations and anions.
-3. ~~Sort tab: name the type of each equation Mr. G deals~~ (done 16 Nov 2026: `src/components/reaction-sort.tsx`; `explain`, `deal` and `SORT_POOL` in `src/utils/reaction-types.ts`). Score and streak; Mr. G cheers every five in a row.
+3. ~~Sort tab: name the type of each equation the Guide deals~~ (done 16 Nov 2026: `src/components/reaction-sort.tsx`; `explain`, `deal` and `SORT_POOL` in `src/utils/reaction-types.ts`). Score and streak; the Guide cheers every five in a row.
 4. Predict tab: source and cite an activity series and solubility rules, then build the products (and tag precipitations)
    - ~~4a. Data~~ (done 16 Nov 2026, `src/constants/solubility.ts`, `src/utils/solubility.ts`): solubility rules from OpenStax Chemistry 2e Table 4.1; strong acids from Table 4.2 and strong bases from Figure 14.6; the activity series read off the cited E° values already in Electrochemistry (Mg > Al > Zn > Fe > Ni > Pb > H > Cu > Ag), since OpenStax has no activity series of its own.
    - ~~4b. Engine~~ (done 16 Nov 2026, `src/utils/predict.ts`, with the shared `ionsOf` and `compound` in `src/utils/ions.ts`): predicts the products (or no reaction, with the reason) of a single or double replacement, with states, the balanced molecular equation and the net ionic equation with spectators; `check` grades built products (correct, wrong state, wrong products, missed reaction, no reaction). `PREDICT_POOL` holds 139 puzzles: every metal in every other metal's nitrate and in HCl, and pairs of 15 solutions; acids with carbonates are left out, since they give off CO₂, which the engine doesn't model.
-   - ~~4c. Tab~~ (done 16 Nov 2026, `src/components/reaction-predict.tsx`; score and streak shared with Sort through `src/components/use-score.ts`): Mr. G deals reactants; students **build the products** from ion chips (formula from the charges), pick each product's state, or answer No reaction. Feedback shows the molecular and net ionic equations and why (decided 16 Nov 2026).
-5. ~~Mr. G tips, sources footer, unseal the door~~ (done 16 Nov 2026; the door art already existed, and water’s and ammonia’s angles now come from NIST CCCBDB: 104.4776° and 106.67°)
+   - ~~4c. Tab~~ (done 16 Nov 2026, `src/components/reaction-predict.tsx`; score and streak shared with Sort through `src/components/use-score.ts`): the Guide deals reactants; students **build the products** from ion chips (formula from the charges), pick each product's state, or answer No reaction. Feedback shows the molecular and net ionic equations and why (decided 16 Nov 2026).
+5. ~~The Guide's tips, sources footer, unseal the door~~ (done 16 Nov 2026; the door art already existed, and water’s and ammonia’s angles now come from NIST CCCBDB: 104.4776° and 106.67°)
 
 ## Predict redesign (16 Nov 2026)
 

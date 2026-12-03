@@ -87,7 +87,7 @@ function Terms({ terms }: { terms: IonicTerm[] }) {
   ));
 }
 
-/** Mr. G deals reactants; type the products and their states, or call No reaction */
+/** The Guide deals reactants; type the products and their states, or call No reaction */
 interface Props {
   first?: number; // a set pair from PREDICT_POOL to start on, e.g. a quest room's
   deal?: (previous: number) => number; // how the next pair is chosen

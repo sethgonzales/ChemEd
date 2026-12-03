@@ -5,9 +5,9 @@ import { LEVELS, MOLECULES } from '~/constants/molecules';
 import LewisStructures from '~/pages/lewis-structures';
 import { formatFormula, type Molecule } from '~/utils/lewis';
 
-// record what the page asks Mr. G to say
+// record what the page asks the Guide to say
 const mockSay = jest.fn();
-let mockVisible = false; // Mr. G on screen (desktop); off, like a phone, by default
+let mockVisible = false; // the Guide on screen (desktop); off, like a phone, by default
 jest.mock('~/components/guide', () => ({
   useGuide: () => ({ say: mockSay, visible: mockVisible }),
 }));
@@ -990,20 +990,20 @@ describe('Lewis Structures page: layout', () => {
   });
 });
 
-describe('Lewis Structures page: Mr. G', () => {
+describe('Lewis Structures page: the Guide', () => {
   beforeEach(() => mockSay.mockClear());
   afterEach(() => {
     mockVisible = false;
   });
 
-  it('keeps the feedback box short while he is on screen', async () => {
+  it('keeps the feedback box short while the Guide is on screen', async () => {
     mockVisible = true;
     render(<LewisStructures />);
     drag(tool('Add O'), drawing());
     const feedback = await checkWork();
     expect(feedback).toHaveTextContent(/hover the red atom/i);
     expect(feedback).not.toHaveTextContent('O has 0 electrons around it');
-    // he passes on the details instead
+    // the Guide passes on the details instead
     expect(mockSay).toHaveBeenCalledWith(
       expect.stringContaining('It needs 8'),
       'hint',

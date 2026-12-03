@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-// Escape closes whatever is open (a menu, a dialog, Mr. G's bubble). Each use
+// Escape closes whatever is open (a menu, a dialog, the Guide's bubble). Each use
 // marks the key press as handled, so one Escape closes only one thing.
 
 /** Runs on Escape while active, unless something else already used that press */

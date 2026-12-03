@@ -13,7 +13,8 @@ import {
   type Leg,
   type Platform,
 } from '~/constants/balloon-world';
-import { MR_G, type Rider } from '~/constants/riders';
+import { useGuideLook } from '~/components/guide-context';
+import { guideRider, type Rider } from '~/constants/riders';
 import { cn } from '~/utils/cn';
 import { ON_SKY } from '~/utils/on-sky';
 import { gasInside, type Balloon, type Flight } from '~/utils/balloon';
@@ -743,16 +744,16 @@ interface Props {
   flight: Flight;
   distance: number; // m along the route
   leg: Leg;
-  rider?: Rider; // Mr. G, until a student's avatar takes his place
+  rider?: Rider; // the student's Guide, unless a game says otherwise
   instruments?: boolean; // the gauges, once there's a leg to fly
-  children?: ReactNode; // Mr. G's words: in the sky when there's room
+  children?: ReactNode; // the Guide's words: in the sky when there's room
   controls?: ReactNode; // the answer: bottom right, under the gauges, when there's room
   coins?: { distance: number; height: number; taken: boolean }[]; // free flight's, along the way
   veiled?: boolean; // faded out, while moving on to another leg
 }
 
 const RULER_WIDTH = 48; // CSS px: the height ruler down the left edge
-// CSS px: Mr. G's panel starts just past the ruler, so it never hides a height
+// CSS px: the Guide's panel starts just past the ruler, so it never hides a height
 const PANEL_INSET = RULER_WIDTH + 8;
 
 /** One leg of the journey, side on, with the camera following the balloon */
@@ -761,7 +762,7 @@ export default function BalloonScene({
   flight,
   distance,
   leg,
-  rider = MR_G,
+  rider: given,
   instruments = true,
   children,
   controls,
@@ -772,7 +773,7 @@ export default function BalloonScene({
   const inSky = useMedia('(min-width: 1024px)');
   const world = worldSize(leg);
   const gas = gasInside(balloon, flight);
-  // drawn against the whole envelope, even when Mr. G has tied it off smaller
+  // drawn against the whole envelope, even when the Guide has tied it off smaller
   const radius = Math.round(envelopeRadius(gas.volume, BALLOON.fullVolume));
   const burst = gas.burst || !!flight.burst;
   const envelope = useMemo(
@@ -780,7 +781,10 @@ export default function BalloonScene({
     [burst, radius, gas.taut],
   );
   const basket = useMemo(basketRows, []);
-  const riderRows = halfSize(balloonOutfit(rider.rows('idle')));
+  // the student's Guide once mounted, so hydration stays clean
+  const look = useGuideLook();
+  const rider = given ?? (look && guideRider(look));
+  const riderRows = rider && halfSize(balloonOutfit(rider.rows('idle')));
 
   const at = { x: worldX(leg, distance), y: worldY(leg, flight.height) };
   const cam = camera(leg, view, at);
@@ -984,20 +988,22 @@ export default function BalloonScene({
         viewBox={`${cam.x} ${cam.y} ${view.width} ${view.height}`}
         className="pointer-events-none absolute inset-0 h-full w-full"
         role="img"
-        aria-label={`${rider.name} in the balloon’s basket, at ${fmt(Math.round(flight.height))} m${burst ? ': the envelope’s burst' : ''}`}
+        aria-label={`${rider?.name ?? 'Your Guide'} in the balloon’s basket, at ${fmt(Math.round(flight.height))} m${burst ? ': the envelope’s burst' : ''}`}
       >
         <g transform={`translate(${craftX} ${craftY})`}>
           <PixelArt rows={envelope} palette={CRAFT_PALETTE} scale={1 / 4} />
         </g>
-        <g
-          transform={`translate(${craftX + (CRAFT_W - riderRows[0].length) / 2} ${rimY - RIDER_SHOWN})`}
-        >
-          <PixelArt
-            rows={riderRows}
-            palette={{ ...rider.palette, ...BALLOON_PALETTE }}
-            scale={1 / 4}
-          />
-        </g>
+        {rider && riderRows && (
+          <g
+            transform={`translate(${craftX + (CRAFT_W - riderRows[0].length) / 2} ${rimY - RIDER_SHOWN})`}
+          >
+            <PixelArt
+              rows={riderRows}
+              palette={{ ...rider.palette, ...BALLOON_PALETTE }}
+              scale={1 / 4}
+            />
+          </g>
+        )}
         <g
           transform={`translate(${craftX + (CRAFT_W - BASKET_W) / 2 - 1} ${rimY})`}
         >
@@ -1150,7 +1156,7 @@ export default function BalloonScene({
         </div>
       )}
 
-      {/* Mr. G's words, across the top of the sky */}
+      {/* the Guide's words, across the top of the sky */}
       {children && inSky && (
         <div
           className={cn(

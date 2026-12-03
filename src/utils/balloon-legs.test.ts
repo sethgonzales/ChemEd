@@ -245,7 +245,7 @@ describe('combined gas law legs', () => {
       expect(leg.to.height).toBeGreaterThan(leg.from.height);
   });
 
-  it('turns the heater down for the climb: the one number Mr. G gives', () => {
+  it('turns the heater down for the climb: the one number the Guide gives', () => {
     for (const g of many) {
       expect(g.said).toBeLessThan(g.gasTemperature);
       expect(g.gasTemperature - g.said).toBeGreaterThanOrEqual(9);
@@ -310,7 +310,7 @@ describe('ideal gas law legs', () => {
     }
   });
 
-  it('ask for the moles PV = nRT gives from the readings and the volume Mr. G needs', () => {
+  it('ask for the moles PV = nRT gives from the readings and the volume the Guide needs', () => {
     for (const g of these) {
       const p = airAt(g.leg.from.height).pressure; // balloon gauge
       const t = g.gasTemperature; // helium thermometer
@@ -371,7 +371,7 @@ describe('Dalton’s law legs', () => {
     for (const g of these) expect(startFlight(g).airMoles).toBeGreaterThan(0);
   });
 
-  it('ask for the helium that, with the air, fills the volume Mr. G needs: n_He = PV₂/RT − p_air·V₁/RT', () => {
+  it('ask for the helium that, with the air, fills the volume the Guide needs: n_He = PV₂/RT − p_air·V₁/RT', () => {
     for (const g of these) {
       const { p, v1, t, pAir } = readings(g);
       const nAir = (pAir * v1) / (R * t);
@@ -419,7 +419,7 @@ describe('real gas legs', () => {
   const many = Array.from({ length: 200 }, (_, s) =>
     Array.from({ length: LEGS_PER_LEVEL }, (_, i) => realLeg(i, s)),
   ).flat();
-  // the moles that fill the volume Mr. G needs, slack at the air's pressure
+  // the moles that fill the volume the Guide needs, slack at the air's pressure
   const needed = (g: GasLeg) =>
     (airAt(g.leg.from.height).pressure * g.said) / (R * g.gasTemperature);
 

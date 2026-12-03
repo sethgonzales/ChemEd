@@ -22,7 +22,7 @@ import {
 // mL shown past the equivalence point when the curve is revealed
 const REVEAL_PAST = 5;
 
-// Mr. G's nudge after a wrong answer, by what went wrong
+// The Guide's nudge after a wrong answer, by what went wrong
 const HINTS = {
   early:
     'Your maths fits your reading, so the endpoint was off. Did the colour change inside the steep jump?',

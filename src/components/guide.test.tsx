@@ -63,13 +63,15 @@ function Page() {
   );
 }
 
-const mrG = () => screen.queryByRole('button', { name: /^Mr\. G/ });
+const guide = () => screen.queryByRole('button', { name: /^Your Guide/ });
 const bubble = () => screen.queryByRole('status');
 const frame = () =>
-  document.querySelector('svg[aria-label="Mr. G"]')?.getAttribute('data-frame');
-const walker = () => screen.getByTestId('mr-g-walker');
+  document
+    .querySelector('svg[aria-label="Your Guide"]')
+    ?.getAttribute('data-frame');
+const walker = () => screen.getByTestId('guide-walker');
 
-// no page by default, so he only speaks when a test asks him to
+// no page by default, so the Guide only speaks when a test asks it to
 function renderGuide(page?: string) {
   return render(
     <GuideProvider page={page}>
@@ -99,28 +101,28 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('Mr. G guide', () => {
+describe('the Guide in the corner', () => {
   it('stays off phones', () => {
     mockScreen({ desktop: false });
     renderGuide();
-    expect(mrG()).toBeNull();
+    expect(guide()).toBeNull();
   });
 
   it('stands in the corner on desktop', () => {
     renderGuide();
-    expect(mrG()).toBeInTheDocument();
+    expect(guide()).toBeInTheDocument();
     expect(bubble()).toBeNull();
   });
 
-  it('labels his bubble with his name', () => {
+  it('labels its bubble with its name', () => {
     renderGuide();
     fireEvent.click(screen.getByRole('button', { name: 'Get a hint' }));
-    expect(bubble()).toHaveTextContent(/^Mr\. G:/);
+    expect(bubble()).toHaveTextContent(/^Guide:/);
   });
 
-  it('introduces himself with a tip when clicked', () => {
+  it('introduces itself with a tip when clicked', () => {
     renderGuide('/lewis-structures');
-    fireEvent.click(mrG()!);
+    fireEvent.click(guide()!);
     expect(bubble()).toHaveTextContent("Hi, I'm your Guide!");
     expect(bubble()).toHaveTextContent(LEWIS[0]);
   });
@@ -133,7 +135,7 @@ describe('Mr. G guide', () => {
     expect(bubble()).toHaveTextContent(LEWIS[0]);
   });
 
-  it('welcomes you to each page once a session, introducing himself only once', () => {
+  it('welcomes you to each page once a session, introducing itself only once', () => {
     const { rerender } = renderGuide('/lewis-structures');
     waitForWelcome();
     closeBubble();
@@ -161,11 +163,11 @@ describe('Mr. G guide', () => {
     renderGuide('/lewis-structures');
     waitForWelcome();
     const seen = LEWIS.slice(1).map(() => {
-      fireEvent.click(mrG()!);
+      fireEvent.click(guide()!);
       return bubble()?.textContent;
     });
     LEWIS.slice(1).forEach((tip, i) => expect(seen[i]).toContain(tip));
-    fireEvent.click(mrG()!);
+    fireEvent.click(guide()!);
     expect(bubble()).toHaveTextContent(LEWIS[0]);
   });
 
@@ -173,7 +175,7 @@ describe('Mr. G guide', () => {
     localStorage.setItem('chem.guide.hidden', 'true');
     renderGuide('/lewis-structures');
     waitForWelcome();
-    fireEvent.click(screen.getByRole('button', { name: 'Show Mr. G' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show your Guide' }));
     expect(bubble()).toBeNull();
   });
 
@@ -185,13 +187,13 @@ describe('Mr. G guide', () => {
     expect(bubble()).toBeNull();
   });
 
-  it('says what a page asks him to', () => {
+  it('says what a page asks it to', () => {
     renderGuide();
     fireEvent.click(screen.getByRole('button', { name: 'Get a hint' }));
     expect(bubble()).toHaveTextContent(HINT);
   });
 
-  it('plays the treasure sound when he cheers, but not for hints', () => {
+  it('plays the treasure sound when it cheers, but not for hints', () => {
     renderGuide();
     fireEvent.click(screen.getByRole('button', { name: 'Get a hint' }));
     expect(playTreasure).not.toHaveBeenCalled();
@@ -205,7 +207,7 @@ describe('Mr. G guide', () => {
     expect(playThunk).toHaveBeenCalledTimes(1);
   });
 
-  it('doesn’t thunk for cheers, or for hints and nudges he offers unasked', () => {
+  it('doesn’t thunk for cheers, or for hints and nudges it offers unasked', () => {
     renderGuide();
     fireEvent.click(screen.getByRole('button', { name: 'Balance it' }));
     fireEvent.click(screen.getByRole('button', { name: 'Wander off' }));
@@ -214,7 +216,7 @@ describe('Mr. G guide', () => {
     expect(playThunk).not.toHaveBeenCalled();
   });
 
-  it('plays the treasure sound on phones too, where he is off screen', () => {
+  it('plays the treasure sound on phones too, where it’s off screen', () => {
     mockScreen({ desktop: false });
     renderGuide();
     fireEvent.click(screen.getByRole('button', { name: 'Balance it' }));
@@ -239,7 +241,7 @@ describe('Mr. G guide', () => {
     expect(bubble()).toBeNull();
   });
 
-  it('talks while his bubble is open, and blinks while idle', () => {
+  it('talks while its bubble is open, and blinks while idle', () => {
     renderGuide();
     const seen = new Set<string | null | undefined>();
     for (let i = 0; i < 40; i++) {
@@ -275,14 +277,14 @@ describe('Mr. G guide', () => {
 
   it('can be hidden and brought back, and remembers', () => {
     const { unmount } = renderGuide();
-    fireEvent.click(screen.getByRole('button', { name: 'Hide Mr. G' }));
-    expect(mrG()).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Hide your Guide' }));
+    expect(guide()).toBeNull();
     unmount();
 
     renderGuide();
-    expect(mrG()).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Show Mr. G' }));
-    expect(mrG()).toBeInTheDocument();
+    expect(guide()).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show your Guide' }));
+    expect(guide()).toBeInTheDocument();
   });
 
   it('lets pages ask for help even without a guide', () => {
@@ -314,10 +316,10 @@ describe('Mr. G guide', () => {
     expect(bubble()).toHaveTextContent(HINT);
   });
 
-  it('tells pages whether he is on screen', () => {
+  it('tells pages whether it’s on screen', () => {
     const { unmount } = renderGuide();
     expect(screen.getByTestId('visible')).toHaveTextContent(/^showing/);
-    fireEvent.click(screen.getByRole('button', { name: 'Hide Mr. G' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hide your Guide' }));
     expect(screen.getByTestId('visible')).toHaveTextContent('not showing');
     unmount();
 
@@ -329,34 +331,36 @@ describe('Mr. G guide', () => {
   });
 });
 
-describe('Mr. G’s safety goggles', () => {
-  const pictured = () => screen.getByRole('img', { name: /^Mr\. G/ });
+describe('the Guide’s safety goggles', () => {
+  const pictured = () => screen.getByRole('img', { name: /^Your Guide/ });
 
-  it.each(WET_LABS)('wears them over his eyes in the %s lab', (page) => {
+  it.each(WET_LABS)('wears them over its eyes in the %s lab', (page) => {
     renderGuide(page);
-    expect(pictured()).toHaveAccessibleName('Mr. G, wearing safety goggles');
+    expect(pictured()).toHaveAccessibleName(
+      'Your Guide, wearing safety goggles',
+    );
   });
 
   it('pushes them up on pages without chemicals', () => {
     renderGuide('/lewis-structures');
-    expect(pictured()).toHaveAccessibleName('Mr. G');
+    expect(pictured()).toHaveAccessibleName('Your Guide');
   });
 });
 
-describe('pages where Mr. G is already in the game', () => {
+describe('pages where the Guide is already in the game', () => {
   it.each(IN_GAME_PAGES)('stays out of the corner on %s', (page) => {
     renderGuide(page);
-    expect(mrG()).toBeNull();
+    expect(guide()).toBeNull();
     expect(screen.getByTestId('visible')).toHaveTextContent('not showing');
   });
 });
 
-describe('Mr. G in the Dungeon Quest', () => {
-  it('wears his hooded cloak and carries a lantern', () => {
+describe('the Guide in the Dungeon Quest', () => {
+  it('wears a hooded cloak and carries a lantern', () => {
     renderGuide('/dungeon-quest');
-    expect(screen.getByRole('img', { name: /^Mr\. G/ })).toHaveAccessibleName(
-      'Mr. G, in a hooded cloak, carrying a lantern',
-    );
+    expect(
+      screen.getByRole('img', { name: /^Your Guide/ }),
+    ).toHaveAccessibleName('Your Guide, in a hooded cloak, carrying a lantern');
   });
 });
 

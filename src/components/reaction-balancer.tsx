@@ -63,7 +63,7 @@ export default function ReactionBalancer({
   const ones = formulas.map(() => '1');
   const [values, setValues] = useState(ones);
   const [revealed, setRevealed] = useState(false);
-  const [touched, setTouched] = useState(false); // Mr. G waits for the student to start
+  const [touched, setTouched] = useState(false); // The Guide waits for the student to start
   const coefficients = values.map((v) => Number(v) || 0);
 
   const solved =

@@ -112,8 +112,8 @@ export default function TitrationBench({
   const swirlAt = (v: number) => swirl(analyte, concentration, indicator, v);
   const upTo = Math.max(volume, curve?.upTo ?? 0);
 
-  // Mr. G names the endpoint the first time titrant changes the colour; a
-  // fresh flask (back to 0 mL) re-arms him. Switching indicator doesn't count.
+  // The Guide names the endpoint the first time titrant changes the colour; a
+  // fresh flask (back to 0 mL) re-arms the Guide. Switching indicator doesn't count.
   const { say } = useGuide();
   const startColor = indicatorColorName(
     indicator,

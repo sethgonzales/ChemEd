@@ -51,7 +51,7 @@ Bug fixes start with a test that reproduces the bug.
 - **A new simulation adds its Dungeon Quest questions.** Give it a question source in `src/utils/quest-sources.ts`, built from the data the simulation already uses and cites, with levels for both General Chemistry and AP. A test fails until it has one.
 - Every simulation must work on a phone: touch input, narrow screens, no horizontal page scroll.
 - Accessibility: interactive elements need accessible names, and controls must work by keyboard.
-- **The Guide** (the character each student designs, which is replacing Mr. G) is always written with a capital G: in app copy, accessible names, code comments, docs and plans ("the Guide", "your Guide", "the Guide's goggles"). Identifiers and file names keep their usual casing (`guideName`, `GuideSprite`, `guide-look.ts`). It has no pronouns, since it can look like anyone: name it, or reword.
+- **The Guide** (the character each student designs) is always written with a capital G: in app copy, accessible names, code comments, docs and plans ("the Guide", "your Guide", "the Guide's goggles"). Identifiers and file names keep their usual casing (`guideName`, `GuideSprite`, `guide-look.ts`). It has no pronouns, since it can look like anyone: name it, or reword.
 
 ## Design
 

@@ -16,7 +16,7 @@ import { parseEquation, solve } from '~/utils/reactions';
 
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-/** Mr. G deals equations; name the type of each */
+/** The Guide deals equations; name the type of each */
 export default function ReactionSort() {
   const { score, record } = useScore(
     (streak) =>

@@ -1,4 +1,4 @@
-// Mr. G's lines typed out as he says them, like a radio message coming in
+// The Guide's lines typed out as they're said, like a radio message coming in
 export const TYPE_RATE = 45; // characters/s
 export const INTRO_HOLD_MS = 1200; // the whole intro stays this long, then fades
 export const FADE_MS = 500; // the intro's fade out

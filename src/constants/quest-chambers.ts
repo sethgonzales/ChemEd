@@ -1,5 +1,5 @@
 // The Dungeon Quest's chambers, in the dungeon's topic order. Each one is a
-// simulation's topic: Mr. G's story, a door for each room, and its boss.
+// simulation's topic: the Guide's story, a door for each room, and its boss.
 
 import type { VillainArt } from '~/components/villain';
 import { DJINN } from '~/constants/villains/djinn';
@@ -18,7 +18,7 @@ export interface QuestChamber extends Chamber<QuickQuestion> {
   topic: string; // the simulation it comes from
   page: string; // that simulation's page, whose question source it asks from
   villain: VillainArt;
-  story: string[]; // Mr. G's lines on the story wall
+  story: string[]; // The Guide's lines on the story wall
   doors: { name: string; story: string }[]; // one for each room
   // rooms borrowed from other chambers (the Alchemist's trials), by chamber
   // id and which of its rooms

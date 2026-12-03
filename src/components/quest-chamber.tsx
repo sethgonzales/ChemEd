@@ -10,7 +10,7 @@ import { cn } from '~/utils/cn';
 import { DEV_TOOLS } from '~/utils/dev-tools';
 import { CheckSlot, type SlotCheck } from '~/components/check-slot';
 import { useGuide } from '~/components/guide';
-import MrG from '~/components/mr-g';
+import YourGuide from '~/components/your-guide';
 import PixelArt from '~/components/pixel-art';
 import QuestScene, { FloorLine, ScenePanel } from '~/components/quest-scene';
 import TypedStory from '~/components/typed-story';
@@ -105,9 +105,10 @@ const DevButton = ({
   </button>
 );
 
-// Mr. G, small beside the story on phones; on wider screens he's in the corner
-const PhoneMrG = () => (
-  <MrG cloak className="md:hidden shrink-0 self-end w-12 h-auto" />
+// the Guide, small beside the story on phones; on wider screens it's in the
+// corner
+const PhoneGuide = () => (
+  <YourGuide cloak className="md:hidden shrink-0 self-end w-12 h-auto" />
 );
 
 function StoryWall({
@@ -135,7 +136,7 @@ function StoryWall({
         className="flex min-h-[28rem] items-center px-4 pt-12 pb-4 sm:px-12"
       >
         <ScenePanel className="flex w-full gap-3">
-          <PhoneMrG />
+          <PhoneGuide />
           <TypedStory lines={chamber.story} />
         </ScenePanel>
       </div>
@@ -352,11 +353,11 @@ function Question({
   );
 }
 
-/** Mr. G's note on a phone, where he isn't in the corner: a bubble by his sprite */
+/** The Guide's note on a phone, where it isn't in the corner: a bubble by its sprite */
 function PhoneNote({ text }: { text: string }) {
   return (
-    <div role="note" aria-label="Mr. G" className="flex items-end gap-2">
-      <MrG cloak className="h-auto w-12 shrink-0" />
+    <div role="note" aria-label="Your Guide" className="flex items-end gap-2">
+      <YourGuide cloak className="h-auto w-12 shrink-0" />
       <ScenePanel className="relative flex-1 p-3 text-sm before:absolute before:bottom-3 before:-left-2 before:size-3 before:rotate-45 before:border-b-2 before:border-l-2 before:border-stone-700 before:bg-stone-950">
         {text}
       </ScenePanel>
@@ -486,7 +487,7 @@ export default function QuestChamber({
   const playMiss = useMissSound();
   const playDamage = useDamageSound();
   const { say, visible: guideShowing } = useGuide();
-  // Mr. G's explanation, for a phone where he isn't in the corner
+  // the Guide's explanation, for a phone where it isn't in the corner
   const [note, setNote] = useState('');
   const { villain } = chamber;
 
@@ -563,7 +564,7 @@ export default function QuestChamber({
           ? `${villain.name} knocked you down!`
           : `Missed! ${villain.name} strikes back.`,
       );
-      // Mr. G explains in his speech bubble, or beside his sprite on a phone
+      // the Guide explains in its speech bubble, or beside its sprite on a phone
       if (guideShowing) say(q.explain, 'tip');
       else setNote(q.explain);
     }

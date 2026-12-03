@@ -74,7 +74,7 @@ export default function ConfigurationBuilder({
   const preview = parseConfiguration(typed);
 
   const { say, visible: guideShowing } = useGuide();
-  // Mr. G offers a way forward once if a student draws for a while without checking
+  // The Guide offers a way forward once if a student draws for a while without checking
   const [started, setStarted] = useState(false);
   const [checked, setChecked] = useState(false);
   useGuideNudge(started && !checked, CONFIGURATION_NUDGE);
@@ -218,7 +218,7 @@ export default function ConfigurationBuilder({
                 `Correct! That’s ${label}’s configuration.`
               ) : (
                 <ul className="space-y-1">
-                  {/* with Mr. G on screen, row problems are his to explain;
+                  {/* with the Guide on screen, row problems are the Guide's to explain;
                       the box keeps the rest and points at the red rows */}
                   {feedback.problems
                     .filter((p) => !guideShowing || !p.subshell)

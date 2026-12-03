@@ -91,7 +91,7 @@ describe('flying a Boyle’s law leg', () => {
 });
 
 describe('a wild answer', () => {
-  it('sails over, but Mr. G vents before it climbs out of sight', () => {
+  it('sails over, but the Guide vents before it climbs out of sight', () => {
     const plan = planFlight(g, 5000);
     expect(plan.outcome).toBe('over');
     expect(plan.cruise).toBeLessThanOrEqual(g.leg.to.height + MAX_OVERSHOOT);

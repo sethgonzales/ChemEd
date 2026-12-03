@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useGuide } from '~/components/guide';
 import { useThunk } from '~/utils/sounds';
 
-const CHEER_EVERY = 5; // right answers in a row before Mr. G cheers
+const CHEER_EVERY = 5; // right answers in a row before the Guide cheers
 
-/** A running score and streak; Mr. G cheers each five in a row, and a miss thunks */
+/** A running score and streak; the Guide cheers each five in a row, and a miss thunks */
 export function useScore(cheer: (streak: number) => string) {
   const { say } = useGuide();
   const [score, setScore] = useState({ right: 0, total: 0, streak: 0 });

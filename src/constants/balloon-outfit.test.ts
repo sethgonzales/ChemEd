@@ -1,8 +1,14 @@
-import { FRAMES, PALETTE } from './mr-g-sprite';
+import { composeGuide, DEFAULT_LOOK } from '~/utils/guide-look';
 import { BALLOON_PALETTE, RIDER_ROWS, balloonOutfit } from './balloon-outfit';
-import { MR_G } from './riders';
+import { guideRider } from './riders';
 
-// another character on Mr. G's grid: just a face, no goggles or coat
+const { palette: PALETTE } = composeGuide(DEFAULT_LOOK);
+const FRAMES = {
+  idle: composeGuide(DEFAULT_LOOK, 'idle').rows,
+  talk: composeGuide(DEFAULT_LOOK, 'talk').rows,
+};
+
+// another character on the Guide's grid: just a face, no goggles or coat
 const plain = Array.from({ length: 30 }, (_, y) =>
   y >= 6 && y <= 15 ? '....KSSSSSSSSSSK....' : '....................',
 );
@@ -41,9 +47,11 @@ describe('balloonOutfit', () => {
 });
 
 describe('riders', () => {
-  it('Mr. G rides by default, in his own frames and colours', () => {
-    expect(MR_G.name).toBe('Mr. G');
-    expect(MR_G.rows('blink')).toEqual(FRAMES.blink);
-    expect(MR_G.palette).toBe(PALETTE);
+  it('the student’s Guide rides by default, in its own frames and colours', () => {
+    const look = { ...DEFAULT_LOOK, skin: 'purple', coat: 'mint' };
+    const rider = guideRider(look);
+    expect(rider.name).toBe('Your Guide');
+    expect(rider.rows('blink')).toEqual(composeGuide(look, 'blink').rows);
+    expect(rider.palette).toEqual(composeGuide(look).palette);
   });
 });

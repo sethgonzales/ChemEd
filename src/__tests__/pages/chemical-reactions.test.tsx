@@ -191,7 +191,7 @@ describe('Chemical Reactions: Sort', () => {
     ).toBeEnabled();
   });
 
-  it('has Mr. G cheer a streak of five', () => {
+  it('has the Guide cheer a streak of five', () => {
     open();
     for (let i = 0; i < 5; i++) {
       answer('Synthesis'); // water and ammonia, dealt in turn

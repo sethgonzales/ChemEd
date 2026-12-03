@@ -73,6 +73,7 @@ export interface Build {
   id: string;
   name: string;
   body: string[]; // rows 17 to 29: lab coat over a shirt, legs and shoes
+  hand: number; // the column the left hand hangs in (row 22), mirrored on the right
   walk1: Rows;
   walk2: Rows;
 }
@@ -99,6 +100,7 @@ const TOGETHER: Rows = {
 export const BUILDS: Record<string, Build> = {
   b1: {
     id: 'b1',
+    hand: 3,
     name: 'Build 1',
     body: [
       '...KCCCcRRRrcCCCK...',
@@ -117,6 +119,7 @@ export const BUILDS: Record<string, Build> = {
   },
   b2: {
     id: 'b2',
+    hand: 4,
     name: 'Build 2',
     body: [
       '....KCCcRRRrcCCK....',
@@ -135,6 +138,7 @@ export const BUILDS: Record<string, Build> = {
   },
   b3: {
     id: 'b3',
+    hand: 2,
     name: 'Build 3',
     body: [
       '..KCCCCcRRRrcCCCCK..',

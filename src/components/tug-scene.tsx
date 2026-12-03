@@ -1,13 +1,14 @@
 import { Fragment, type ReactNode } from 'react';
 import { PixelRuns } from '~/components/pixel-art';
 import type { Bro } from '~/constants/bros';
+import { useGuideLook } from '~/components/guide-context';
+import { BUILDS } from '~/constants/guide-parts';
 import {
-  PALETTE,
-  SPRITE_HEIGHT as MR_G_HEIGHT,
-  SPRITE_WIDTH as MR_G_WIDTH,
-  spriteRows,
-  type Frame,
-} from '~/constants/mr-g-sprite';
+  composeGuide,
+  GUIDE_HEIGHT,
+  GUIDE_WIDTH,
+  type GuideFrame,
+} from '~/utils/guide-look';
 import {
   FLAG_PAD,
   raiseFlag,
@@ -36,7 +37,7 @@ const HEIGHT = 72; // art px, from the top of the beach's sky to its bottom
 const SKY_ROOM = 6; // art px more sky above that, for the controls and bubbles
 const MIDDLE = WIDTH / 2;
 const MAX_SCALE = PIXEL * 1.5; // CSS px per art px, at most
-// art px more beach to the right, when Mr. G's words play on it (and as much
+// art px more beach to the right, when the Guide's words play on it (and as much
 // on the left, to keep the tug centred)
 const WORDS_ROOM = 50;
 const BUBBLE_GAP = 2; // art px from the top of a bro's head (or crown) to their bubble's tail
@@ -54,20 +55,20 @@ const ROPE_Y = BRO_TOP + HAND_Y; // through the middle of the fists
 const SNAP_GAP = 6; // art px a snapped rope's ends spring apart
 const SNAP_DROP = 6; // art px its pieces fall as they fade
 
-// Mr. G on a referee's stand, high enough that the rope passes under him
-const MR_G_SCALE = 0.8;
+// the Guide on a referee's stand, high enough that the rope passes under it
+const GUIDE_SCALE = 0.8;
 const STAND_TOP = ROPE_Y - 5;
 const STAND_HALF = 9;
 
 /**
  * The view, art px: how wide, where its top is (above the beach's sky) and
- * where the tug sits. With Mr. G's words beside it, the same stretch of beach
+ * where the tug sits. With the Guide's words beside it, the same stretch of beach
  * goes on the left too, so the tug stays in the middle.
  */
 export function sceneLayout(onSky: boolean) {
   const room = onSky ? WORDS_ROOM : 0;
   const top = -SKY_ROOM;
-  const headTop = STAND_TOP - MR_G_HEIGHT * MR_G_SCALE;
+  const headTop = STAND_TOP - GUIDE_HEIGHT * GUIDE_SCALE;
   return {
     width: WIDTH + 2 * room,
     top,
@@ -75,7 +76,7 @@ export function sceneLayout(onSky: boolean) {
     offset: room,
     tugAt: room + MIDDLE,
     wordsFrom: room + WIDTH,
-    headroom: headTop - top, // above Mr. G's head
+    headroom: headTop - top, // above the Guide's head
     footroom: HEIGHT - GROUND, // below the bros' feet
   };
 }
@@ -176,13 +177,18 @@ function TuggingBro({
   );
 }
 
-/** Mr. G on his stand above the middle line */
-function Referee({ frame, flag }: { frame: Frame; flag: Flag }) {
-  const dressed = refereeOutfit(spriteRows(frame, false));
-  const rows = flag ? raiseFlag(dressed, flag.side) : dressed;
+/** The student's Guide on a stand above the middle line */
+function Referee({ frame, flag }: { frame: GuideFrame; flag: Flag }) {
+  const look = useGuideLook(); // once mounted, so hydration stays clean
+  const guide = look && composeGuide(look, frame);
+  const dressed = guide && refereeOutfit(guide.rows);
+  const rows =
+    dressed && look && flag
+      ? raiseFlag(dressed, flag.side, BUILDS[look.build].hand)
+      : dressed;
   const pad = flag ? FLAG_PAD : 0;
-  const w = rows[0].length * MR_G_SCALE;
-  const h = MR_G_HEIGHT * MR_G_SCALE;
+  const w = (GUIDE_WIDTH + 2 * pad) * GUIDE_SCALE;
+  const h = GUIDE_HEIGHT * GUIDE_SCALE;
   return (
     <>
       {/* a lifeguard's chair: white legs and rungs, a red platform */}
@@ -217,8 +223,8 @@ function Referee({ frame, flag }: { frame: Frame; flag: Flag }) {
         role="img"
         aria-label={
           flag
-            ? `Mr. G, in a referee’s shirt, raising his flag for ${flag.winner}`
-            : 'Mr. G, in a referee’s shirt'
+            ? `Your Guide, in a referee’s shirt, raising the flag for ${flag.winner}`
+            : 'Your Guide, in a referee’s shirt'
         }
       >
         <svg
@@ -226,16 +232,21 @@ function Referee({ frame, flag }: { frame: Frame; flag: Flag }) {
           y={STAND_TOP - h}
           width={w}
           height={h}
-          viewBox={`0 0 ${MR_G_WIDTH + 2 * pad} ${MR_G_HEIGHT}`}
+          viewBox={`0 0 ${GUIDE_WIDTH + 2 * pad} ${GUIDE_HEIGHT}`}
         >
-          <PixelRuns rows={rows} palette={{ ...PALETTE, ...REFEREE_PALETTE }} />
+          {rows && guide && (
+            <PixelRuns
+              rows={rows}
+              palette={{ ...guide.palette, ...REFEREE_PALETTE }}
+            />
+          )}
         </svg>
       </g>
     </>
   );
 }
 
-// the winner Mr. G raises his flag for, on their side of the ring
+// the winner the Guide raises the flag for, on their side of the ring
 type Flag = { side: 'left' | 'right'; winner: string } | null;
 
 interface Props {
@@ -246,10 +257,10 @@ interface Props {
   crowned: [boolean, boolean]; // the winner wears a crown
   quips?: Quip[]; // the bros' lines, in bubbles by them
   label: string; // what's happening, for screen readers
-  refereeFrame: Frame; // Mr. G, talking or not
+  refereeFrame: GuideFrame; // the Guide, talking or not
   flag: Flag;
-  words?: ReactNode; // Mr. G's, on the sky to the left of him
-  controls?: ReactNode; // the student's, on the sky to the right of him
+  words?: ReactNode; // the Guide's, on the sky to the left of it
+  controls?: ReactNode; // the student's, on the sky to the right of it
   charges?: Record<string, number> | null; // by symbol, once they're ions
 }
 
@@ -281,7 +292,7 @@ function Rope({ pairAt, gone }: { pairAt: number; gone: number }) {
   );
 }
 
-/** Two bros, a rope and the pair of electrons they tug on, Mr. G refereeing */
+/** Two bros, a rope and the pair of electrons they tug on, the Guide refereeing */
 export default function TugScene({
   left,
   right,
@@ -379,7 +390,7 @@ export default function TugScene({
   return (
     <div className="relative mx-auto w-full" style={{ maxWidth }}>
       {svg}
-      {/* the controls in a row across the sky, over Mr. G's head */}
+      {/* the controls in a row across the sky, over the Guide's head */}
       <div
         role="group"
         aria-label="Your match"
@@ -446,7 +457,7 @@ export default function TugScene({
           </Fragment>
         );
       })}
-      {/* Mr. G's words in a column on the extra beach at the bottom right,
+      {/* the Guide's words in a column on the extra beach at the bottom right,
           each on a panel to read */}
       <div
         style={{ width: `calc(${(WORDS_ROOM / width) * 100}% - 0.5rem)` }}

@@ -3,8 +3,8 @@ import { useGuide } from '~/components/guide';
 import { NUDGE_AFTER_MS, type GuideMessage } from '~/utils/guide';
 
 /**
- * Has Mr. G say a message once it has held steady for delayMs, and not again
- * until it changes. Pass null to keep him quiet. Hints are unprompted (rationed);
+ * Has the Guide say a message once it has held steady for delayMs, and not again
+ * until it changes. Pass null to keep the Guide quiet. Hints are unprompted (rationed);
  * cheers answer what the student just did.
  */
 export function useGuideMessage(message: GuideMessage | null, delayMs: number) {

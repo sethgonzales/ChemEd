@@ -1,7 +1,7 @@
 // Pixel art for each simulation's chamber door on the home page. Rows of
-// palette letters, like Mr. G; '.' is transparent. Each pixel draws as one of
+// palette letters, like the Guide; '.' is transparent. Each pixel draws as one of
 // the app's pixels (PIXEL), so the art shares the grid of the stone, corners
-// and Mr. G, and fits within ART_WIDTH × ART_HEIGHT.
+// and the Guide, and fits within ART_WIDTH × ART_HEIGHT.
 
 import { broBySymbol } from '~/constants/bros';
 
@@ -529,7 +529,7 @@ export const DOOR_ART = {
       b: '#78716c', // torch bracket
     },
   },
-  // the gas law game: Mr. G's round helium balloon among the clouds
+  // the gas law game: the Guide's round helium balloon among the clouds
   balloon: {
     rows: [
       '................................................',

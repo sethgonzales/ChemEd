@@ -2,12 +2,12 @@ import { render, screen, within } from '@testing-library/react';
 import BalloonRadio from './balloon-radio';
 
 describe('BalloonRadio', () => {
-  it('shows Mr. G in his flying outfit, saying his piece', () => {
+  it('shows the student’s Guide in its flying outfit, saying its piece', () => {
     render(<BalloonRadio>Next stop: Red Mesa.</BalloonRadio>);
-    const radio = screen.getByRole('region', { name: 'Mr. G' });
+    const radio = screen.getByRole('region', { name: 'Your Guide' });
     expect(
       within(radio).getByRole('img', {
-        name: 'Mr. G, in flying goggles and a scarf',
+        name: 'Your Guide, in flying goggles and a scarf',
       }),
     ).toBeInTheDocument();
     expect(within(radio).getByText('Next stop: Red Mesa.')).toBeInTheDocument();

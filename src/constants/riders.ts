@@ -1,18 +1,23 @@
-import { PALETTE, spriteRows, type Frame } from '~/constants/mr-g-sprite';
+import {
+  composeGuide,
+  type GuideFrame,
+  type GuideLook,
+} from '~/utils/guide-look';
 
 /**
- * The player's character in the games: any sprite on Mr. G's 20 × 30 grid,
- * sharing his frames. Mr. G for now; a student's avatar once they can build
- * one.
+ * The player's character in the games: any sprite on the Guide's 20 × 30
+ * grid, sharing its frames. The student's own Guide, unless a game says
+ * otherwise.
  */
 export interface Rider {
-  name: string; // for screen readers: "Mr. G in the balloon's basket"
-  rows: (frame: Frame) => string[];
+  name: string; // for screen readers: "Your Guide in the balloon's basket"
+  rows: (frame: GuideFrame) => string[];
   palette: Record<string, string>;
 }
 
-export const MR_G: Rider = {
-  name: 'Mr. G',
-  rows: (frame) => spriteRows(frame, false),
-  palette: PALETTE,
-};
+/** The student's Guide, as a rider */
+export const guideRider = (look: GuideLook): Rider => ({
+  name: 'Your Guide',
+  rows: (frame) => composeGuide(look, frame).rows,
+  palette: composeGuide(look).palette,
+});

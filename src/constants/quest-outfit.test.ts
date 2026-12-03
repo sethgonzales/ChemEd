@@ -1,7 +1,18 @@
-import { FRAMES, PALETTE, SPRITE_HEIGHT, SPRITE_WIDTH } from './mr-g-sprite';
+import {
+  composeGuide,
+  DEFAULT_LOOK,
+  GUIDE_FRAMES,
+  GUIDE_HEIGHT as SPRITE_HEIGHT,
+  GUIDE_WIDTH as SPRITE_WIDTH,
+} from '~/utils/guide-look';
 import { FLAME_PALETTES, QUEST_PALETTE, questOutfit } from './quest-outfit';
 
-const PALETTES = { ...PALETTE, ...QUEST_PALETTE };
+// a bearded Guide, so the hood is tested around facial hair too
+const look = { ...DEFAULT_LOOK, facialHair: 'beard' };
+const FRAMES = Object.fromEntries(
+  GUIDE_FRAMES.map((f) => [f, composeGuide(look, f).rows]),
+) as Record<(typeof GUIDE_FRAMES)[number], string[]>;
+const PALETTES = { ...composeGuide(look).palette, ...QUEST_PALETTE };
 
 const count = (rows: string[], key: string) =>
   rows.join('').split(key).length - 1;
@@ -68,12 +79,12 @@ describe('the quest outfit', () => {
   });
 
   it('shows the face underneath, whoever wears it', () => {
-    const mrG = questOutfit(FRAMES.idle);
+    const idle = questOutfit(FRAMES.idle);
     const other = questOutfit(otherSprite);
-    expect(count(mrG, 'b')).toBeGreaterThan(0); // his stubble
+    expect(count(idle, 'b')).toBeGreaterThan(0); // the beard
     expect(count(other, 'b')).toBe(0); // clean-shaven
-    expect(questOutfit(FRAMES.talk)).not.toEqual(mrG);
-    expect(questOutfit(FRAMES.blink)).not.toEqual(mrG);
+    expect(questOutfit(FRAMES.talk)).not.toEqual(idle);
+    expect(questOutfit(FRAMES.blink)).not.toEqual(idle);
   });
 
   it('keeps the wearer’s own feet, so walking still works', () => {

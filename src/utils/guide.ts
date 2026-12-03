@@ -1,4 +1,4 @@
-// Timing and movement for Mr. G, the in-app guide
+// The Guide's timing, movement and what it says
 
 import { ELEMENTS } from '~/constants/elements';
 import { GENERAL_TIPS, PAGE_TIPS } from '~/constants/guide-tips';
@@ -15,7 +15,7 @@ export const BUBBLE_MIN_MS = 4000;
 export const BUBBLE_MAX_MS = 10000;
 const MS_PER_CHARACTER = 60; // roughly reading speed
 
-export const WANDER_RANGE_PX = 160; // how far along the bottom he roams
+export const WANDER_RANGE_PX = 160; // how far along the bottom the Guide roams
 const MIN_STEP_PX = 24; // shorter moves look like a twitch, not a walk
 
 /** How long a speech bubble stays open: longer for longer messages */
@@ -26,7 +26,7 @@ export function bubbleDuration(text: string) {
   );
 }
 
-/** Where he wanders to next, somewhere in his patch but not right where he is */
+/** Where the Guide wanders to next, somewhere in its patch but not right where it is */
 export function nextWanderX(
   current: number,
   random: () => number = Math.random,
@@ -39,7 +39,7 @@ export function nextWanderX(
     : current - MIN_STEP_PX;
 }
 
-export const WELCOME_DELAY_MS = 1500; // let the page settle before he speaks
+export const WELCOME_DELAY_MS = 1500; // let the page settle before the Guide speaks
 
 /** The tips for a page, or general ones if it has none */
 export function tipsFor(page: string) {
@@ -63,7 +63,7 @@ const elementName = (symbol: string) =>
 
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
-/** What he says about an equation the student is balancing */
+/** What the Guide says about an equation the student is balancing */
 export function balanceMessage(
   r: Reaction,
   coefficients: number[],
@@ -87,7 +87,7 @@ export function balanceMessage(
   };
 }
 
-/** What he says after Check your work */
+/** What the Guide says after Check your work */
 export function checkMessage(
   verdict: Verdict,
   feedback: Feedback[],
@@ -105,7 +105,7 @@ export function checkMessage(
   }
 }
 
-/** What he says after Check in Electron Configurations' Build mode */
+/** What the Guide says after Check in Electron Configurations' Build mode */
 export function configurationMessage(
   result: { correct: boolean; problems: Problem[] } | 'pick',
   name: string | null,
@@ -140,7 +140,7 @@ const PHASE_CHANGES: Record<string, string> = {
     'You cooled it right past condensing and freezing. Now it’s a solid!',
 };
 
-/** What he says when the substance changes phase */
+/** What the Guide says when the substance changes phase */
 export const phaseMessage = (from: Phase, to: Phase) =>
   PHASE_CHANGES[`${from}>${to}`];
 
@@ -148,7 +148,7 @@ export const CHEER_DELAY_MS = 500; // a beat after the last change, so it lands 
 export const HINT_PAUSE_MS = 3000; // hints wait until the student stops changing things
 export const PHASE_SETTLE_MS = 800; // let the slider settle before naming a phase change
 export const UNPROMPTED_GAP_MS = 120000; // at most one unprompted message every 2 minutes
-export const NUDGE_AFTER_MS = 60000; // stuck this long, and he offers a way forward
+export const NUDGE_AFTER_MS = 60000; // stuck this long, and the Guide offers a way forward
 
 export const BALANCE_NUDGE =
   'Stuck? Balance an element that’s in just one molecule on each side first, and save H and O for last.';

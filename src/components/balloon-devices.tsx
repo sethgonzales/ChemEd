@@ -286,7 +286,7 @@ export function balloonDevices(balloon: Balloon, flight: Flight): Device[] {
             name: 'Cylinder bank',
             reading: `${fmt(balloon.bank * 1000)} L`,
             measures:
-              'The inside volume of the bank of 50 L cylinders Mr. G fills at the depot and pumps into the balloon. Its helium is at the helium thermometer’s temperature.',
+              'The inside volume of the bank of 50 L cylinders your Guide fills at the depot and pumps into the balloon. Its helium is at the helium thermometer’s temperature.',
             picture: <Cylinder />,
           },
         ]

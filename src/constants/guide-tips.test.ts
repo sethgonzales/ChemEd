@@ -13,12 +13,12 @@ const PAGES = [
   '/dungeon-quest',
 ];
 
-describe('Mr. G page tips', () => {
+describe('the Guide’s page tips', () => {
   it.each(PAGES)('has a few tips for %s', (page) => {
     expect(PAGE_TIPS[page]?.length).toBeGreaterThanOrEqual(3);
   });
 
-  it('keeps every tip short enough for his bubble', () => {
+  it('keeps every tip short enough for its bubble', () => {
     const all = [...Object.values(PAGE_TIPS).flat(), ...GENERAL_TIPS];
     for (const tip of all) expect(tip.length).toBeLessThanOrEqual(140);
   });
@@ -27,7 +27,7 @@ describe('Mr. G page tips', () => {
     expect(GENERAL_TIPS.length).toBeGreaterThan(0);
   });
 
-  it('leaves the corner empty in Tug of Bonds, where he’s the referee', () => {
+  it('leaves the corner empty in Tug of Bonds, where the Guide’s the referee', () => {
     expect(IN_GAME_PAGES).toContain('/tug-of-bonds');
     expect(PAGE_TIPS['/tug-of-bonds']).toBeUndefined();
   });

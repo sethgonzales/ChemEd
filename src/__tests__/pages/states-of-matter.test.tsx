@@ -11,7 +11,7 @@ import { ThemeProvider } from '~/styles/theme-provider';
 import StatesOfMatter from '~/pages/states-of-matter';
 import { PHASE_SETTLE_MS } from '~/utils/guide';
 
-// record what the page asks Mr. G to say
+// record what the page asks the Guide to say
 const mockSay = jest.fn();
 jest.mock('~/components/guide', () => ({
   useGuide: () => ({ say: mockSay }),
@@ -129,7 +129,7 @@ describe('States of Matter page', () => {
   });
 });
 
-describe('States of Matter page: Mr. G', () => {
+describe('States of Matter page: the Guide', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 

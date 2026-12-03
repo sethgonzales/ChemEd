@@ -1,4 +1,4 @@
-// What Mr. G says as Tug of Bonds' referee, at each point of a tug.
+// What the Guide says as Tug of Bonds' referee, at each point of a tug.
 
 import { broBySymbol, type Bro } from '~/constants/bros';
 import {

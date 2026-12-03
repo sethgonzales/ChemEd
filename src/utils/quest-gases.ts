@@ -52,7 +52,7 @@ export interface GasProblem {
   givens: Given[];
   find: { symbol: string; quantity: Quantity; unit: GasUnit };
   answer: number; // SI
-  worked: string[]; // Mr. G's working, after a miss
+  worked: string[]; // The Guide's working, after a miss
 }
 
 const NAMES: Record<GasLaw, string> = {

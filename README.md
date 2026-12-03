@@ -1,6 +1,6 @@
 # ChemEd
 
-Interactive chemistry simulations for students, styled as an 8-bit dungeon crawler: each simulation is a chamber behind a door on the home page, and Mr. G (a pixel-art chemistry teacher) gives tips and cheers from the corner of the screen on desktop.
+Interactive chemistry simulations for students, styled as an 8-bit dungeon crawler: each simulation is a chamber behind a door on the home page, and the Guide (a pixel-art character each student designs) gives tips and cheers from the corner of the screen on desktop.
 
 Everything works on phones (touch input, narrow screens) and by keyboard.
 
@@ -45,9 +45,9 @@ Next.js 15 (pages router), React 19, TypeScript, Tailwind 4 and Flowbite React. 
 ## Project layout
 
 - `src/pages/` — one page per simulation. Page tests live in `src/__tests__/pages/`.
-- `src/components/` — shared UI (`Container`, `Stage`, `Tabs`, `Button`, `Dropdown`, `Setting`, Mr. G) and simulation components.
+- `src/components/` — shared UI (`Container`, `Stage`, `Tabs`, `Button`, `Dropdown`, `Setting`, the Guide) and simulation components.
 - `src/utils/` — simulation logic as pure, tested functions (physics, chemistry rules, Lewis checking, equation balancing).
-- `src/constants/` — element data, molecules, reactions, Mr. G's tips and the pixel art.
+- `src/constants/` — element data, molecules, reactions, the Guide's tips and parts, and the pixel art.
 - `src/styles/` — themes (Dungeon by default, plus school colour themes).
 - `docs/plans/` — the plan behind each feature, with its status and decisions.
 - `TODO.md` — what's done and what's next.

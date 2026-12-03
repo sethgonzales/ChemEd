@@ -182,7 +182,7 @@ function Galvanic() {
     setPrediction(null);
   };
 
-  // Predict mode: a fresh pair, named by Mr. G, to call before connecting
+  // Predict mode: a fresh pair, named by the Guide, to call before connecting
   const challenge = () => {
     const next = newChallenge();
     refill(next);

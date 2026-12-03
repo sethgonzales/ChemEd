@@ -71,7 +71,7 @@ export interface GasLeg {
   gasTemperature: number; // K, held steady by the heater
   envelope: number; // m³: the most the fabric stretches to
   payload: number; // kg: rider, basket, fabric, ballast and any cargo
-  said: number; // the one number Mr. G gives: a volume (m³) or a pressure (Pa)
+  said: number; // the one number the Guide gives: a volume (m³) or a pressure (Pa)
   cargo?: 'picked up' | 'dropped off';
   airMoles?: number; // mol of air leaked in, on a Dalton's law leg
   bank?: number; // m³ of cylinders, on a real gas leg
@@ -109,9 +109,9 @@ function floatingVolume(height: number, load: number, t: number) {
 
 /**
  * A Boyle's law leg: the heater holds the temperature and the tank's shut,
- * so as the balloon climbs into thinner air it expands, P₁V₁ = P₂V₂. Mr. G
+ * so as the balloon climbs into thinner air it expands, P₁V₁ = P₂V₂. the Guide
  * ties the envelope off at a volume; the balloon stops expanding there, and
- * he holds it at that height to drift across.
+ * the Guide holds it at that height to drift across.
  */
 function boyleBetween(from: Platform, to: Platform, rng: () => number): GasLeg {
   const gasTemperature = Math.round(between(rng, HEATER) * 2) / 2;
@@ -162,7 +162,7 @@ function charlesBetween(
 /**
  * An Avogadro's law leg: level with the next platform, the heater holding the
  * temperature. Cargo comes on or off, so the volume that floats changes, and
- * Mr. G tops up from the tank or vents: V₁/n₁ = V₂/n₂.
+ * The Guide tops up from the tank or vents: V₁/n₁ = V₂/n₂.
  */
 function avogadroBetween(
   from: Platform,
@@ -230,8 +230,8 @@ function gayLussacBetween(
 
 /**
  * A combined gas law leg: a long climb into colder air, the tank shut. The
- * air thins, so the balloon expands, but Mr. G turns the heater down for the
- * cold, so the helium cools and shrinks a little too: P₁V₁/T₁ = P₂V₂/T₂. He
+ * air thins, so the balloon expands, but the Guide turns the heater down for the
+ * cold, so the helium cools and shrinks a little too: P₁V₁/T₁ = P₂V₂/T₂. The Guide
  * ties the envelope off at a volume, as on a Boyle's law leg, and holds it
  * at the height where it stops expanding.
  */
@@ -241,7 +241,7 @@ function combinedBetween(
   rng: () => number,
 ): GasLeg {
   const gasTemperature = Math.round(between(rng, CLIMB_HEATER) * 2) / 2;
-  // the heater's new setting, in whole or half degrees Celsius as he says it
+  // the heater's new setting, in whole or half degrees Celsius as the Guide says it
   const said =
     ZERO_CELSIUS +
     Math.round((gasTemperature - between(rng, COOL_DOWN) - ZERO_CELSIUS) * 2) /
@@ -260,7 +260,7 @@ function combinedBetween(
 
 /**
  * An ideal gas law leg: the balloon was packed away overnight, so it starts
- * empty, with no volume or moles to scale from. Mr. G needs it filled to the
+ * empty, with no volume or moles to scale from. the Guide needs it filled to the
  * volume that floats here; the student finds the moles from the air pressure
  * and the helium's temperature: PV = nRT.
  */
@@ -281,9 +281,9 @@ function idealBetween(from: Platform, to: Platform, rng: () => number): GasLeg {
 /**
  * A Dalton's law leg: overnight, air seeped into the envelope and some helium
  * out. The air's heavier, so the balloon must be bigger to float, and it
- * stays in: Mr. G tops up or vents helium. Each gas fills the space as if
+ * stays in: the Guide tops up or vents helium. Each gas fills the space as if
  * alone, so the air's moles come from its own partial pressure, and the
- * helium is the rest of the moles that fill the volume he needs.
+ * helium is the rest of the moles that fill the volume the Guide needs.
  */
 function daltonBetween(
   from: Platform,
@@ -317,7 +317,7 @@ function daltonBetween(
 }
 
 /**
- * A real gas leg: the balloon starts empty, and Mr. G fills a bank of
+ * A real gas leg: the balloon starts empty, and the Guide fills a bank of
  * cylinders at the depot, then pumps it all in. Packed that tight, helium
  * pushes harder than the ideal gas law says, so the pressure to fill the bank
  * to comes from van der Waals, for the moles that float the balloon.
@@ -337,7 +337,7 @@ function realBetween(from: Platform, to: Platform, rng: () => number): GasLeg {
   };
 }
 
-/** mol that fill the volume Mr. G needs, slack at the air's pressure */
+/** mol that fill the volume the Guide needs, slack at the air's pressure */
 const neededMoles = (g: GasLeg) =>
   solveGas({
     p: airAt(g.leg.from.height).pressure,
@@ -373,10 +373,10 @@ export const idealLeg = onRoute(IDEAL_ROUTE, idealBetween);
 export const daltonLeg = onRoute(DALTON_ROUTE, daltonBetween);
 export const realLeg = onRoute(REAL_ROUTE, realBetween);
 
-/** Whether Mr. G ties the envelope off at the answer, as a volume */
+/** Whether the Guide ties the envelope off at the answer, as a volume */
 export const tiesOff = (g: GasLeg) => g.law === 'boyle' || g.law === 'combined';
 
-/** The helium's temperature (K) as it arrives: the heater's new setting, if he turns it */
+/** The helium's temperature (K) as it arrives: the heater's new setting, if the Guide turns it */
 export const arrivalTemperature = (g: GasLeg) =>
   g.law === 'combined' ? g.said : g.gasTemperature;
 
@@ -389,7 +389,7 @@ export const startFlight = (g: GasLeg): Flight => ({
   speed: 0,
 });
 
-/** The balloon, tied off at a volume (m³) if Mr. G has tied it */
+/** The balloon, tied off at a volume (m³) if the Guide has tied it */
 export const balloonFor = (g: GasLeg, tiedAt?: number): Balloon => ({
   ...BALLOON,
   payload: g.payload,

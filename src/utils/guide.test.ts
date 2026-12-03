@@ -27,7 +27,7 @@ describe('bubbleDuration', () => {
 });
 
 describe('nextWanderX', () => {
-  it('stays within his patch of the corner', () => {
+  it('stays within its patch of the corner', () => {
     for (const r of [0, 0.25, 0.5, 0.99]) {
       const x = nextWanderX(80, () => r);
       expect(x).toBeGreaterThanOrEqual(0);

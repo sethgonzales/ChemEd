@@ -21,7 +21,7 @@ import {
 } from './balloon-legs';
 const g = boyleLeg(0, 3);
 
-describe('Mr. G’s briefing', () => {
+describe('the Guide’s briefing', () => {
   it('says where we’re going, what’s holding steady, and what to find', () => {
     const text = briefing(g).join(' ');
     expect(text).toMatch(/Red Mesa/);
@@ -85,8 +85,8 @@ const EQUATIONS = {
 const lastNumber = (line: string) =>
   Number(line.match(/= ([\d,.]+) (K|mol)/)![1].replace(/,/g, ''));
 
-describe.each(Object.entries(LEGS))('Mr. G on a %s leg', (law, leg) => {
-  it('names the next stop, and gives only the one number he must', () => {
+describe.each(Object.entries(LEGS))('the Guide on a %s leg', (law, leg) => {
+  it('names the next stop, and gives only the one number it must', () => {
     const text = briefing(leg).join(' ');
     expect(text).toMatch(new RegExp(leg.leg.to.name));
     const numbers = text.match(/[\d,.]*\d/g) ?? [];
@@ -109,7 +109,7 @@ describe.each(Object.entries(LEGS))('Mr. G on a %s leg', (law, leg) => {
   });
 });
 
-describe('what Mr. G says when it goes wrong', () => {
+describe('what the Guide says when it goes wrong', () => {
   const after = (leg: GasLeg, by: number) =>
     verdict(planFlight(leg, rightAnswer(leg) * by), leg);
 
@@ -132,7 +132,7 @@ describe('what Mr. G says when it goes wrong', () => {
   });
 });
 
-describe('Mr. G on a combined gas law leg', () => {
+describe('the Guide on a combined gas law leg', () => {
   const c = combinedLeg(0, 3);
 
   it('names the next stop, and gives only the heater’s new setting', () => {
@@ -171,10 +171,10 @@ describe('Mr. G on a combined gas law leg', () => {
   });
 });
 
-describe('Mr. G on an ideal gas law leg', () => {
+describe('the Guide on an ideal gas law leg', () => {
   const i = idealLeg(0, 3);
 
-  it('names the next stop, and gives only the volume he needs', () => {
+  it('names the next stop, and gives only the volume it needs', () => {
     const text = briefing(i).join(' ');
     expect(text).toMatch(new RegExp(i.leg.to.name));
     const numbers = text.match(/[\d,.]*\d/g) ?? [];
@@ -210,10 +210,10 @@ describe('Mr. G on an ideal gas law leg', () => {
   });
 });
 
-describe('Mr. G on a Dalton’s law leg', () => {
+describe('the Guide on a Dalton’s law leg', () => {
   const d = daltonLeg(0, 3);
 
-  it('names the next stop, and gives only the volume he needs', () => {
+  it('names the next stop, and gives only the volume it needs', () => {
     const text = briefing(d).join(' ');
     expect(text).toMatch(new RegExp(d.leg.to.name));
     const numbers = text.match(/[\d,.]*\d/g) ?? [];
@@ -245,10 +245,10 @@ describe('Mr. G on a Dalton’s law leg', () => {
   });
 });
 
-describe('Mr. G on a real gas leg', () => {
+describe('the Guide on a real gas leg', () => {
   const r = realLeg(0, 3);
 
-  it('names the next stop, and gives only the volume he needs', () => {
+  it('names the next stop, and gives only the volume it needs', () => {
     const text = briefing(r).join(' ');
     expect(text).toMatch(new RegExp(r.leg.to.name));
     const numbers = text.match(/[\d,.]*\d/g) ?? [];
@@ -281,7 +281,7 @@ describe('Mr. G on a real gas leg', () => {
   });
 });
 
-describe('Mr. G when too much bursts the balloon', () => {
+describe('the Guide when too much bursts the balloon', () => {
   const ideal = idealBurstLeg(0, 7);
   const charles = charlesBurstLeg(0, 7);
   const said = (g: GasLeg, by: number) => {

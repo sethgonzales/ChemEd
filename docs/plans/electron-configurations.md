@@ -30,7 +30,7 @@ Two modes, as `Tabs`:
    - **Aufbau:** "3d is filling before 4s is full."
    - **Hund:** "In 2p, put one electron in each box before pairing."
    - **Notation:** "Your notation says 2p³, but the diagram has 2p⁴."
-5. When it's right: Mr. G cheers and the treasure sound plays. **Show answer** fills it in, as in Balancing.
+5. When it's right: the Guide cheers and the treasure sound plays. **Show answer** fills it in, as in Balancing.
 
 ## Engine — `src/utils/electron-configurations.ts` (pure, test-first)
 
@@ -43,7 +43,7 @@ Two modes, as `Tabs`:
 - `ionConfiguration(z, charge)`: electrons leave the highest n first, so Fe²⁺ is [Ar] 3d⁶ and not [Ar] 3d⁴ 4s².
 - `valenceElectrons(z)`.
 
-Data: every element already has a ground-state `electronConfiguration` (including exceptions like Cr and Cu) in `src/constants/elements.ts`. A data test will check that each one has the right electron total and that every place it differs from `aufbauConfiguration` is a known exception. Mr. G's tips for the page go in `src/constants/guide-tips.ts`.
+Data: every element already has a ground-state `electronConfiguration` (including exceptions like Cr and Cu) in `src/constants/elements.ts`. A data test will check that each one has the right electron total and that every place it differs from `aufbauConfiguration` is a known exception. The Guide's tips for the page go in `src/constants/guide-tips.ts`.
 
 ## UI
 
@@ -59,8 +59,8 @@ Data: every element already has a ground-state `electronConfiguration` (includin
 3. **Drop-in animation** (done): on Next only, so picking from the table jumps straight there; reduced motion just shows it.
 4. **Shell view** (done): `ShellDiagram` and Orbitals / Shells tabs above the diagram; the drawing fits its shells (at least four), so heavy atoms fill it too.
 5. **Build** (done): pick on the periodic table (before or after drawing), tap-to-cycle boxes, typed notation, `checkDiagram` (count, Aufbau, Hund, subshell, notation), Check / Show answer / Clear.
-6. **Mr. G** (done): tips for Explore and Build; after Check he cheers (with the treasure sound), passes on the first problem, or asks which element it is; one nudge after a minute of drawing without checking.
-7. **Ions** (done): a − / + charge control under the table (3− to 3+, never removing every electron, back to 0 on a new pick), checked against `ionConfiguration`; a Mr. G tip explains why Fe²⁺ loses 4s first.
+6. **The Guide** (done): tips for Explore and Build; after Check it cheers (with the treasure sound), passes on the first problem, or asks which element it is; one nudge after a minute of drawing without checking.
+7. **Ions** (done): a − / + charge control under the table (3− to 3+, never removing every electron, back to 0 on a new pick), checked against `ionConfiguration`; a the Guide tip explains why Fe²⁺ loses 4s first.
 
 ## Decisions (12 Nov 2026)
 

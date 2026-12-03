@@ -41,7 +41,7 @@ export default function StatesOfMatter() {
     setTemperature((t) => clamp(t, min, max));
   };
 
-  // Mr. G names a phase change once the slider settles in the new phase
+  // The Guide names a phase change once the slider settles in the new phase
   const phase = phaseOf(substance, temperature);
   const hint = phaseHint(substance, temperature);
   const announced = useRef(phase);

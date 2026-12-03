@@ -18,7 +18,7 @@ const flyRight = (s: ReturnType<typeof begin>) =>
   arrive(fly(s, tieOffVolume(gasLeg(s))));
 
 describe('a level of Balloon Riser', () => {
-  it('starts on the first platform with Mr. G’s briefing', () => {
+  it('starts on the first platform with the Guide’s briefing', () => {
     const s = begin();
     expect(s.leg).toBe(0);
     expect(s.phase).toBe('brief');

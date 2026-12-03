@@ -1,8 +1,6 @@
 import {
   Fragment,
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useRef,
   useState,
@@ -10,9 +8,15 @@ import {
 } from 'react';
 import { IconX } from '@tabler/icons-react';
 import GuideDesigner from '~/components/guide-designer';
-import MrG from '~/components/mr-g';
+import {
+  GuideContext,
+  useGuide,
+  type Guide,
+  type Mood,
+  type SayOptions,
+} from '~/components/guide-context';
 import { IN_GAME_PAGES, QUEST_PAGE, WET_LABS } from '~/constants/guide-tips';
-import { PALETTE, type Frame } from '~/constants/mr-g-sprite';
+import { FIXED_COLORS } from '~/constants/guide-parts';
 import {
   UNPROMPTED_GAP_MS,
   WELCOME_DELAY_MS,
@@ -21,41 +25,25 @@ import {
   tipsFor,
   withGreeting,
 } from '~/utils/guide';
-import { randomLook, type GuideLook } from '~/utils/guide-look';
+import YourGuide from '~/components/your-guide';
+import {
+  guideName,
+  randomLook,
+  type GuideFrame,
+  type GuideLook,
+} from '~/utils/guide-look';
 import { loadGuide, saveGuide } from '~/utils/guide-storage';
 import { useEscape } from '~/utils/use-escape';
 import { useMedia } from '~/utils/use-media';
 import { useThunk, useTreasureSound } from '~/utils/sounds';
 
-export type Mood = 'tip' | 'hint' | 'cheer' | 'nudge';
-
 type Message = { text: string; mood: Mood; id: number };
 
-// unprompted: he speaks up without the student asking or acting, so it's rationed
-type SayOptions = { unprompted?: boolean };
-
-type Guide = {
-  say: (text: string, mood?: Mood, options?: SayOptions) => void;
-  visible: boolean; // on screen (desktop, not hidden), so pages can lean on him
-  look: GuideLook | null; // the student's Guide; null until they design one
-  setLook: (look: GuideLook) => void; // changes it everywhere and saves it
-  openDesigner: () => void; // the design screen, to change the Guide
-};
-
-// Without a provider (tests), asking Mr. G to speak does nothing
-const GuideContext = createContext<Guide>({
-  say: () => {},
-  visible: false,
-  look: null,
-  setLook: () => {},
-  openDesigner: () => {},
-});
-
-/** Lets any page ask Mr. G to say something */
-export const useGuide = () => useContext(GuideContext);
+export { useGuide, type Mood };
 
 const HIDDEN_KEY = 'chem.guide.hidden';
-// per browser tab: he introduces himself once and welcomes you to each page once
+// per browser tab: the Guide introduces itself once and welcomes you to each
+// page once
 const GREETED_KEY = 'chem.guide.greeted';
 const WELCOMED_KEY = 'chem.guide.welcomed';
 
@@ -85,7 +73,7 @@ function writeSession(key: string, value: string) {
   try {
     sessionStorage.setItem(key, value);
   } catch {
-    // storage can be blocked; he may just repeat himself
+    // storage can be blocked; the Guide may just repeat itself
   }
 }
 
@@ -97,7 +85,7 @@ function readWelcomed(): string[] {
   }
 }
 
-const OUTLINE = PALETTE.K;
+const OUTLINE = FIXED_COLORS.K;
 const PIXEL = 4; // px per bubble pixel
 
 // The bubble's frame as pixel art: rounded corners, and edges the border
@@ -139,13 +127,15 @@ function SpeechBubble({
     <div
       role="status"
       aria-live="polite"
-      // floats above him, so opening it never moves him
+      // floats above the Guide, so opening it never moves the Guide
       // the frame's border doubles as padding
       className="absolute bottom-full right-0 mb-4 w-64 text-sm leading-[1.3] text-gray-900"
       style={FRAME_STYLE}
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-gray-400">Mr. G:</span>
+        <span className="text-xs font-semibold text-gray-400">
+          {guideName()}:
+        </span>
         <button
           type="button"
           aria-label="Close message"
@@ -157,7 +147,7 @@ function SpeechBubble({
         </button>
       </div>
       <p>{text}</p>
-      {/* pixel tail pointing down at Mr. G; its top row covers the bottom outline */}
+      {/* pixel tail pointing down at the Guide; its top row covers the bottom outline */}
       <svg
         aria-hidden="true"
         width={28}
@@ -181,7 +171,7 @@ function SpeechBubble({
   );
 }
 
-/** Mr. G in the bottom-right corner: desktop only, wandering, talking */
+/** The Guide in the bottom-right corner: desktop only, wandering, talking */
 function Corner({
   page,
   message,
@@ -200,7 +190,7 @@ function Corner({
   hide: (hidden: boolean) => void;
 }) {
   const reducedMotion = useMedia('(prefers-reduced-motion: reduce)');
-  const [frame, setFrame] = useState<Frame>('idle');
+  const [frame, setFrame] = useState<GuideFrame>('idle');
   const [x, setX] = useState(0);
   const [facingLeft, setFacingLeft] = useState(false);
   const xNow = useRef(0);
@@ -220,7 +210,7 @@ function Corner({
     },
     [say],
   );
-  // clicking him cycles through the page's tips
+  // clicking the Guide cycles through the page's tips
   const tip = () => {
     const key = page ?? '';
     const tips = tipsFor(key);
@@ -263,7 +253,8 @@ function Corner({
     return () => clearInterval(timer);
   }, [active]);
 
-  // a short stroll every so often, unless motion is reduced or he's talking
+  // a short stroll every so often, unless motion is reduced or the Guide's
+  // talking
   useEffect(() => {
     if (!active || reducedMotion) return;
     let timer: ReturnType<typeof setTimeout>;
@@ -273,7 +264,7 @@ function Corner({
       timer = setTimeout(() => {
         if (!talking.current) {
           const next = nextWanderX(xNow.current);
-          // he walks leftward out of the corner as x grows
+          // it walks leftward out of the corner as x grows
           setFacingLeft(next > xNow.current);
           xNow.current = next;
           setX(next);
@@ -300,7 +291,7 @@ function Corner({
         onClick={() => hide(false)}
         className="fixed bottom-4 right-4 z-40 rounded-full bg-primary-700 px-3 py-1 text-xs font-semibold text-white shadow-lg hover:bg-primary-800 cursor-pointer"
       >
-        Show Mr. G
+        Show your Guide
       </button>
     );
   }
@@ -308,7 +299,7 @@ function Corner({
   return (
     <div className="fixed bottom-2 right-4 z-40 flex flex-col items-end pointer-events-none">
       <div
-        data-testid="mr-g-walker"
+        data-testid="guide-walker"
         className="relative pointer-events-auto motion-safe:transition-transform motion-safe:duration-[2000ms] motion-safe:ease-linear"
         style={{ transform: `translateX(${-x}px)` }}
       >
@@ -316,11 +307,11 @@ function Corner({
         <div className="group relative w-fit">
           <button
             type="button"
-            aria-label="Mr. G: click for a tip"
+            aria-label="Your Guide: click for a tip"
             onClick={tip}
             className="block cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-white"
           >
-            <MrG
+            <YourGuide
               frame={frame}
               goggles={WET_LABS.includes(page ?? '')}
               cloak={page === QUEST_PAGE}
@@ -329,7 +320,7 @@ function Corner({
           </button>
           <button
             type="button"
-            aria-label="Hide Mr. G"
+            aria-label="Hide your Guide"
             onClick={() => hide(true)}
             className="absolute -top-1 -left-3 rounded-full bg-primary-700 p-0.5 text-white opacity-0 shadow group-hover:opacity-100 focus-visible:opacity-100 cursor-pointer"
           >
@@ -341,7 +332,7 @@ function Corner({
   );
 }
 
-/** Puts Mr. G on every page and lets pages ask him to speak */
+/** Puts the Guide on every page and lets pages ask it to speak */
 export function GuideProvider({
   page,
   children,
@@ -378,7 +369,7 @@ export function GuideProvider({
     try {
       localStorage.setItem(HIDDEN_KEY, String(value));
     } catch {
-      // storage can be blocked; he just won't stay hidden next visit
+      // storage can be blocked; the Guide just won't stay hidden next visit
     }
   };
 
@@ -393,7 +384,7 @@ export function GuideProvider({
         if (last !== null && now - last < UNPROMPTED_GAP_MS) return;
         lastUnprompted.current = now;
       }
-      // successes ring out even on phones, where he isn't on screen; a hint
+      // successes ring out even on phones, where the Guide isn't on screen; a hint
       // the student asked for (by checking) means it isn't right yet
       if (mood === 'cheer') playTreasure();
       else if (mood === 'hint' && !unprompted) playThunk();
@@ -402,7 +393,7 @@ export function GuideProvider({
     [playTreasure, playThunk],
   );
   const close = useCallback(() => setMessage(null), []);
-  // in a game he plays a part in, he's on stage there instead
+  // in a game the Guide plays a part in, it's on stage there instead
   const inGame = IN_GAME_PAGES.includes(page ?? '');
 
   return (

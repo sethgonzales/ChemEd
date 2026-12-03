@@ -38,7 +38,7 @@ export interface QuickQuestion {
   about: string; // what it's drawn from, e.g. a reaction's name
   choices: string[];
   answer: number; // index of the right choice
-  explain: string; // why that's the answer, for Mr. G after a miss
+  explain: string; // why that's the answer, for the Guide after a miss
   topic?: string; // the chamber it's from, in the Alchemist's mixed fight
 }
 

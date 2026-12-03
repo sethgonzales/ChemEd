@@ -399,8 +399,8 @@ export default function LewisBuilder({
           {VERDICT_LABEL[result.verdict] && (
             <p className="font-bold">{VERDICT_LABEL[result.verdict]}</p>
           )}
-          {/* with Mr. G on screen, per-atom details live on the red atoms and
-              in his bubble; only problems with the whole structure stay here */}
+          {/* with the Guide on screen, per-atom details live on the red atoms and
+              in its bubble; only problems with the whole structure stay here */}
           <ul className="space-y-1">
             {result.feedback
               .filter((f) => !guideShowing || f.atom === undefined)

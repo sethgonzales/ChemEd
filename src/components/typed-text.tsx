@@ -51,7 +51,7 @@ function SaidNow({ text }: { text: string }) {
   return <Typed text={text} typed={typedAt(text, ms)} />;
 }
 
-/** A line of Mr. G's, typed out as he says it */
+/** A line of the Guide's, typed out as it's said */
 export function Said({ children }: { children: string }) {
   // a new line starts typing afresh
   return <SaidNow key={children} text={children} />;

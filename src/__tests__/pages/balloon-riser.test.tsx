@@ -79,11 +79,11 @@ describe('Balloon Riser page', () => {
     expect(screen.getByRole('button', { name: /^Real gases/ })).toBeEnabled();
   });
 
-  it('has Mr. G brief the first leg, in the basket and on the radio', async () => {
+  it('has the Guide brief the first leg, in the basket and on the radio', async () => {
     await startBoyle(user());
     expect(screen.getByText(/Next stop: Red Mesa/)).toBeInTheDocument();
     expect(
-      screen.getByRole('img', { name: /Mr\. G in the balloon’s basket/ }),
+      screen.getByRole('img', { name: /Your Guide in the balloon’s basket/ }),
     ).toBeInTheDocument();
     expect(screen.getByText('Leg 1 of 3')).toBeInTheDocument();
   });
@@ -171,7 +171,7 @@ describe('the heater, the burst line and the tank', () => {
     expect(screen.getByText(/T₂ = T₁ × P₂ ÷ P₁/)).toBeInTheDocument();
   });
 
-  it('has Mr. G react the moment it pops, mid-flight', async () => {
+  it('has the Guide react the moment it pops, mid-flight', async () => {
     const u = user();
     await startLevel(u, /^Gay-Lussac’s law/);
     const right = rightAnswer(gayLussacLeg(0, seed));
@@ -204,7 +204,7 @@ describe('the launch field, first thing', () => {
     render(<BalloonRiser />);
     expect(
       screen.getByRole('img', {
-        name: /Mr\. G in the balloon’s basket, at 200 m/,
+        name: /Your Guide in the balloon’s basket, at 200 m/,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/^Morning!/)).toBeInTheDocument();
@@ -340,11 +340,11 @@ describe('between steps', () => {
 });
 
 describe('the answer', () => {
-  it('sits apart from Mr. G’s briefing, with its hint', async () => {
+  it('sits apart from the Guide’s briefing, with its hint', async () => {
     await startBoyle(user());
     const answer = screen.getByRole('group', { name: 'Your answer' });
-    const mrG = screen.getByRole('region', { name: 'Mr. G' });
-    expect(mrG).not.toContainElement(
+    const guide = screen.getByRole('region', { name: 'Your Guide' });
+    expect(guide).not.toContainElement(
       screen.getByRole('textbox', { name: 'Volume to tie off at' }),
     );
     expect(answer).toContainElement(

@@ -45,7 +45,7 @@ describe('CalcPad', () => {
     expect(screen.getByText(/Type a number/)).toBeInTheDocument();
   });
 
-  it('shows Mr. G’s hint on request', async () => {
+  it('shows the Guide’s hint on request', async () => {
     renderPad();
     expect(screen.queryByText('P₁V₁ = P₂V₂')).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Hint' }));

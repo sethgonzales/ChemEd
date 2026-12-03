@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Titrations from '~/pages/titrations';
 
-// record what the page asks Mr. G to say
+// record what the page asks the Guide to say
 const mockSay = jest.fn();
 jest.mock('~/components/guide', () => ({
   useGuide: () => ({ say: mockSay, visible: false }),
@@ -330,7 +330,7 @@ describe('Titrations page: drips and pouring', () => {
   });
 });
 
-describe('Titrations page: Mr. G', () => {
+describe('Titrations page: the Guide', () => {
   it('points out the endpoint at the first colour change', async () => {
     render(<Titrations />);
     // at 25 mL the pH is 7.00, still colourless for phenolphthalein

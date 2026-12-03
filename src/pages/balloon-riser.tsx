@@ -63,7 +63,7 @@ const SCIENTISTS: Record<string, string> = {
 
 const starText = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
-// Mr. G's words float in the sky with no card behind them, part of the
+// the Guide's words float in the sky with no card behind them, part of the
 // scene, in whatever colour the scene gives them
 const IN_SKY = 'bg-transparent p-0 text-inherit';
 
@@ -159,7 +159,7 @@ const DEV_ANSWERS: [string, number][] = [
   ['Fly 10% too low', 0.9],
 ];
 
-/** Mr. G on the radio through a leg: the briefing, the answer, the verdict */
+/** The Guide on the radio through a leg: the briefing, the answer, the verdict */
 function FlightRadio({
   game,
   setGame,

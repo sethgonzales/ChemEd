@@ -214,7 +214,7 @@ describe('Electron Configurations page: Build', () => {
     expect(row).toHaveAttribute('data-problem');
   });
 
-  it('keeps the feedback short while Mr. G is on screen to explain', async () => {
+  it('keeps the feedback short while the Guide is on screen to explain', async () => {
     mockGuideVisible = true;
     await startBuild();
     await userEvent.click(button('Carbon'));
@@ -224,7 +224,7 @@ describe('Electron Configurations page: Build', () => {
     await tap('2p box 1: up');
     await userEvent.click(button('Check'));
 
-    // the row problem goes to Mr. G; the box keeps the rest and points at the red row
+    // the row problem goes to the Guide; the box keeps the rest and points at the red row
     expect(status()).not.toHaveTextContent('In 2p, put one electron');
     expect(status()).toHaveTextContent('Type the notation too');
     expect(status()).toHaveTextContent('Look again at the red row.');
@@ -243,7 +243,7 @@ describe('Electron Configurations page: Build', () => {
     expect(notation()).toHaveValue('');
   });
 
-  it('has Mr. G cheer a correct answer and hint at a wrong one', async () => {
+  it('has the Guide cheer a correct answer and hint at a wrong one', async () => {
     await startBuild();
     await userEvent.click(button('Carbon'));
     await drawCarbon();
@@ -261,7 +261,7 @@ describe('Electron Configurations page: Build', () => {
     );
   });
 
-  it('has Mr. G nudge once after a minute of drawing without checking', async () => {
+  it('has the Guide nudge once after a minute of drawing without checking', async () => {
     jest.useFakeTimers();
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     render(<ElectronConfigurations />);

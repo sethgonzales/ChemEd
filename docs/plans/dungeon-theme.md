@@ -2,7 +2,7 @@
 
 Status: **done** (12 Nov 2026): all five phases built, see Decisions
 
-Make ChemEd feel like a sciencey 8-bit dungeon crawler: each simulation is a chamber to explore, the type and frames look like a retro game, the home cards are colourful pixel art, and the sounds belong in a dungeon. Mr. G already fits this world, so he anchors it.
+Make ChemEd feel like a sciencey 8-bit dungeon crawler: each simulation is a chamber to explore, the type and frames look like a retro game, the home cards are colourful pixel art, and the sounds belong in a dungeon. The Guide already fits this world, so it anchors it.
 
 ## What's there now
 
@@ -10,7 +10,7 @@ Make ChemEd feel like a sciencey 8-bit dungeon crawler: each simulation is a cha
 - **Colours:** six school themes (Default purple, Cougars, Beavers, Raiders, Warriors, Jaguars). Each is a primary and a secondary colour, turned into scales.
 - **Home cards:** a flat coloured box per simulation with an SVG illustration. They grow on hover and play a random wooden **knock**.
 - **Header:** the element tiles play a random **chime** on hover.
-- **8-bit pieces so far:** Mr. G, and his speech bubble's pixel frame.
+- **8-bit pieces so far:** the Guide, and its speech bubble's pixel frame.
 
 ## The look
 
@@ -34,7 +34,7 @@ Make ChemEd feel like a sciencey 8-bit dungeon crawler: each simulation is a cha
 - **Every simulation gets its own colour**, like potions on a shelf: green for States of Matter, blue for Lewis, amber for Reactions, and so on. This makes the cards much more colourful than the current single-colour theme.
 - **Torchlight on hover:** a warm flicker around the door instead of growing. It's off with reduced motion.
 - **Unbuilt simulations** (Electron Configurations, Titrations) get a **sealed door** with "Coming soon", which ticks off that TODO item too.
-- The card art is redrawn as pixel art (pixel maps like Mr. G's), so it matches him.
+- The card art is redrawn as pixel art (pixel maps like the Guide's), so it matches the Guide.
 
 ### 4. Sounds
 
@@ -56,7 +56,7 @@ All made in the browser with Web Audio as now, with no sound files.
 1. **Type and frames** (done): the pixel heading font and `PixelFrame`, applied to `Container`, `Stage`, `Button`, `Dropdown` and `Setting`. Reviewed from screenshots before going further.
 2. **Home map** (done): chamber-door cards with per-simulation colours, torchlight hover and sealed doors.
 3. **Card art** (done): pixel-art illustrations for each simulation.
-4. **Sounds** (done): a "treasure found" arpeggio whenever Mr. G cheers (phones too), a potion bloop on the header tiles, a mute button in the header remembered in the browser, and no hover sounds.
+4. **Sounds** (done): a "treasure found" arpeggio whenever the Guide cheers (phones too), a potion bloop on the header tiles, a mute button in the header remembered in the browser, and no hover sounds.
 5. **Dungeon theme** (done): the new colour theme, and a check that every theme still has enough contrast.
 
 ## Decisions (11 Nov 2026)

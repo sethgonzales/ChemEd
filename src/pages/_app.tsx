@@ -46,7 +46,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <GuideProvider page={router.pathname}>
           <Suspense fallback={<Loading />}>
             <Header page={router.pathname} />
-            {/* on desktop, room at the bottom so pages can scroll clear of Mr. G */}
+            {/* on desktop, room at the bottom so pages can scroll clear of the Guide */}
             <div className="p-6 sm:p-10 md:pb-36 text-secondary-500">
               <Component {...pageProps} />
             </div>

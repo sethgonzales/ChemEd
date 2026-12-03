@@ -7,7 +7,11 @@ import Document from '~/pages/_document';
 
 // next/document's parts need Next's own render; plain tags show what goes in the head
 jest.mock('next/document', () => ({
-  Html: ({ children }: { children: ReactNode }) => <html>{children}</html>,
+  Html: ({ children }: { children: ReactNode }) => (
+    <html lang="en">{children}</html>
+  ),
+  // a stand-in for next/document's Head, so a plain tag is the point here
+  // eslint-disable-next-line @next/next/no-head-element
   Head: ({ children }: { children: ReactNode }) => <head>{children}</head>,
   Main: () => null,
   NextScript: () => null,

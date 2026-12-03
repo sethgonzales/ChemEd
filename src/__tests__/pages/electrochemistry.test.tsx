@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Electrochemistry from '~/pages/electrochemistry';
 
-// record what the page asks Mr. G to say
+// record what the page asks the Guide to say
 const mockSay = jest.fn();
 jest.mock('~/components/guide', () => ({
   useGuide: () => ({ say: mockSay, visible: false }),
@@ -437,7 +437,7 @@ describe('Electrochemistry page: Predict mode', () => {
     await userEvent.click(button('Check'));
   };
 
-  it('sets a challenge, has Mr. G name it, and hides the answer until checked', async () => {
+  it('sets a challenge, has the Guide name it, and hides the answer until checked', async () => {
     render(<Electrochemistry />);
     await predict();
     expect(button('Left electrode: Zinc (Zn)')).toBeInTheDocument();
@@ -460,7 +460,7 @@ describe('Electrochemistry page: Predict mode', () => {
     expect(screen.getByTestId('nernst')).toBeInTheDocument();
   });
 
-  it('works a wrong voltage out, with a hint from Mr. G', async () => {
+  it('works a wrong voltage out, with a hint from the Guide', async () => {
     render(<Electrochemistry />);
     await predict();
     await answer(/Zinc \(left\)/, '1.2');

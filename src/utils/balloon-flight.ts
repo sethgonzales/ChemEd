@@ -19,9 +19,9 @@ import {
 } from '~/utils/balloon-legs';
 
 // A leg flown on the student's answer, which goes in as the control it
-// describes: the volume Mr. G ties off at, the heater's temperature, the
+// describes: the volume the Guide ties off at, the heater's temperature, the
 // helium kept, or where the vent opens. Real physics decides where that
-// takes the balloon; Mr. G only trims an answer that's within rounding.
+// takes the balloon; the Guide only trims an answer that's within rounding.
 
 export type Outcome = 'landed' | 'over' | 'short' | 'burst';
 
@@ -77,7 +77,7 @@ function controlled(g: GasLeg, answer: number): Flight {
 
 /** Where the balloon stops expanding: the height whose air pressure is nRT/V */
 function tiedHeight(g: GasLeg, tiedAt: number) {
-  // at the helium's temperature as it arrives, if Mr. G turns the heater
+  // at the helium's temperature as it arrives, if the Guide turns the heater
   const t = arrivalTemperature(g);
   const now = gasInside(balloonFor(g), {
     ...startFlight(g),
@@ -166,7 +166,7 @@ function unburst(g: GasLeg, answer: number): FlightPlan {
   const error = (tiedAt ?? answer) / rightAnswer(g) - 1;
   const plan = { answer, tiedAt };
   if (Math.abs(error) <= TOLERANCE)
-    // Mr. G trims the last few metres, as a pilot does with ballast
+    // The Guide trims the last few metres, as a pilot does with ballast
     return {
       ...plan,
       outcome: 'landed',
@@ -175,7 +175,7 @@ function unburst(g: GasLeg, answer: number): FlightPlan {
     };
 
   if (g.law === 'gay-lussac') {
-    // too cool, he vents helium it needed, and it sinks once it cools
+    // too cool, the Guide vents helium it needed, and it sinks once it cools
     if (error < 0)
       return {
         ...plan,
@@ -294,7 +294,7 @@ export function flightAt(g: GasLeg, plan: FlightPlan, t: number) {
   };
 }
 
-/** A Gay-Lussac's law leg's helium: the sun heats it, and Mr. G vents at the answer */
+/** A Gay-Lussac's law leg's helium: the sun heats it, and the Guide vents at the answer */
 function sunlit(
   g: GasLeg,
   plan: FlightPlan,
@@ -303,7 +303,7 @@ function sunlit(
 ): Partial<Flight> {
   const t1 = g.gasTemperature;
   const line = burstTemperature(g);
-  // landing, Mr. G vents a touch under the line, leaving room for the arc's
+  // landing, the Guide vents a touch under the line, leaving room for the arc's
   // thinner air up top; otherwise the sun takes it past
   const peak =
     plan.outcome === 'landed'
@@ -323,7 +323,7 @@ function sunlit(
     };
   }
   if (plan.outcome !== 'short') return { gasTemperature: heated };
-  // vented: past the answer he lets helium out to hold the pressure there,
+  // vented: past the answer the Guide lets helium out to hold the pressure there,
   // then over the far side it cools, with too little helium left to stay full
   const cooling = smooth(Math.max(0, (t - (1 - SINK)) / SINK));
   return {

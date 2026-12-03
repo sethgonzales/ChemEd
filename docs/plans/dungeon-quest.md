@@ -6,12 +6,12 @@ A step-by-step dungeon crawl that strings the simulations' quizzes together as l
 
 ## A level
 
-1. **Story wall**: a short scene in the pixel frame, told by Mr. G ("The bridge over the acid moat only holds if the equation balances…"). One screen, with a Begin button. The story is fiction, but any real chemistry it states is cited like the rest of the app.
-2. **Rooms** (2–3): each room is one challenge on the chamber's topic. Solving it opens the door to the next room. A wrong answer shows Mr. G's hint and lets the student try again, with no hearts lost in rooms.
+1. **Story wall**: a short scene in the pixel frame, told by the Guide ("The bridge over the acid moat only holds if the equation balances…"). One screen, with a Begin button. The story is fiction, but any real chemistry it states is cited like the rest of the app.
+2. **Rooms** (2–3): each room is one challenge on the chamber's topic. Solving it opens the door to the next room. A wrong answer shows the Guide's hint and lets the student try again, with no hearts lost in rooms.
 3. **Boss**: a pixel-art boss with an HP bar, and the student's hearts. Each right answer hits the boss and each wrong one costs a heart. Either way a new question follows, so a missed one can't be answered by ruling out choices. Questions get harder as the boss weakens, using the difficulty levels the banks already have (`REACTIONS` and `MOLECULES` both have `level`).
 4. **Loot**: a treasure screen with the treasure sound, a star rating (hearts left) and the next door unsealed.
 
-**Running out of hearts:** the hearts refill and the boss resets with fresh questions. Cleared rooms stay cleared, and Mr. G says what went wrong.
+**Running out of hearts:** the hearts refill and the boss resets with fresh questions. Cleared rooms stay cleared, and the Guide says what went wrong.
 
 ## Challenges
 
@@ -73,18 +73,18 @@ New simulations slot into the order where their topic falls.
 
 ## The look
 
-**The dungeon is dark and spooky.** Inside the quest the Stage is close to black, lit only by Mr. G's lamp and the torches:
+**The dungeon is dark and spooky.** Inside the quest the Stage is close to black, lit only by the Guide's lamp and the torches:
 
-- a warm pool of light around Mr. G
+- a warm pool of light around the Guide
 - torches flickering on the walls
 - slow fog along the floor
 - stone and dripping ooze from the Dungeon theme
 
 The dark comes from an overlay on the theme's own scale, so every theme still works, and the text stays readable on top of it. With reduced motion, the flicker, fog and drips hold still.
 
-**Mr. G is in the corner, in a hooded cape and holding a lamp.** It's a quest-only outfit, the way goggles are for the wet labs (an option for `spriteRows`). On desktop he stays in the bottom-right corner as usual. On phones, the quest is the one page that shows him: a small sprite beside the story text and hints, since he narrates the game.
+**The Guide is in the corner, in a hooded cape and holding a lamp.** It's a quest-only outfit, the way goggles are for the wet labs (the `cloak` option of `YourGuide`). On desktop it stays in the bottom-right corner as usual. On phones, the quest is the one page that shows the Guide: a small sprite beside the story text and hints, since it narrates the game.
 
-**The villains are animated pixel art**, drawn like Mr. G's sprite from pixel maps with their own palettes. Each one is made of its chemistry:
+**The villains are animated pixel art**, drawn like the Guide's sprite from pixel maps with their own palettes. Each one is made of its chemistry:
 
 - **The Element Sphinx**: a stone sphinx with periodic-table tiles for scales
 - **The Orbital Lich**: a skeleton circled by glowing s and p orbital lobes
@@ -104,7 +104,7 @@ The dark comes from an overlay on the theme's own scale, so every theme still wo
 - **hit**: a flash and a shake when the student answers right
 - **defeat**: collapsing into a puff of its substance
 
-The first villain and Mr. G's new outfit get drawn and reviewed from screenshots before the rest, as with the door art.
+The first villain and the Guide's new outfit get drawn and reviewed from screenshots before the rest, as with the door art.
 
 ## How it's built
 
@@ -112,22 +112,22 @@ The first villain and Mr. G's new outfit get drawn and reviewed from screenshots
 - **Progress** saved in the browser for now (cleared chambers, stars), behind a small interface so Firestore can replace it once student logins exist. Later it can feed the avatar builder's achievements.
 - **Page** `/dungeon-quest`, with its own door on the home map. Components: `QuestMap` (chamber doors), `StoryWall`, `Room`, `BossFight`, `Loot`. They follow the shared design (`Container`, `Stage`, `Button`, one accent action).
 - **Interactive rooms** reuse the simulations' components. Where a component is tied to its page, the reusable part gets extracted first.
-- **Sounds and Mr. G**: hits use the treasure sound, misses thunk, and Mr. G narrates, hints and cheers through `useGuide`.
-- **The quest outfit is a layer, not a redrawn Mr. G**, so student avatars can wear it later. Every character sprite shares Mr. G's grid: 20 × 30, with the face at the same rows and columns and the same frames (idle, blink, talk, walk). The outfit takes any such sprite and applies, in order:
+- **Sounds and the Guide**: hits use the treasure sound, misses thunk, and the Guide narrates, hints and cheers through `useGuide`.
+- **The quest outfit is a layer, not a redrawn Guide**, so every student's Guide can wear it. Every character sprite shares the Guide's grid: 20 × 30, with the face at the same rows and columns and the same frames (idle, blink, talk, walk). The outfit takes any such sprite and applies, in order:
   - the hood over the head rows, keeping the face's middle 12 columns
   - the goggles over the eye rows
   - the cloak over the body
   - the lantern in front
   - the sprite's own feet below
 
-  A test runs the outfit on more than one sprite, so it can't quietly depend on Mr. G's pixels. When the avatar builder exists, the student's avatar becomes the hero walking room to room, and Mr. G stays the narrator in the corner.
-- **Villain sprites** in `src/constants/villains/`, with pixel maps and named frames like `mr-g-sprite.ts`, drawn by the shared `PixelArt` component.
+  A test runs the outfit on more than one sprite, so it can't quietly depend on the Guide's pixels. Since 3 Dec 2026 the student designs the Guide, so their own Guide narrates in the cloak.
+- **Villain sprites** in `src/constants/villains/`, with pixel maps and named frames like the Guide's parts (`guide-parts.ts`), drawn by the shared `PixelArt` component.
 - **Phones and accessibility**: tap-only, no timed questions, the boss's and hearts' state announced in a live region, and boss animations off with reduced motion.
 
 ## Phases (each test-first)
 
 1. **Engine**: the state machine, hearts, boss HP and seeded questions, all in pure functions.
-2. **The look**: the dark quest Stage, with lamp light, torches and fog. Mr. G's hooded cape and lamp. The Unbalanced Golem's frames. Reviewed from screenshots before going further.
+2. **The look**: the dark quest Stage, with lamp light, torches and fog. The Guide's hooded cape and lamp. The Unbalanced Golem's frames. Reviewed from screenshots before going further.
 3. **First chamber, Reaction Balancing**: story, two balancer rooms, the Golem fight with quick balancing questions, loot and saved progress. Also the start screen with level picking, the chamber links and the page's door on the home map. Reaction Balancing goes first because its balancer is already self-contained, even though it's fifth in the topic order.
 4. **Question sources for the other simulations**, plus the test that each `ready` simulation has one.
 5. **The other chambers**, one at a time, each with its villain.
@@ -148,9 +148,9 @@ Logins and Firestore progress, avatars and unlocks, free movement around a map, 
 6. **Teacher links:** each chamber has its own link (e.g. `/dungeon-quest?chamber=balancing`) that opens straight to its story wall, so a teacher can send the class to one topic.
 7. **Length:** about 5 minutes per chamber.
 8. **Replays:** cleared chambers can be replayed with new questions for more stars. The best score is kept.
-9. **Look:** dark and spooky, with animated chemistry villains and Mr. G in a hooded cape with a lamp (see The look).
+9. **Look:** dark and spooky, with animated chemistry villains and the Guide in a hooded cape with a lamp (see The look).
 10. **Villains approved** (17 Nov 2026): Seth approved the first sketches of all nine villains ([gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd)). They're drawn on a 40 × 40 grid with an automatic dark outline. Defeat breaks each villain into its substance: gravel, bone dust, steam, loose atoms, yellow sludge, acid, sparks or smoke. Before a villain goes in the app, its chemistry gets cited, for example lead(II) iodide's yellow, and the direction electrons flow in a zinc–copper cell. The Golem's atom colours are art, so the app doesn't call them CPK (decided 17 Nov 2026).
-11. **Mr. G's quest outfit approved** (17 Nov 2026), [gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd): a deep hood that covers his hair and ears, goggles down over his eyes, and a cloak with a gold clasp, closed round the front except for a sliver of coat and flannel at the chest. He holds a flickering lantern in front of him in both hands, a little right of centre.
+11. **The Guide's quest outfit approved** (17 Nov 2026), [gallery](https://claude.ai/artifact/1YeQUEDur3dWx4UB9YcSzd): a deep hood that covers the hair and ears, goggles down over the eyes, and a cloak with a gold clasp, closed round the front except for a sliver of coat and flannel at the chest. It holds a flickering lantern in front of it in both hands, a little right of centre.
 12. **Topics and course** (17 Nov 2026): entering the dungeon, students tick the topics their class has covered and choose General Chemistry or AP Chemistry. The ticked topics decide which chambers, bosses and questions appear, and the course decides how hard the questions are. The final boss asks about the chosen topics only, and stars are kept for each course.
 13. **A new question after a miss** (17 Nov 2026): a wrong answer costs a heart and brings a new question at the same level, so the student can't work through the choices on one question.
 14. **The question sources** (17 Nov 2026), each built from its simulation's data and functions, so an answer always matches what the simulation shows:

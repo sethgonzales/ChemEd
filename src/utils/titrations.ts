@@ -119,7 +119,7 @@ export const checkAnswer = (answer: number, actual: number) =>
   Number.isFinite(answer) &&
   Math.abs(answer - actual) <= ANSWER_TOLERANCE * actual;
 
-/** The flask's colour in words, for screen readers and Mr. G */
+/** The flask's colour in words, for screen readers and the Guide */
 export function indicatorColorName(indicator: Indicator, pH: number) {
   const { low, high, colorNames } = indicator;
   if (pH <= low) return colorNames[0];

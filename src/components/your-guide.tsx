@@ -1,28 +1,26 @@
 import { useEffect, useState } from 'react';
+import { useGuideLook } from '~/components/guide-context';
 import PixelArt from '~/components/pixel-art';
-import {
-  PALETTE,
-  SPRITE_HEIGHT,
-  spriteRows,
-  type Frame,
-} from '~/constants/mr-g-sprite';
 import {
   FLAME_PALETTES,
   QUEST_PALETTE,
   questOutfit,
 } from '~/constants/quest-outfit';
+import {
+  composeGuide,
+  GUIDE_HEIGHT,
+  type GuideFrame,
+} from '~/utils/guide-look';
 import { PIXEL } from '~/utils/pixel';
 import { useMedia } from '~/utils/use-media';
 
-// px. Off the 4px grid on purpose: at 4px pixels he stood 120px tall and got
-// in the way, so he keeps his original size.
-const HEIGHT = 96;
+const HEIGHT = 96; // px: big enough to read, small enough to stay out of the way
 const FLICKER_MS = 150; // between flame colours
 
 interface Props {
-  frame?: Frame;
+  frame?: GuideFrame;
   className?: string;
-  goggles?: boolean; // over his eyes, for a wet lab
+  goggles?: boolean; // down over the eyes, for a wet lab
   cloak?: boolean; // hooded, with a lantern, for the Dungeon Quest
 }
 
@@ -38,29 +36,33 @@ function useFlame(on: boolean) {
   return FLAME_PALETTES[reducedMotion ? 0 : step % FLAME_PALETTES.length];
 }
 
-/** Mr. G as crisp 8-bit pixel art */
-export default function MrG({
+/** The student's own Guide as crisp pixel art, dressed for where it is */
+export default function YourGuide({
   frame = 'idle',
   className,
   goggles = false,
   cloak = false,
 }: Props) {
+  const look = useGuideLook();
   const flame = useFlame(cloak);
+  if (!look) return null; // drawn once mounted, so hydration stays clean
+  // under the hood the goggles stay up, as the cloak's face is drawn bare
+  const { rows, palette } = composeGuide(
+    look,
+    frame,
+    goggles && !cloak ? 'down' : 'up',
+  );
   const label = cloak
-    ? 'Mr. G, in a hooded cloak, carrying a lantern'
+    ? 'Your Guide, in a hooded cloak, carrying a lantern'
     : goggles
-      ? 'Mr. G, wearing safety goggles'
-      : 'Mr. G';
+      ? 'Your Guide, wearing safety goggles'
+      : 'Your Guide';
   return (
     <PixelArt
-      rows={
-        cloak
-          ? questOutfit(spriteRows(frame, false))
-          : spriteRows(frame, goggles)
-      }
-      palette={cloak ? { ...PALETTE, ...QUEST_PALETTE, ...flame } : PALETTE}
+      rows={cloak ? questOutfit(rows) : rows}
+      palette={cloak ? { ...palette, ...QUEST_PALETTE, ...flame } : palette}
       label={label}
-      scale={HEIGHT / (SPRITE_HEIGHT * PIXEL)}
+      scale={HEIGHT / (GUIDE_HEIGHT * PIXEL)}
       className={className}
       data-frame={frame}
     />

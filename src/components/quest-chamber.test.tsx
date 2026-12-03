@@ -39,7 +39,7 @@ jest.mock('~/utils/sounds', () => ({
 }));
 beforeEach(() => Object.values(sounds).forEach((f) => f.mockClear()));
 
-// Mr. G in the corner: on screen on wide screens, away on phones
+// the Guide in the corner: on screen on wide screens, away on phones
 const guide = { say: jest.fn(), visible: false };
 jest.mock('~/components/guide', () => ({
   ...jest.requireActual('~/components/guide'),
@@ -132,7 +132,7 @@ describe('a quest chamber', () => {
     ).toHaveClass('min-h-[28rem]');
   });
 
-  it('opens on Mr. G’s story wall', () => {
+  it('opens on the Guide’s story wall', () => {
     setup();
     expect(screen.getByText(chamber.story[0])).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Begin' })).toBeInTheDocument();
@@ -318,7 +318,7 @@ describe('a quest chamber', () => {
     ).toBeInTheDocument();
   });
 
-  it('costs a heart for a wrong answer, and Mr. G explains it in his speech bubble, not in the scene', async () => {
+  it('costs a heart for a wrong answer, and the Guide explains it in its speech bubble, not in the scene', async () => {
     guide.visible = true;
     setup();
     await walkToBoss();
@@ -332,12 +332,12 @@ describe('a quest chamber', () => {
     expect(scene).not.toHaveTextContent(s.question!.explain);
   });
 
-  it('on a phone, where Mr. G isn’t in the corner, has him explain beside his own small sprite', async () => {
+  it('on a phone, where the Guide isn’t in the corner, it explains beside its own small sprite', async () => {
     setup();
     await walkToBoss();
     const s = atBoss();
     await pickAnswer(s, false);
-    expect(screen.getByRole('note', { name: 'Mr. G' })).toHaveTextContent(
+    expect(screen.getByRole('note', { name: 'Your Guide' })).toHaveTextContent(
       s.question!.explain,
     );
     expect(screen.getByRole('status')).not.toHaveTextContent(

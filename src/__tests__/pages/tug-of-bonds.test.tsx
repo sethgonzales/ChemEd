@@ -46,14 +46,16 @@ describe('Tug of Bonds page', () => {
     expect(music[0]).toBe('tug');
   });
 
-  it('puts Mr. G in the ring as the referee, asking for a call', () => {
+  it('puts the student’s Guide in the ring as the referee, asking for a call', () => {
     render(<TugOfBonds />);
     const ring = screen.getByRole('region', { name: 'The tug of war' });
     expect(
-      within(ring).getByRole('img', { name: /Mr\. G, in a referee’s shirt/ }),
+      within(ring).getByRole('img', {
+        name: /Your Guide, in a referee’s shirt/,
+      }),
     ).toBeInTheDocument();
     expect(
-      within(ring).getByRole('region', { name: 'Mr. G, the referee' }),
+      within(ring).getByRole('region', { name: 'Your Guide, the referee' }),
     ).toHaveTextContent(/call it/i);
   });
 
@@ -162,16 +164,16 @@ describe('Tug of Bonds page', () => {
     expect(screen.queryByText(/0\.93/)).not.toBeInTheDocument();
   });
 
-  it('has Mr. G raise his flag for the winner, and keep it down for a draw', async () => {
+  it('has the Guide raise the flag for the winner, and keep it down for a draw', async () => {
     const u = user();
     render(<TugOfBonds />);
-    const flag = /raising his flag/i;
+    const flag = /raising the flag/i;
     expect(screen.queryByRole('img', { name: flag })).not.toBeInTheDocument();
     await choose(u, 'Left', 'Sodium');
     await choose(u, 'Right', 'Fluorine');
     await tug(u, 'Ionic');
     expect(
-      screen.getByRole('img', { name: /raising his flag for Fluorine/ }),
+      screen.getByRole('img', { name: /raising the flag for Fluorine/ }),
     ).toBeInTheDocument();
     await u.click(screen.getByRole('button', { name: 'Rematch' }));
     await choose(u, 'Left', 'Carbon');
@@ -262,7 +264,7 @@ describe('Tug of Bonds, on a wide screen', () => {
     window.matchMedia = narrow;
   });
 
-  it('plays it all inside the game: the pickers, Mr. G’s words and the calls are on the beach', async () => {
+  it('plays it all inside the game: the pickers, the Guide’s words and the calls are on the beach', async () => {
     const u = user();
     render(<TugOfBonds />);
     const ring = screen.getByRole('region', { name: 'The tug of war' });
@@ -274,7 +276,7 @@ describe('Tug of Bonds, on a wide screen', () => {
     ).toBeInTheDocument();
   });
 
-  it('has each bro say their lines in a bubble by them, not in Mr. G’s column', async () => {
+  it('has each bro say their lines in a bubble by them, not in the Guide’s column', async () => {
     const u = user();
     render(<TugOfBonds />); // sodium on the left, fluorine on the right
     await tug(u, 'Ionic');
@@ -287,15 +289,15 @@ describe('Tug of Bonds, on a wide screen', () => {
     expect(centre(sodium)).toBeLessThan(50);
     expect(centre(fluorine)).toBeGreaterThan(50);
     const column = screen.getByRole('region', {
-      name: 'Mr. G, the referee',
+      name: 'Your Guide, the referee',
     }).parentElement!;
     expect(column).not.toContainElement(sodium);
     expect(column).not.toContainElement(fluorine);
-    // said in the game's text, like Mr. G
+    // said in the game's text, like the Guide's
     expect(sodium).toHaveClass('font-pixel');
   });
 
-  it('keeps the scene its own height: the beach runs on sideways, with a strip for Mr. G’s words', () => {
+  it('keeps the scene its own height: the beach runs on sideways, with a strip for the Guide’s words', () => {
     render(<TugOfBonds />);
     const ring = screen.getByRole('region', { name: 'The tug of war' });
     const [x, y, width, height] = ring
@@ -325,9 +327,11 @@ describe('Tug of Bonds, on a wide screen', () => {
     expect(controls).not.toHaveClass('flex-col');
   });
 
-  it('puts Mr. G’s words in a column at the bottom right, like Balloon Riser’s hints', () => {
+  it('puts the Guide’s words in a column at the bottom right, like Balloon Riser’s hints', () => {
     render(<TugOfBonds />);
-    const words = screen.getByRole('region', { name: 'Mr. G, the referee' });
+    const words = screen.getByRole('region', {
+      name: 'Your Guide, the referee',
+    });
     const column = words.parentElement!;
     expect(column).toHaveClass('bottom-2', 'right-2', 'flex-col', 'text-black');
   });

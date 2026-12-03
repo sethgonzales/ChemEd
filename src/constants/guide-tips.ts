@@ -1,4 +1,5 @@
-// What Mr. G says on each page. The first tip is his welcome; clicking him cycles through the rest.
+// What the Guide says on each page. The first tip is its welcome; clicking the
+// Guide cycles through the rest.
 
 export const PAGE_TIPS: Record<string, string[]> = {
   '/': [
@@ -80,11 +81,12 @@ export const GENERAL_TIPS = [
   'Click me any time for a tip.',
 ];
 
-// pages with chemicals on the bench, where Mr. G wears his goggles over his eyes
+// pages with chemicals on the bench, where the Guide wears its goggles over its
+// eyes
 export const WET_LABS = ['/titrations', '/electrochemistry'];
 
-// the Dungeon Quest, where he wears his hooded cloak and carries a lantern
+// the Dungeon Quest, where the Guide wears a hooded cloak and carries a lantern
 export const QUEST_PAGE = '/dungeon-quest';
 
-// games he plays a part in himself, so he leaves the corner empty there
+// games the Guide plays a part in itself, so the corner stays empty there
 export const IN_GAME_PAGES = ['/balloon-riser', '/tug-of-bonds'];

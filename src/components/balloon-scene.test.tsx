@@ -34,10 +34,10 @@ const gauge = (group: HTMLElement, name: string) =>
   within(group).getByRole('button', { name: new RegExp(`^${name}`) });
 
 describe('BalloonScene', () => {
-  it('has Mr. G riding in the basket', () => {
+  it('has the student’s Guide riding in the basket', () => {
     renderScene();
     expect(
-      screen.getByRole('img', { name: /Mr\. G in the balloon’s basket/ }),
+      screen.getByRole('img', { name: /Your Guide in the balloon’s basket/ }),
     ).toBeInTheDocument();
   });
 
@@ -211,7 +211,7 @@ describe('BalloonScene', () => {
     expect(screen.queryByRole('img', { name: /burst/ })).toBeNull();
   });
 
-  it('holds Mr. G and the controls in the scene', () => {
+  it('holds the Guide and the controls in the scene', () => {
     render(
       <BalloonScene balloon={balloon} flight={flight} distance={0} leg={leg}>
         <p>Morning!</p>
@@ -233,7 +233,7 @@ describe('BalloonScene', () => {
     expect(screen.queryByRole('group', { name: 'The balloon' })).toBeNull();
     expect(screen.queryByRole('group', { name: 'The air here' })).toBeNull();
     expect(
-      screen.getByRole('img', { name: /Mr\. G in the balloon’s basket/ }),
+      screen.getByRole('img', { name: /Your Guide in the balloon’s basket/ }),
     ).toBeInTheDocument();
   });
 });
@@ -251,7 +251,7 @@ describe('BalloonScene, on a wide screen', () => {
     window.matchMedia = narrow;
   });
 
-  it('writes Mr. G’s words across the sky from just past the height ruler, in black for contrast', () => {
+  it('writes the Guide’s words across the sky from just past the height ruler, in black for contrast', () => {
     render(
       <BalloonScene balloon={balloon} flight={flight} distance={0} leg={leg}>
         <p>Next stop: Red Mesa.</p>
@@ -265,7 +265,7 @@ describe('BalloonScene, on a wide screen', () => {
     expect(panel).toHaveClass('text-black');
   });
 
-  it('puts the answer controls apart from Mr. G’s words, down at the bottom right under the gauges, in black', () => {
+  it('puts the answer controls apart from the Guide’s words, down at the bottom right under the gauges, in black', () => {
     render(
       <BalloonScene
         balloon={balloon}
@@ -294,7 +294,7 @@ describe('BalloonScene, on a wide screen', () => {
 });
 
 describe('BalloonScene, on a phone', () => {
-  it('puts the answer controls under the scene, after Mr. G’s words', () => {
+  it('puts the answer controls under the scene, after the Guide’s words', () => {
     render(
       <BalloonScene
         balloon={balloon}

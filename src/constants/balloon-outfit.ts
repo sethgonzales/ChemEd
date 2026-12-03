@@ -1,6 +1,6 @@
 // Balloon Riser outfit: flying goggles pushed up on the forehead, a white
 // scarf and a leather flight jacket. Like the Dungeon Quest's cloak, it's a
-// layer over any character sprite on Mr. G's grid (20 × 30, face on rows
+// layer over any character sprite on the Guide's grid (20 × 30, face on rows
 // 6–15), so a student's avatar can wear it. Only the chest up shows over the
 // basket's rim.
 

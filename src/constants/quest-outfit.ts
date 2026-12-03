@@ -1,7 +1,7 @@
 // Dungeon Quest outfit: a deep hood, goggles down, a cloak closed at the neck
-// and a lantern held in front. It's a layer over any character sprite on Mr.
-// G's grid (20 × 30, face in columns 4–15 of rows 6–15, eyes on row 8, feet
-// on rows 28–29), so student avatars can wear it too.
+// and a lantern held in front. It's a layer over any character sprite on the
+// Guide's grid (20 × 30, face in columns 4–15 of rows 6–15, eyes on row 8,
+// feet on rows 28–29), so every student's Guide can wear it.
 
 export const QUEST_PALETTE = {
   V: '#3b3552', // cloak

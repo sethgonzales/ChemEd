@@ -109,11 +109,11 @@ function Line({ who, said }: { who: string; said: string }) {
   );
 }
 
-/** Mr. G's calls as referee, typed out as he says them */
+/** The Guide's calls as referee, typed out as they're said */
 function Referee({ lines, onSky }: { lines: Call[]; onSky: boolean }) {
   return (
     <section
-      aria-label="Mr. G, the referee"
+      aria-label="Your Guide, the referee"
       className={cn('font-pixel', !onSky && 'bg-primary-700 p-3')}
     >
       <div role="status" className="flex flex-col gap-1.5">
@@ -191,7 +191,7 @@ export default function TugOfBonds() {
   const ionAt =
     phase === 'done' && charges ? (reducedMotion ? 1 : ionClock) : 0;
   const asIon = (s: string) => `${s}${ionCharge(charges![s])}`;
-  // Mr. G's flag goes up for the winner once it's over
+  // the Guide's flag goes up for the winner once it's over
   const flag =
     phase === 'done' && winner
       ? winner === a
@@ -245,7 +245,7 @@ export default function TugOfBonds() {
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          {/* on the sky, Mr. G asks for the call himself */}
+          {/* on the sky, the Guide asks for the call itself */}
           {!onSky && <p className="text-sm">Call it, then hit Go:</p>}
           <div
             role="group"

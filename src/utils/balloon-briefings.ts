@@ -12,7 +12,7 @@ import {
 } from '~/utils/balloon-legs';
 import type { GasUnit } from '~/utils/gas-laws';
 
-// What Mr. G says on a leg. The briefing names the goal and at most the one
+// What the Guide says on a leg. The briefing names the goal and at most the one
 // target the balloon needs: every other value is read off an instrument.
 
 const fmt = (n: number, digits = 0) =>
@@ -56,7 +56,7 @@ export interface Ask {
   label: string; // the calculation pad's
   units: GasUnit[];
   action: string; // the button that flies it
-  flying: string; // what Mr. G says as it goes
+  flying: string; // what the Guide says as it goes
 }
 
 const ASKS: Record<Law, Ask> = {
@@ -113,7 +113,7 @@ const ASKS: Record<Law, Ask> = {
 /** What the calculation pad asks for on this leg */
 export const ask = (g: GasLeg) => ASKS[g.law];
 
-/** What Mr. G shouts the moment the fabric tears */
+/** What the Guide shouts the moment the fabric tears */
 export const POPPED =
   'Pop! The fabric’s torn and the helium’s pouring out. Hold on, we’re coming down!';
 
@@ -251,7 +251,7 @@ export function worked(g: GasLeg): string[] {
       ];
     }
     case 'combined': {
-      const t2 = g.said; // K: he says a whole or half °C, so this is exact
+      const t2 = g.said; // K: the Guide says a whole or half °C, so this is exact
       return [
         'P₁V₁/T₁ = P₂V₂/T₂, so V₂ = P₁V₁T₂ ÷ (P₂T₁)',
         inKelvin,
