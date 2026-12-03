@@ -6,6 +6,8 @@ import {
   WELCOME_DELAY_MS,
 } from '~/utils/guide';
 import { IN_GAME_PAGES, WET_LABS } from '~/constants/guide-tips';
+import { DEFAULT_LOOK, randomLook } from '~/utils/guide-look';
+import { loadGuide, saveGuide } from '~/utils/guide-storage';
 import { GuideProvider, useGuide } from './guide';
 
 const playTreasure = jest.fn();
@@ -352,5 +354,54 @@ describe('Mr. G in the Dungeon Quest', () => {
     expect(screen.getByRole('img', { name: /^Mr\. G/ })).toHaveAccessibleName(
       'Mr. G, in a hooded cloak, carrying a lantern',
     );
+  });
+});
+
+describe('the student’s Guide', () => {
+  const look = { ...randomLook(), face: 'pointed', coat: 'mint' };
+
+  function Look() {
+    const { look, setLook } = useGuide();
+    return (
+      <>
+        <p data-testid="look">{look ? JSON.stringify(look) : 'none'}</p>
+        <button onClick={() => setLook({ ...DEFAULT_LOOK, coat: 'pink' })}>
+          Pink coat
+        </button>
+      </>
+    );
+  }
+
+  beforeEach(() => localStorage.clear());
+
+  it('is the one saved in this browser', () => {
+    saveGuide(look);
+    render(
+      <GuideProvider>
+        <Look />
+      </GuideProvider>,
+    );
+    expect(JSON.parse(screen.getByTestId('look').textContent!)).toEqual(look);
+  });
+
+  it('is none until the student designs one', () => {
+    render(
+      <GuideProvider>
+        <Look />
+      </GuideProvider>,
+    );
+    expect(screen.getByTestId('look')).toHaveTextContent('none');
+  });
+
+  it('changes everywhere at once, and is saved for next time', () => {
+    saveGuide(look);
+    render(
+      <GuideProvider>
+        <Look />
+      </GuideProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Pink coat' }));
+    expect(screen.getByTestId('look')).toHaveTextContent('"coat":"pink"');
+    expect(loadGuide()).toEqual({ ...DEFAULT_LOOK, coat: 'pink' });
   });
 });

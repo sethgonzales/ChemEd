@@ -82,6 +82,20 @@ export function knownLook(look: Partial<GuideLook>): GuideLook {
   ) as unknown as GuideLook;
 }
 
+/** A Guide picked at random: the design screen's first one, and Shuffle */
+export function randomLook(random = Math.random): GuideLook {
+  const keys = Object.keys(DEFAULT_LOOK) as (keyof GuideLook)[];
+  return Object.fromEntries(
+    keys.map((k) => {
+      const ids = Object.keys(CHOICES[k]);
+      return [k, ids[Math.floor(random() * ids.length)]];
+    }),
+  ) as unknown as GuideLook;
+}
+
+/** What the app calls the Guide: one place to change when students can name it */
+export const guideName = () => 'Guide';
+
 type Grid = string[][];
 type Rows = Record<number, string>;
 

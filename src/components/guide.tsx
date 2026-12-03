@@ -20,6 +20,8 @@ import {
   tipsFor,
   withGreeting,
 } from '~/utils/guide';
+import type { GuideLook } from '~/utils/guide-look';
+import { loadGuide, saveGuide } from '~/utils/guide-storage';
 import { useEscape } from '~/utils/use-escape';
 import { useMedia } from '~/utils/use-media';
 import { useThunk, useTreasureSound } from '~/utils/sounds';
@@ -34,10 +36,17 @@ type SayOptions = { unprompted?: boolean };
 type Guide = {
   say: (text: string, mood?: Mood, options?: SayOptions) => void;
   visible: boolean; // on screen (desktop, not hidden), so pages can lean on him
+  look: GuideLook | null; // the student's Guide; null until they design one
+  setLook: (look: GuideLook) => void; // changes it everywhere and saves it
 };
 
 // Without a provider (tests), asking Mr. G to speak does nothing
-const GuideContext = createContext<Guide>({ say: () => {}, visible: false });
+const GuideContext = createContext<Guide>({
+  say: () => {},
+  visible: false,
+  look: null,
+  setLook: () => {},
+});
 
 /** Lets any page ask Mr. G to say something */
 export const useGuide = () => useContext(GuideContext);
@@ -341,6 +350,13 @@ export function GuideProvider({
   const desktop = useMedia('(min-width: 768px)');
   const [hidden, setHidden] = useState(false);
   useEffect(() => setHidden(readHidden()), []);
+  // read after the first paint: the static export can't know it on the server
+  const [look, setLookState] = useState<GuideLook | null>(null);
+  useEffect(() => setLookState(loadGuide()), []);
+  const setLook = useCallback((next: GuideLook) => {
+    setLookState(next);
+    saveGuide(next);
+  }, []);
   const hide = (value: boolean) => {
     setHidden(value);
     try {
@@ -375,7 +391,7 @@ export function GuideProvider({
 
   return (
     <GuideContext.Provider
-      value={{ say, visible: desktop && !hidden && !inGame }}
+      value={{ say, visible: desktop && !hidden && !inGame, look, setLook }}
     >
       {children}
       {!inGame && (

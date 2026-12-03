@@ -21,6 +21,9 @@ import {
   GUIDE_FRAMES,
   GUIDE_HEIGHT,
   GUIDE_WIDTH,
+  guideName,
+  knownLook,
+  randomLook,
   type GuideLook,
 } from './guide-look';
 
@@ -69,6 +72,35 @@ describe('the Guide’s choices', () => {
       composeGuide({ ...DEFAULT_LOOK, hair }, 'idle').rows.join(''),
     );
     expect(new Set(drawn).size).toBe(drawn.length);
+  });
+});
+
+describe('randomLook', () => {
+  it('only ever picks parts the app has', () => {
+    for (let i = 0; i < 200; i++) {
+      const look = randomLook();
+      expect(knownLook(look)).toEqual(look); // nothing fell back
+    }
+  });
+
+  it('can land on every option of every choice', () => {
+    const seen: Record<string, Set<string>> = {};
+    for (let i = 0; i < 2000; i++)
+      for (const [k, id] of Object.entries(randomLook()))
+        (seen[k] ??= new Set()).add(id);
+    expect(seen.build.size).toBe(ids(BUILDS).length);
+    expect(seen.face.size).toBe(ids(FACES).length);
+    expect(seen.skin.size).toBe(ids(SKIN_TONES).length);
+    expect(seen.hair.size).toBe(ids(HAIR_STYLES).length);
+    expect(seen.eyes.size).toBe(ids(EYE_COLORS).length);
+    expect(seen.facialHair.size).toBe(ids(FACIAL_HAIR).length);
+    expect(seen.coat.size).toBe(ids(LAB_COATS).length);
+  });
+});
+
+describe('guideName', () => {
+  it('is "Guide" until students can name theirs', () => {
+    expect(guideName()).toBe('Guide');
   });
 });
 

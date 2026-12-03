@@ -109,11 +109,11 @@ One small key in the browser, `chem.guide`:
 
 Each step is test-first, and each art step is reviewed from screenshots before going further.
 
-1. **Art.** The 3 builds, the skin tones, 2 hair styles, the eye colours, 2 kinds of facial hair, shirt and coat colours and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
-2. **The Guide as data:** the parts, `composeGuide`, `loadGuide` / `saveGuide` and `useGuide()`.
+1. **Art** (done, 3 Dec 2026). The 3 builds, the skin tones, 2 hair styles, the eye colours, 2 kinds of facial hair, shirt and coat colours and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
+2. **The Guide as data** (done, 3 Dec 2026): the parts, `composeGuide`, `loadGuide` / `saveGuide` and `useGuide()`.
 3. **The design screen** and the header button, with the pre-paint check.
 4. **The Guide takes Mr. G's place in the art:** the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
-5. **The rename:** copy, accessible names, identifiers and file names, pronouns reworded, then the code review and the test that keeps "Mr. G" out.
+5. **The rename:** copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
 6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair).
 
 After each step: the TODO and the ChemEd guide brought up to date, then commit and deploy. Steps 4 and 5 should ship together, so the live site never shows a Guide in the art while the copy still says Mr. G.
