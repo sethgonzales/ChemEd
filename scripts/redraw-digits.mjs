@@ -1,4 +1,4 @@
-// Redraws Pixelify Sans's 5, 7 and T and writes the font as WOFF.
+// Redraws Pixelify Sans's 5, 7, T, C and H and writes the font as WOFF.
 // Usage: node scripts/redraw-digits.mjs <dir>/w600.woff src/fonts/pixelify-sans-600.woff
 // The input is a static instance at 400, 500, 600 or 700, as TTF or WOFF
 // (Google Fonts' TTFs, or our own copies), named w400 … w700 in one folder:
@@ -66,6 +66,45 @@ const DIGITS_400 = {
     [525, 631],
     [525, 530],
     [343, 530],
+  ],
+  // its arms end a row in from the top and bottom, leaving the right side
+  // wide open: Pixelify's own C is barely open, so it reads as an O
+  C: [
+    [433, -12],
+    [151, -12],
+    [151, 78],
+    [60, 78],
+    [60, 540],
+    [151, 540],
+    [151, 631],
+    [433, 631],
+    [433, 540],
+    [525, 540],
+    [525, 440],
+    [423, 440],
+    [423, 530],
+    [161, 530],
+    [161, 88],
+    [423, 88],
+    [423, 179],
+    [525, 179],
+    [525, 78],
+    [433, 78],
+  ],
+  // two stems and a straight bar: Pixelify's own H has a point on its bar
+  H: [
+    [161, -12],
+    [60, -12],
+    [60, 631],
+    [161, 631],
+    [161, 359],
+    [423, 359],
+    [423, 631],
+    [525, 631],
+    [525, -12],
+    [423, -12],
+    [423, 260],
+    [161, 260],
   ],
 };
 

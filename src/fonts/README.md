@@ -14,6 +14,11 @@
 - Pixelify steps the ends of its T's bar down, so the T looks rounded on
   top. Our copy redraws the T with a flat bar running its full width over a
   stem in the middle.
+- Pixelify's C is barely open on the right (an eighth of its height), so it
+  read as an O. Our copy ends the C's arms a row in from the top and bottom,
+  leaving the right side open for nearly a third of its height.
+- Pixelify's H has a point rising from the middle of its bar. Our copy
+  redraws the H with a straight bar between the stems.
 - Nothing else is changed.
 - Built by `scripts/redraw-digits.mjs` from static instances at weights 400,
   500, 600 and 700 (Google Fonts' TTFs, or these WOFFs), since the variable

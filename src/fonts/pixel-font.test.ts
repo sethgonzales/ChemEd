@@ -2,10 +2,11 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 import opentype from 'opentype.js';
 
-// Pixelify Sans draws its 5 exactly like an S, its 7 like a wide 1 and its T
-// with ends that step down like a rounded top; our copy redraws all three
+// Pixelify Sans draws its 5 exactly like an S, its 7 like a wide 1, its T
+// with ends that step down like a rounded top, its C barely open, like an O,
+// and its H with a point on the bar; our copy redraws all five
 const WEIGHTS = [400, 500, 600, 700];
-const REDRAWN = '57T';
+const REDRAWN = '57TCH';
 const load = (weight: number) => {
   const file = readFileSync(join(__dirname, `pixelify-sans-${weight}.woff`));
   return opentype.parse(
@@ -68,6 +69,30 @@ describe.each(WEIGHTS)('the pixel font at weight %i', (weight) => {
         expect(c.x).toBeGreaterThanOrEqual(stem.from);
         expect(c.x).toBeLessThanOrEqual(stem.to);
       }
+  });
+
+  it('opens the C wide on the right, so it can’t be mistaken for an O', () => {
+    const glyph = font.charToGlyph('C');
+    const box = glyph.getBoundingBox();
+    const middle = (box.y1 + box.y2) / 2;
+    // the y of each corner on the right edge: the arms above and below the gap
+    const right = (glyph.path.commands as { x?: number; y?: number }[])
+      .filter((c) => c.x === box.x2)
+      .map((c) => c.y!);
+    const upperArm = Math.min(...right.filter((y) => y > middle));
+    const lowerArm = Math.max(...right.filter((y) => y < middle));
+    // nearly a third of the letter's height at every weight, where
+    // Pixelify's was an eighth
+    expect((upperArm - lowerArm) / (box.y2 - box.y1)).toBeGreaterThan(0.3);
+  });
+
+  it('gives the H a straight bar, with no point on it', () => {
+    const glyph = font.charToGlyph('H');
+    const xs = (glyph.path.commands as { x?: number }[])
+      .filter((c) => c.x !== undefined)
+      .map((c) => c.x);
+    // only the stems' outer and inner edges: nothing pokes up from the bar
+    expect(new Set(xs).size).toBe(4);
   });
 
   it('leaves every other character as it was', () => {
