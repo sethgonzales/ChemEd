@@ -10,9 +10,9 @@ Everything here is a creative choice (art, wording, rules), so nothing needs a s
 
 1. **Neutral bodies:** builds, not boy/girl. Anything goes on any build.
 2. **Choices, kept few:** only the options below, each mapped to art stored in the app.
-3. **A first-visit design screen:** a modal that opens on a student's first visit, on any page, and can't be closed until they've designed their Guide. After that, the header has a button to change it.
+3. **Nothing in the way** (changed by Seth, 3 Dec 2026; it was a design screen that couldn't be skipped): a first-time student gets a Guide made at random and goes straight into the app. The Guide's introduction says it can be changed, and the header has a button that opens the design screen.
 4. **No name yet:** it's "Guide". But copy, data and code are written so a name can be added later, picked from a list or typed in.
-5. **A wiped browser starts over:** the design screen opens again. No codes, no accounts.
+5. **A wiped browser starts over:** with a new Guide at random. No codes, no accounts.
 6. **No achievements:** they'd need more stored data than we want. Unlockable hats or coat colours could come back if logins ever do.
 7. **The Guide replaces Mr. G entirely:** in the corner, in every game and in every line of copy. A code review checks that no "Mr. G" is left.
 8. **Minimal storage:** the browser keeps only the student's choices (a handful of short ids). The app holds all the art and assembles the Guide from them.
@@ -66,16 +66,16 @@ One small key in the browser, `chem.guide`:
 
 ## The design screen
 
-- A **modal over the app**, on the first visit, whatever page a student lands on. No close button, and Esc doesn't close it. The only way out is **Let's go!**, which saves the Guide. Focus stays inside it, and the page behind is `inert`.
-- It opens with a randomized Guide, so **Let's go!** works straight away. **Random** picks every choice at once, as often as the student likes, so they never have to pick and choose: Random until one looks good, then Let's go! (Seth, 3 Dec 2026).
+- **On a first visit there's no screen:** the student gets a Guide at random, saved so it stays the same next time, and goes straight into the app. A blocking screen would be a distraction for students trying to get to a simulation (Seth, 3 Dec 2026).
+- **The Guide's introduction** (the first thing it says in a session) tells the student it can be changed: "Hi, I'm your Guide! Click my face at the top of the page to change how I look."
+- **The header button** (the Guide's head, beside the theme, font and sound buttons) opens a **modal over the app**, on the student's Guide. Focus starts inside it, the page behind is `inert`, and Close or Esc closes it without saving. **Let's go!** saves the changes.
+- **Random** picks every choice at once, as often as the student likes, so they never have to pick and choose: Random until one looks good, then Let's go! (Seth, 3 Dec 2026).
 - Laid out like a simulation:
   - A `Stage` with the Guide large, idling and blinking.
-  - `Tabs` for the six choices.
-  - Swatches and part thumbnails as buttons, with accessible names, `aria-pressed` and arrow keys.
+  - `Tabs` grouping the choices: Body, Face, Hair and Clothes.
+  - Swatches and part thumbnails as radio buttons, with accessible names and arrow keys.
   - One row of `Button`s: Random, and Let's go! as the main action.
 - Works on a phone: the Guide on top and the choices scrolling below, all inside the screen.
-- **The header button** (the Guide's head, beside the theme, font and sound buttons) reopens it to make changes. This time it can be closed without saving.
-- **No flash:** the app is a static export, so the first paint can't know whether a Guide is saved. A small pre-paint script, like the theme's, marks the page, so a first-time student sees the design screen and not a glimpse of the app behind it.
 
 ## Mr. G → Guide
 
@@ -102,7 +102,7 @@ One small key in the browser, `chem.guide`:
 
 ## Tests
 
-- Tests that render the `GuideProvider` save a Guide first, so they aren't blocked by the design screen. The design screen's own tests start with none.
+- A first visit is tested with storage cleared: a Guide is made at random and saved, and the app stays usable.
 - `composeGuide(choices, frame)` is pure and is tested on its own.
 
 ## Steps
@@ -111,7 +111,7 @@ Each step is test-first, and each art step is reviewed from screenshots before g
 
 1. **Art** (done, 3 Dec 2026). The 3 builds, the skin tones, 2 hair styles, the eye colours, 2 kinds of facial hair, shirt and coat colours and the 3 goggles, with blink, talk and walk. Seth reviews screenshots, in the corner and in each outfit (cloak, referee, flight jacket, wet-lab goggles), before the rest is drawn.
 2. **The Guide as data** (done, 3 Dec 2026): the parts, `composeGuide`, `loadGuide` / `saveGuide` and `useGuide()`.
-3. **The design screen** and the header button, with the pre-paint check (done, 3 Dec 2026).
+3. **The design screen** and the header button (done, 3 Dec 2026), then made non-blocking: a random Guide on the first visit, and an introduction that says it can be changed.
 4. **The Guide takes Mr. G's place in the art:** the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
 5. **The rename:** copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
 6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair), and a medium style added after review (Seth, 3 Dec 2026).

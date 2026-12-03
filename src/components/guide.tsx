@@ -42,9 +42,6 @@ type Guide = {
   openDesigner: () => void; // the design screen, to change the Guide
 };
 
-// the pre-paint script's mark (guideScript): lifted once there's a Guide
-const uncover = () => delete document.documentElement.dataset.guide;
-
 // Without a provider (tests), asking Mr. G to speak does nothing
 const GuideContext = createContext<Guide>({
   say: () => {},
@@ -363,28 +360,18 @@ export function GuideProvider({
     saveGuide(next);
   }, []);
 
-  // The design screen: 'first' can't be closed until a Guide is made;
-  // 'change' (from the header) can. It opens on the Guide in `draft`.
-  const [designing, setDesigning] = useState<'first' | 'change' | null>(null);
-  const [draft, setDraft] = useState<GuideLook | null>(null);
+  // A first-time student gets a Guide at random, kept from then on, so
+  // nothing stands between them and the app; the header button changes it
   useEffect(() => {
     const saved = loadGuide();
-    setLookState(saved);
-    if (saved) uncover();
-    else {
-      // a Guide made at random, so Let's go! works straight away
-      setDraft(randomLook());
-      setDesigning('first');
-    }
-  }, []);
-  const openDesigner = useCallback(() => {
-    setDraft(look ?? randomLook());
-    setDesigning('change');
-  }, [look]);
+    if (saved) setLookState(saved);
+    else setLook(randomLook());
+  }, [setLook]);
+  const [designing, setDesigning] = useState(false);
+  const openDesigner = useCallback(() => setDesigning(true), []);
   const finishDesign = (made: GuideLook) => {
     setLook(made);
-    setDesigning(null);
-    uncover();
+    setDesigning(false);
   };
   const hide = (value: boolean) => {
     setHidden(value);
@@ -428,11 +415,10 @@ export function GuideProvider({
         openDesigner,
       }}
     >
-      {/* the app, out of reach while the design screen is open; covered by
-          globals.css until a first-time student has made their Guide */}
-      <div data-app inert={designing !== null}>
+      {/* the app, out of reach while the design screen is open */}
+      <div inert={designing}>
         {children}
-        {!inGame && designing !== 'first' && (
+        {!inGame && (
           <Corner
             page={page}
             message={message}
@@ -444,13 +430,11 @@ export function GuideProvider({
           />
         )}
       </div>
-      {designing && draft && (
+      {designing && look && (
         <GuideDesigner
-          initial={draft}
+          initial={look}
           onDone={finishDesign}
-          onCancel={
-            designing === 'change' ? () => setDesigning(null) : undefined
-          }
+          onCancel={() => setDesigning(false)}
         />
       )}
     </GuideContext.Provider>

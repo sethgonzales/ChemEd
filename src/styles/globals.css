@@ -367,13 +367,6 @@ html[data-font='readable'] * {
   --font-pixelify: Arial, Helvetica, sans-serif;
 }
 
-/* A first visit: the app stays covered until the student has designed their
-   Guide, so they see the design screen and not a glimpse of the app first
-   (guideScript sets the mark before the first paint). */
-html[data-guide='new'] [data-app] {
-  visibility: hidden;
-}
-
 body {
   background: var(--color-primary-400);
   color: var(--color-text);

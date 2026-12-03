@@ -31,12 +31,3 @@ export function saveGuide(look: GuideLook) {
     // storage can be blocked; the Guide just won't last past this visit
   }
 }
-
-/**
- * A script for <head> that marks the page before the first paint when there's
- * no Guide to use, so globals.css keeps the app covered for the design screen.
- * It checks what loadGuide checks: a record, of this version.
- */
-export function guideScript() {
-  return `(function(){var s=null;try{s=JSON.parse(localStorage.getItem(${JSON.stringify(GUIDE_KEY)}))}catch(e){}if(!s||typeof s!=='object'||Array.isArray(s)||s.v!==${VERSION})document.documentElement.dataset.guide='new'})()`;
-}

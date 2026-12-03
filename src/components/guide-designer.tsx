@@ -233,11 +233,10 @@ function useBlink() {
 interface Props {
   initial: GuideLook;
   onDone: (look: GuideLook) => void;
-  // changing a Guide later can be called off; designing the first one can't
-  onCancel?: () => void;
+  onCancel: () => void; // closes it without saving
 }
 
-/** Where a student designs their Guide: on a first visit, and from the header */
+/** Where a student changes their Guide, opened from the header */
 export default function GuideDesigner({ initial, onDone, onCancel }: Props) {
   const [look, setLook] = useState(initial);
   const frame = useBlink();
@@ -245,7 +244,7 @@ export default function GuideDesigner({ initial, onDone, onCancel }: Props) {
   const titleId = useId();
   const dialog = useRef<HTMLDivElement>(null);
 
-  useEscape(() => onCancel?.(), !!onCancel);
+  useEscape(onCancel);
   // focus starts in the dialog, and the page behind doesn't scroll
   useEffect(() => {
     dialog.current?.focus();
@@ -281,16 +280,14 @@ export default function GuideDesigner({ initial, onDone, onCancel }: Props) {
               or press Random.
             </p>
           </div>
-          {onCancel && (
-            <button
-              type="button"
-              aria-label="Close"
-              onClick={onCancel}
-              className="rounded-lg p-1 cursor-pointer hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-white"
-            >
-              <IconX size={22} aria-hidden="true" />
-            </button>
-          )}
+          <button
+            type="button"
+            aria-label="Close"
+            onClick={onCancel}
+            className="rounded-lg p-1 cursor-pointer hover:bg-primary-600 focus-visible:outline-2 focus-visible:outline-white"
+          >
+            <IconX size={22} aria-hidden="true" />
+          </button>
         </div>
 
         <div className="flex flex-col gap-4 md:grid md:grid-cols-[auto_1fr] md:items-start">

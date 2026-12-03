@@ -1,5 +1,5 @@
 import { DEFAULT_LOOK, type GuideLook } from '~/utils/guide-look';
-import { GUIDE_KEY, guideScript, loadGuide, saveGuide } from './guide-storage';
+import { GUIDE_KEY, loadGuide, saveGuide } from './guide-storage';
 
 const look: GuideLook = {
   build: 'b2',
@@ -65,39 +65,5 @@ describe('the saved Guide', () => {
     expect(loadGuide()).toBeNull();
     get.mockRestore();
     set.mockRestore();
-  });
-});
-
-describe('guideScript, run before the first paint', () => {
-  const run = () => {
-    delete document.documentElement.dataset.guide;
-    new Function(guideScript())();
-    return document.documentElement.dataset.guide;
-  };
-
-  it('marks the page for a student with no Guide, so the app stays covered', () => {
-    expect(run()).toBe('new');
-  });
-
-  it('leaves the page alone for a student with a Guide', () => {
-    saveGuide(look);
-    expect(run()).toBeUndefined();
-  });
-
-  it('agrees with loadGuide about what counts as saved', () => {
-    for (const saved of ['not json', '[]', JSON.stringify({ v: 2, ...look })]) {
-      localStorage.setItem(GUIDE_KEY, saved);
-      expect(run()).toBe('new');
-    }
-  });
-
-  it('runs even when storage is blocked', () => {
-    const get = jest
-      .spyOn(Storage.prototype, 'getItem')
-      .mockImplementation(() => {
-        throw new Error('blocked');
-      });
-    expect(run()).toBe('new');
-    get.mockRestore();
   });
 });

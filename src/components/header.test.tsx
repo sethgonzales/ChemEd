@@ -136,10 +136,10 @@ describe('the Guide’s button', () => {
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 
-  it('isn’t there before the student has a Guide', () => {
+  it('is there from the first visit, with the Guide made at random', () => {
     renderWithGuide();
     expect(
-      screen.queryByRole('button', { name: 'Change your Guide', hidden: true }),
-    ).not.toBeInTheDocument();
+      screen.getByRole('button', { name: 'Change your Guide' }),
+    ).toBeInTheDocument();
   });
 });

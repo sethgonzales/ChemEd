@@ -59,9 +59,9 @@ describe('tipsFor', () => {
 });
 
 describe('withGreeting', () => {
-  it('introduces him the first time he speaks', () => {
+  it('introduces the Guide the first time it speaks, and says it can be changed', () => {
     expect(withGreeting('Pick a tool.', false)).toBe(
-      "Hi, I'm Mr. G! Pick a tool.",
+      "Hi, I'm your Guide! Click my face at the top of the page to change how I look. Pick a tool.",
     );
   });
 

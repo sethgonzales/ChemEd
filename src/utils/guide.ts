@@ -46,9 +46,14 @@ export function tipsFor(page: string) {
   return PAGE_TIPS[page] ?? GENERAL_TIPS;
 }
 
-/** The first time he speaks in a session, he introduces himself */
+/**
+ * The first time the Guide speaks in a session, it introduces itself, and
+ * says it can be changed: every student starts with one made at random
+ */
 export function withGreeting(text: string, greeted: boolean) {
-  return greeted ? text : `Hi, I'm Mr. G! ${text}`;
+  return greeted
+    ? text
+    : `Hi, I'm your Guide! Click my face at the top of the page to change how I look. ${text}`;
 }
 
 export type GuideMessage = { text: string; mood: 'tip' | 'hint' | 'cheer' };

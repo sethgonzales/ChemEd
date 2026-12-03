@@ -5,7 +5,7 @@ import GuideDesigner from './guide-designer';
 
 const start: GuideLook = { ...DEFAULT_LOOK, hair: 'short', coat: 'white' };
 
-function renderDesigner(onCancel?: () => void) {
+function renderDesigner(onCancel = jest.fn()) {
   const onDone = jest.fn();
   render(<GuideDesigner initial={start} onDone={onDone} onCancel={onCancel} />);
   return onDone;
@@ -112,16 +112,7 @@ describe('the Guide’s design screen', () => {
     expect(onDone).toHaveBeenCalledWith({ ...start, coat: 'lightBlue' });
   });
 
-  it('can’t be closed on a first visit: the only way in is Let’s go!', () => {
-    renderDesigner();
-    expect(
-      screen.queryByRole('button', { name: /close/i }),
-    ).not.toBeInTheDocument();
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-  });
-
-  it('can be closed without saving when changing a Guide later', () => {
+  it('can be closed without saving, with Close or Escape', () => {
     const onCancel = jest.fn();
     const onDone = renderDesigner(onCancel);
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
