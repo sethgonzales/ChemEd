@@ -3,7 +3,7 @@ import Button from '~/components/button';
 import { useGuide } from '~/components/guide';
 import GuideSprite from '~/components/guide-sprite';
 
-const HEAD = 24; // px, to sit in the header row like the icons beside it
+const HEAD = 28; // px; the -my-1 keeps the row as tall as its 20px icons
 
 /** The Guide's head in the header: opens the design screen to change it */
 export default function GuideButton() {
@@ -15,7 +15,7 @@ export default function GuideButton() {
   if (!mounted || !look) return null;
   return (
     <Button onClick={openDesigner}>
-      <GuideSprite look={look} head height={HEAD} className="-my-0.5" />
+      <GuideSprite look={look} head height={HEAD} className="-my-1" />
       <span className="sr-only">Change your Guide</span>
     </Button>
   );

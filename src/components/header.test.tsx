@@ -105,6 +105,20 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'Dungeon' })).toBeInTheDocument();
   });
 
+  it('leaves the theme selector out of the slim header on phones, keeping it on wider screens', () => {
+    // with the Guide's button in the row too, a phone had no room left for it:
+    // it squeezed down to an empty box. It stays at the top of the home page.
+    renderHeader('/tug-of-bonds');
+    const picker = screen.getByRole('button', { name: 'Dungeon' });
+    expect(picker.closest('.hidden.sm\\:block')).not.toBeNull();
+  });
+
+  it('keeps the theme selector on phones at the top of the home page', () => {
+    renderHeader('/');
+    const picker = screen.getByRole('button', { name: 'Dungeon' });
+    expect(picker.closest('.hidden')).toBeNull();
+  });
+
   it('shows a synthetic element’s mass number in brackets', () => {
     renderHeader();
     expect(screen.getByText('[268]')).toBeInTheDocument(); // dubnium

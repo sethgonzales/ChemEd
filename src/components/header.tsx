@@ -106,8 +106,15 @@ export default function Header({ page }: { page: string }) {
             : 'w-full sm:w-auto',
         )}
       >
-        {/* the picker gives way, truncating, so the tiles keep their room */}
-        <div className="flex-1 min-w-0 sm:flex-none">
+        {/* the picker gives way, truncating, so the tiles keep their room.
+            Slim on a phone there's no room left for it at all: it waits at the
+            top of the home page. */}
+        <div
+          className={cn(
+            'flex-1 min-w-0 sm:flex-none',
+            compact && 'hidden sm:block',
+          )}
+        >
           <ThemeSelect />
         </div>
         <FontButton />
