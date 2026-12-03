@@ -20,16 +20,20 @@
 - Pixelify's H has a point rising from the middle of its bar. Our copy
   redraws the H with a straight bar between the stems.
 - Pixelify's 2 is a backwards S, curling back up on the left, and so are its
-  subscript and superscript 2s (H₂O, m²). Ours keep the top arc, then step
-  down diagonally to a flat base across the full width; the small ones are
-  the same drawing on their own smaller grids.
+  subscript and superscript 2s (H₂O, m²). Ours keep the top arc, then a thin
+  staircase, like the z's diagonal, down to a flat base across the full
+  width; the small ones are the same drawing on their own smaller grid.
 - Pixelify's a is an o with a small tail. Ours has a flat top, a straight
   stem down the right and a small bowl at the bottom, open on the left
   between the bowl and the top, and takes the o's width.
 - Nothing else is changed.
 - Built by `scripts/redraw-digits.mjs` from static instances at weights 400,
   500, 600 and 700 (Google Fonts' TTFs, or these WOFFs), since the variable
-  font can't be edited glyph by glyph as easily.
+  font can't be edited glyph by glyph as easily. Rebuilding from these WOFFs
+  gives the same files back, but the small 2s read their grid off their own
+  glyphs, so changing how they're drawn needs Pixelify's originals as input
+  (Google Fonts' TTFs, or these WOFFs from before the 2s were first redrawn,
+  commit 5f86609).
 
 The licence has no Reserved Font Name, so the font keeps its name; this
 note records the change, as the OFL asks.

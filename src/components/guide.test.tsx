@@ -120,6 +120,13 @@ describe('the Guide in the corner', () => {
     expect(bubble()).toHaveTextContent(/^Guide:/);
   });
 
+  it('talks in the pixel font, so the stylized-text setting reaches its bubble', () => {
+    renderGuide();
+    fireEvent.click(screen.getByRole('button', { name: 'Get a hint' }));
+    // font-pixel turns plain when the student picks the readable font
+    expect(bubble()).toHaveClass('font-pixel');
+  });
+
   it('introduces itself with a tip when clicked', () => {
     renderGuide('/lewis-structures');
     fireEvent.click(guide()!);

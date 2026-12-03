@@ -108,19 +108,20 @@ const DIGITS_400 = {
     [423, 260],
     [161, 260],
   ],
-  // the top arc, then steps down diagonally to a flat base across the full
-  // width: Pixelify's own 2 curls back up on the left, a backwards S
+  // the top arc, then a thin staircase down to a flat base across the full
+  // width, each step just touching the next like the z's: Pixelify's own 2
+  // curls back up on the left, a backwards S
   2: [
     [525, -12],
     [60, -12],
     [60, 88],
     [151, 88],
-    [151, 270],
-    [251, 270],
-    [251, 359],
-    [343, 359],
-    [343, 440],
-    [423, 440],
+    [151, 179],
+    [241, 179],
+    [241, 270],
+    [333, 270],
+    [333, 359],
+    [423, 359],
     [423, 530],
     [161, 530],
     [161, 440],
@@ -133,10 +134,10 @@ const DIGITS_400 = {
     [525, 540],
     [525, 350],
     [433, 350],
-    [433, 270],
-    [343, 270],
-    [343, 179],
-    [251, 179],
+    [433, 260],
+    [343, 260],
+    [343, 169],
+    [251, 169],
     [251, 88],
     [525, 88],
   ],
@@ -170,44 +171,55 @@ const DIGITS_400 = {
 };
 
 // The subscript and superscript 2 (H₂O, CO₂, m²) are Pixelify's backwards S
-// too: ours are the 2 above, scaled onto their own smaller grids
-const SMALL_X = {
-  60: 60,
-  151: 106,
-  161: 116,
-  251: 163,
-  343: 210,
-  423: 246,
-  433: 256,
-  525: 303,
-};
-const SUB_Y = {
-  '-12': -13,
-  88: 43,
-  179: 90,
-  270: 136,
-  350: 173,
-  359: 183,
-  440: 219,
-  530: 266,
-  540: 275,
-  631: 322,
-};
+// too. Ours are the same drawing on their own smaller grid, where three
+// steps fit with each sharing only an edge with the next (an overlap would be
+// a whole extra pixel at this size)
+const SMALL_2 = [
+  [303, -13],
+  [60, -13],
+  [60, 43],
+  [106, 43],
+  [106, 90],
+  [153, 90],
+  [153, 136],
+  [210, 136],
+  [210, 183],
+  [246, 183],
+  [246, 266],
+  [116, 266],
+  [116, 219],
+  [60, 219],
+  [60, 275],
+  [106, 275],
+  [106, 322],
+  [256, 322],
+  [256, 275],
+  [303, 275],
+  [303, 173],
+  [256, 173],
+  [256, 126],
+  [210, 126],
+  [210, 90],
+  [163, 90],
+  [163, 43],
+  [303, 43],
+];
+// the superscript sits higher on the same grid
 const SUP_Y = {
-  '-12': 294,
-  88: 350,
-  179: 397,
-  270: 443,
-  350: 480,
-  359: 490,
-  440: 526,
-  530: 573,
-  540: 583,
-  631: 629,
+  '-13': 294,
+  43: 350,
+  90: 397,
+  126: 433,
+  136: 443,
+  173: 480,
+  183: 490,
+  219: 526,
+  266: 573,
+  275: 583,
+  322: 629,
 };
-const scaled = (shape, ys) => shape.map(([x, y]) => [SMALL_X[x], ys[y]]);
-DIGITS_400['₂'] = scaled(DIGITS_400[2], SUB_Y);
-DIGITS_400['²'] = scaled(DIGITS_400[2], SUP_Y);
+DIGITS_400['₂'] = SMALL_2;
+DIGITS_400['²'] = SMALL_2.map(([x, y]) => [x, SUP_Y[y]]);
 
 // the glyphs whose points give each redrawn glyph's grid in every weight
 // (kept the same across the instances of one variable font). After the
@@ -215,7 +227,10 @@ DIGITS_400['²'] = scaled(DIGITS_400[2], SUP_Y);
 // small 2s their middle stem, but its other lines sit apart from theirs in
 // the heavier weights
 const GRID_OF = { '₂': ['₂', '₁'], '²': ['²', '¹'] };
-const MAIN_GRID = ['S', '1', 'o']; // the S for the edges, the 1 for the middle stem, the o for the x-height
+// the S for the edges, the 1 for the middle stem, the o for the x-height and
+// the z for its staircase. The small 2s read their own glyphs, so changing
+// their drawing needs Pixelify's originals as input (see src/fonts/README.md)
+const MAIN_GRID = ['S', '1', 'o', 'z'];
 
 // glyphs that take another's advance width: the a loses Pixelify's tail, so
 // it takes the o's width rather than leave a gap after it

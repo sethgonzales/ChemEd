@@ -128,8 +128,9 @@ function SpeechBubble({
       role="status"
       aria-live="polite"
       // floats above the Guide, so opening it never moves the Guide
-      // the frame's border doubles as padding
-      className="absolute bottom-full right-0 mb-4 w-64 text-sm leading-[1.3] text-gray-900"
+      // the frame's border doubles as padding. In the pixel font, like the
+      // games' talk, so the stylized-text setting reaches it
+      className="absolute bottom-full right-0 mb-4 w-64 font-pixel text-sm font-medium leading-[1.3] text-gray-900"
       style={FRAME_STYLE}
     >
       <div className="flex items-center justify-between">
