@@ -18,8 +18,8 @@ import {
 } from '~/utils/states-of-matter';
 import type { Phase } from '~/utils/guide';
 
-// water's phases first; then every substance, its melting and boiling points,
-// and (AP) the heat a phase change takes
+// how the particles move first; then what a heating curve's parts mean; and
+// (AP) why, and the heat a change of state takes
 export const STATES_LEVELS: Record<Course, [number, number]> = {
   general: [1, 2],
   ap: [2, 3],
@@ -29,12 +29,7 @@ const CLEAR_OF_CHANGE = 5; // °C at least between a question's temperature and 
 const SPREAD = 30; // °C, how far past a change a temperature can be
 const MOLES = [0.5, 1, 2, 3];
 
-const pool = (level: number) =>
-  level === 1 ? SUBSTANCES.filter((s) => s.id === 'water') : SUBSTANCES;
-
 const celsius = (t: number) => `${String(t).replace('-', '−')} °C`;
-const points = (s: Substance) =>
-  `${s.name} melts at ${celsius(s.meltC)} and boils at ${celsius(s.boilC)} at 1 atm`;
 
 const PHASES: Phase[] = ['Solid', 'Liquid', 'Gas'];
 
@@ -50,72 +45,334 @@ function temperatureIn(rng: Rng, s: Substance, phase: Phase) {
   );
 }
 
-/** What phase is X at T °C? */
-export function phaseQuestion(rng: Rng, level: number): QuickQuestion {
-  const s = pick(rng, pool(level));
-  const t = temperatureIn(rng, s, pick(rng, PHASES));
-  const right = phaseOf(s, t);
+// ---- The Wyrm's questions (the boss): the rooms' ideas, put in words, since
+// a boss question has no picture. How the particles move in each state, what
+// a heating curve's flat and sloped parts mean, and (AP) why. Never a
+// melting or boiling point to recall.
+
+const STATES = 'States of matter';
+const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+const MOVES =
+  'A solid’s particles are packed tightly, vibrating in place; a liquid’s stay close but slide past each other; a gas’s are spread out, flying around fast.';
+
+/** A substance's particles move like this: which state is it in? */
+function motionToState(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
+  const phase = pick(rng, PHASES);
   return {
-    prompt: `What phase is ${s.name.toLowerCase()} in at ${celsius(t)} and 1 atm?`,
+    prompt: `A sample of ${s.name.toLowerCase()}: its particles are ${PARTICLE_MOTION[phase]}. Which state of matter is it in?`,
     about: s.name,
-    ...textChoices(rng, right, ['Solid', 'Liquid', 'Gas']),
-    explain: `${points(s)}, so at ${celsius(t)} it’s a ${right.toLowerCase()}.`,
+    ...textChoices(rng, phase, PHASES),
+    explain: MOVES,
   };
 }
 
-/** At what temperature does X melt (or boil)? */
-export function pointQuestion(rng: Rng, level: number): QuickQuestion {
-  const s = pick(rng, pool(level));
-  const boil = rng() < 0.5;
-  const right = boil ? s.boilC : s.meltC;
+/** How do the particles move in a substance's solid, liquid or gas? */
+function stateToMotion(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
+  const phase = pick(rng, PHASES);
   return {
-    prompt: `At what temperature does ${s.name.toLowerCase()} ${boil ? 'boil' : 'melt'} at 1 atm?`,
+    prompt: `How do the particles of ${phase.toLowerCase()} ${s.name.toLowerCase()} move?`,
     about: s.name,
     ...textChoices(
       rng,
-      celsius(right),
-      SUBSTANCES.flatMap((o) => [o.meltC, o.boilC]).map(celsius),
+      capital(PARTICLE_MOTION[phase]),
+      PHASES.map((p) => capital(PARTICLE_MOTION[p])),
     ),
-    explain: `${points(s)}.`,
+    explain: MOVES,
   };
 }
 
-/** How much heat melts (or boils) n mol of X at its melting (boiling) point? */
-export function heatQuestion(rng: Rng, level: number): QuickQuestion {
-  const s = pick(rng, pool(level));
+// the four changes of state between the three, and which way the heat goes:
+// a change absorbs heat on the way up and releases it on the way back down
+const CHANGES = [
+  {
+    name: 'Melting',
+    verb: 'melts',
+    from: 'Solid',
+    to: 'Liquid',
+    takesIn: true,
+  },
+  {
+    name: 'Freezing',
+    verb: 'freezes',
+    from: 'Liquid',
+    to: 'Solid',
+    takesIn: false,
+  },
+  { name: 'Boiling', verb: 'boils', from: 'Liquid', to: 'Gas', takesIn: true },
+  {
+    name: 'Condensing',
+    verb: 'condenses',
+    from: 'Gas',
+    to: 'Liquid',
+    takesIn: false,
+  },
+] as const;
+
+/** The particles go from moving like this to like that: what change is it? */
+function changeFromMotion(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
+  const c = pick(rng, CHANGES);
+  return {
+    prompt: `${s.name}’s particles go from ${PARTICLE_MOTION[c.from]} to ${PARTICLE_MOTION[c.to]}. What change of state is that?`,
+    about: s.name,
+    ...textChoices(
+      rng,
+      c.name,
+      CHANGES.map((o) => o.name),
+    ),
+    explain: `${c.from} to ${c.to.toLowerCase()} is ${c.name.toLowerCase()}. ${MOVES}`,
+  };
+}
+
+const TAKES_IN = 'It takes in heat';
+const GIVES_OUT = 'It gives out heat';
+
+/** Does a change of state take in heat, or give it out? */
+function heatDirection(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
+  const c = pick(rng, CHANGES);
+  return {
+    prompt: `When ${s.name.toLowerCase()} ${c.verb}, does it take in heat or give it out?`,
+    about: s.name,
+    ...textChoices(rng, c.takesIn ? TAKES_IN : GIVES_OUT, [
+      TAKES_IN,
+      GIVES_OUT,
+      'Neither: its temperature stays the same, so no heat moves',
+    ]),
+    explain: c.takesIn
+      ? `${c.name} takes in heat, and the temperature holds steady while it does: the heat goes into changing the state.`
+      : `${c.name} gives out heat, the reverse of ${c.name === 'Freezing' ? 'melting' : 'boiling'}, which takes it in. The temperature holds steady while it does.`,
+  };
+}
+
+// a heating curve from a solid, in order: warming parts and flat parts
+const SLOPES = ['Solid', 'Liquid', 'Gas'] as const;
+const FLATS = ['Melting', 'Boiling'] as const;
+const ORDINAL = ['first', 'second', 'third'];
+
+/** Along the curve's nth sloped (or flat) part, what's going on? */
+function curveStage(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
+  const name = s.name.toLowerCase();
+  const explain = `Heated from a solid, ${name} warms as a solid, melts (a flat part), warms as a liquid, boils (another flat part), then warms as a gas.`;
+  if (rng() < 0.6) {
+    const i = Math.floor(rng() * SLOPES.length);
+    return {
+      prompt: `Heating ${name} from a solid, which state is warming up along the curve’s ${ORDINAL[i]} sloped part?`,
+      about: s.name,
+      ...textChoices(rng, SLOPES[i], PHASES),
+      explain,
+    };
+  }
+  const i = Math.floor(rng() * FLATS.length);
+  return {
+    prompt: `Heating ${name} from a solid, which change of state happens along the curve’s ${ORDINAL[i]} flat part?`,
+    about: s.name,
+    ...textChoices(
+      rng,
+      FLATS[i],
+      CHANGES.map((c) => c.name),
+    ),
+    explain,
+  };
+}
+
+// heat added along a flat part changes the state, not the temperature (latent
+// heat); along a sloped part it raises one state's temperature (sensible heat)
+const FLAT = 'It’s changing state';
+const SLOPED = 'One state is warming up';
+const CURVE_WRONG = [
+  'The particles have stopped moving',
+  'Heat has stopped being added',
+];
+
+function flatPart(rng: Rng): QuickQuestion {
+  return {
+    prompt:
+      'A heating curve goes flat for a while, even though heat is still being added. What’s happening to the substance there?',
+    about: 'Heating curves',
+    ...textChoices(rng, FLAT, [SLOPED, ...CURVE_WRONG]),
+    explain:
+      'Along a flat part it’s melting or boiling: the heat goes into changing its state, so the temperature holds steady until the change is done.',
+  };
+}
+
+function slopedPart(rng: Rng): QuickQuestion {
+  return {
+    prompt:
+      'Along a sloped part of a heating curve, the temperature climbs. What’s happening to the substance there?',
+    about: 'Heating curves',
+    ...textChoices(rng, SLOPED, [FLAT, ...CURVE_WRONG]),
+    explain:
+      'Along a sloped part the heat raises the temperature of one state: solid, liquid or gas. The flat parts between them are where it changes state.',
+  };
+}
+
+/** Which change of state is the higher flat part? (from the substance's data) */
+function higherFlat(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
+  const name = s.name.toLowerCase();
+  return {
+    prompt: `${s.name}’s heating curve has two flat parts. Which change of state is the higher one?`,
+    about: s.name,
+    ...textChoices(rng, 'Boiling', ['Melting', 'Freezing', 'Condensing']),
+    explain: `Heated from a solid, ${name} melts first, at the lower flat part (${celsius(s.meltC)}), then boils at the higher one (${celsius(s.boilC)}).`,
+  };
+}
+
+// a change of state releases heat on the way back down (latent heat)
+function coolingFlat(rng: Rng): QuickQuestion {
+  return {
+    prompt:
+      'Cooling a liquid, the temperature holds steady while it freezes. What’s happening to the heat then?',
+    about: 'Cooling curves',
+    ...textChoices(rng, 'It’s being released as the liquid freezes', [
+      'It’s being absorbed as the liquid freezes',
+      'No heat moves in or out',
+      'The particles have stopped moving',
+    ]),
+    explain:
+      'Freezing releases heat, so the temperature holds steady until it’s all solid. It’s the reverse of melting, which absorbs heat.',
+  };
+}
+
+/** AP: why the temperature doesn't climb while it boils or melts */
+function whyFlat(rng: Rng): QuickQuestion {
+  const melting = rng() < 0.5;
+  return {
+    prompt: `Heat is still being added while a substance ${melting ? 'melts' : 'boils'}, yet its temperature doesn’t rise. Why?`,
+    about: 'Heating curves',
+    ...textChoices(
+      rng,
+      'The heat goes into changing the state, not into raising the temperature',
+      [
+        `The particles stop moving while it ${melting ? 'melts' : 'boils'}`,
+        'The heat escapes as fast as it’s added',
+        'The thermometer can’t read during a change of state',
+      ],
+    ),
+    explain: `While it ${melting ? 'melts' : 'boils'}, the heat absorbed (latent heat) changes its state at a constant temperature.`,
+  };
+}
+
+// evaporating takes energy for the particles to overcome their attractions
+function whyBoilingTakesHeat(rng: Rng): QuickQuestion {
+  return {
+    prompt:
+      'Why does a liquid take in heat as it boils, even though its temperature stays the same?',
+    about: 'Heating curves',
+    ...textChoices(
+      rng,
+      'Its particles need energy to overcome the attractions between them',
+      [
+        'Its particles need energy to get smaller',
+        'Its particles need energy to stop moving',
+        'The heat is stored as a higher temperature',
+      ],
+    ),
+    explain:
+      'To become a gas, the particles have to overcome the attractions holding them close together. That takes energy, though the temperature doesn’t change.',
+  };
+}
+
+/** AP: the boiling flat part is longer: what does that show? */
+function longerFlat(rng: Rng): QuickQuestion {
+  // only where the data says boiling takes more heat
+  const s = pick(
+    rng,
+    SUBSTANCES.filter((o) => o.vaporizationKJ > o.fusionKJ),
+  );
+  return {
+    prompt: `On ${s.name.toLowerCase()}’s heating curve, heated at a steady rate, the boiling flat part is longer than the melting one. What does that show?`,
+    about: s.name,
+    ...textChoices(rng, 'Boiling takes more heat per mole than melting', [
+      'Melting takes more heat per mole than boiling',
+      'It boils at a lower temperature than it melts',
+      'Its particles stop moving while it boils',
+    ]),
+    explain: `How long a flat part lasts is the heat its change takes: ${s.vaporizationKJ} kJ/mol to boil, ${s.fusionKJ} kJ/mol to melt.`,
+  };
+}
+
+/** AP: the heat a flat part takes, n × ΔH, with both ΔH values given */
+function heatSum(rng: Rng): QuickQuestion {
+  const s = pick(rng, SUBSTANCES);
   const n = pick(rng, MOLES);
   const melt = rng() < 0.5;
   const perMole = melt ? s.fusionKJ : s.vaporizationKJ;
   const other = melt ? s.vaporizationKJ : s.fusionKJ;
   const kJ = (q: number) => `${q.toFixed(2)} kJ`;
-  const change = melt ? 'fusion' : 'vaporization';
+  const name = s.name.toLowerCase();
   return {
-    prompt: `How much heat does it take to ${melt ? 'melt' : 'boil'} ${n} mol of ${s.name.toLowerCase()} at its ${melt ? 'melting' : 'boiling'} point?`,
+    prompt: `${s.name}’s ΔH of fusion is ${s.fusionKJ} kJ/mol and its ΔH of vaporization is ${s.vaporizationKJ} kJ/mol. How much heat does it take to ${melt ? 'melt' : 'boil'} ${n} mol of ${name} at its ${melt ? 'melting' : 'boiling'} point?`,
     about: s.name,
     ...numberChoices(
       rng,
       n * perMole,
       [
-        n * other, // the other phase change's enthalpy
+        n * other, // the other change's ΔH
         perMole, // forgetting the moles
         perMole / n,
         2 * n * perMole,
       ],
       kJ,
     ),
-    explain: `Heat = moles × ΔH of ${change}: ${n} mol × ${perMole} kJ/mol = ${kJ(n * perMole)}.`,
+    explain: `${melt ? 'Melting' : 'Boiling'} is the ${melt ? 'fusion' : 'vaporization'} flat part: heat = moles × ΔH = ${n} mol × ${perMole} kJ/mol = ${kJ(n * perMole)}.`,
   };
 }
 
-/** A States of Matter question: heat calculations join in at level 3 */
+/** How the states differ, from the cited descriptions */
+const factQuestion = (facts: () => Fact[]) => (rng: Rng) => {
+  const fact = pick(rng, facts());
+  return {
+    prompt: fact.prompt,
+    about: STATES,
+    ...textChoices(rng, fact.right, fact.wrong ?? PHASES),
+    explain: fact.explain,
+  };
+};
+
+const BOSS_ASKS: Record<number, ((rng: Rng) => QuickQuestion)[]> = {
+  1: [
+    motionToState,
+    stateToMotion,
+    changeFromMotion,
+    heatDirection,
+    factQuestion(() => GENERAL_FACTS),
+  ],
+  2: [
+    motionToState,
+    stateToMotion,
+    changeFromMotion,
+    heatDirection,
+    factQuestion(() => GENERAL_FACTS),
+    flatPart,
+    slopedPart,
+    curveStage,
+    higherFlat,
+    coolingFlat,
+  ],
+  3: [
+    stateToMotion,
+    changeFromMotion,
+    heatDirection,
+    flatPart,
+    slopedPart,
+    curveStage,
+    coolingFlat,
+    factQuestion(() => AP_FACTS),
+    whyFlat,
+    whyBoilingTakesHeat,
+    longerFlat,
+    heatSum,
+  ],
+};
+
+/** A States of Matter question for the Wyrm (the boss) */
 export function statesQuestion(rng: Rng, level: number): QuickQuestion {
-  const kinds =
-    level === 1
-      ? [phaseQuestion]
-      : level === 2
-        ? [phaseQuestion, pointQuestion]
-        : [phaseQuestion, pointQuestion, heatQuestion, heatQuestion];
-  return pick(rng, kinds)(rng, level);
+  return pick(rng, BOSS_ASKS[level])(rng);
 }
 
 // ---- The Wyrm's rooms: what the particles show, reading the heating curve,

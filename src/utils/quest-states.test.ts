@@ -1,61 +1,81 @@
 import { SUBSTANCES } from '~/constants/substances';
 import { createRng } from './quest';
-import {
-  heatQuestion,
-  phaseQuestion,
-  pointQuestion,
-  statesQuestion,
-  statesRooms,
-} from './quest-states';
+import { statesQuestion, statesRooms } from './quest-states';
 import { QUESTION_SOURCES } from './quest-sources';
-import { phaseOf } from './states-of-matter';
+import { PARTICLE_MOTION, phaseOf } from './states-of-matter';
+
+const PHASES = ['Solid', 'Liquid', 'Gas'] as const;
 
 const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1);
 const substance = (about: string) => SUBSTANCES.find((s) => s.name === about)!;
 
-describe('States of Matter questions', () => {
-  it('ask for the phase at a temperature well away from either change', () => {
-    const phases = new Set<string>();
-    for (const level of [1, 2])
-      for (const seed of SEEDS) {
-        const q = phaseQuestion(createRng(seed), level);
-        const s = substance(q.about);
-        if (level === 1) expect(s.id).toBe('water');
-        const t = Number(
-          /at (−?-?\d+) °C/.exec(q.prompt)![1].replace('−', '-'),
-        );
-        expect(Math.abs(t - s.meltC)).toBeGreaterThanOrEqual(3);
-        expect(Math.abs(t - s.boilC)).toBeGreaterThanOrEqual(3);
-        expect(q.choices[q.answer]).toBe(phaseOf(s, t));
-        phases.add(phaseOf(s, t));
+describe('the Wyrm’s questions (the boss)', () => {
+  const asked = (level: number) =>
+    Array.from({ length: 400 }, (_, i) =>
+      statesQuestion(createRng(i + 1), level),
+    );
+
+  it('never just asks for a melting or boiling point', () => {
+    for (const level of [1, 2, 3])
+      for (const q of asked(level)) {
+        expect(q.choices[q.answer]).not.toMatch(/°C$/);
+        expect(q.prompt).not.toMatch(/°C/);
       }
-    expect(phases.size).toBe(3);
   });
 
-  it('ask for a melting or boiling point', () => {
-    for (const seed of SEEDS) {
-      const q = pointQuestion(createRng(seed), 2);
-      const s = substance(q.about);
-      const point = q.prompt.includes('boil') ? s.boilC : s.meltC;
-      expect(q.choices[q.answer]).toBe(`${String(point).replace('-', '−')} °C`);
+  it('asks how the particles move in each state, both ways round', () => {
+    const qs = asked(1);
+    for (const phase of PHASES) {
+      const motion = PARTICLE_MOTION[phase];
+      // from the motion to the state
+      expect(
+        qs.some(
+          (q) => q.prompt.includes(motion) && q.choices[q.answer] === phase,
+        ),
+      ).toBe(true);
+      // and from the state to the motion
+      expect(
+        qs.some(
+          (q) =>
+            q.prompt.includes(phase.toLowerCase()) &&
+            q.choices[q.answer].toLowerCase() === motion,
+        ),
+      ).toBe(true);
     }
   });
 
-  it('work out the heat to melt or boil some moles at the change', () => {
-    for (const seed of SEEDS) {
-      const q = heatQuestion(createRng(seed), 3);
+  it('asks what a heating curve’s flat and sloped parts mean, from level 2', () => {
+    const answers = (level: number) =>
+      new Set(asked(level).map((q) => q.choices[q.answer]));
+    expect(answers(1)).not.toContain('It’s changing state');
+    for (const level of [2, 3]) {
+      expect(answers(level)).toContain('It’s changing state'); // a flat part
+      expect(answers(level)).toContain('One state is warming up'); // a sloped part
+    }
+  });
+
+  it('asks AP for the heat a flat part takes, giving both ΔH values', () => {
+    const sums = asked(3).filter((q) => q.prompt.includes('kJ/mol'));
+    expect(sums.length).toBeGreaterThan(0);
+    for (const q of sums) {
       const s = substance(q.about);
-      const moles = Number(
-        /melt|boil/.test(q.prompt) && /([\d.]+) mol/.exec(q.prompt)![1],
-      );
-      const perMole = q.prompt.includes('melt') ? s.fusionKJ : s.vaporizationKJ;
+      expect(q.prompt).toContain(`${s.fusionKJ} kJ/mol`);
+      expect(q.prompt).toContain(`${s.vaporizationKJ} kJ/mol`);
+      const moles = Number(/([\d.]+) mol of/.exec(q.prompt)![1]);
+      const perMole = q.prompt.includes('to melt')
+        ? s.fusionKJ
+        : s.vaporizationKJ;
       expect(q.choices[q.answer]).toBe(`${(moles * perMole).toFixed(2)} kJ`);
     }
   });
 
-  it('only asks about water at level 1', () => {
-    for (const seed of SEEDS)
-      expect(statesQuestion(createRng(seed), 1).about).toBe('Water');
+  it('keeps every question fair: one right answer among different choices', () => {
+    for (const level of [1, 2, 3])
+      for (const q of asked(level)) {
+        expect(new Set(q.choices).size).toBe(q.choices.length);
+        expect(q.choices[q.answer]).toBeDefined();
+        expect(q.explain).not.toBe('');
+      }
   });
 });
 

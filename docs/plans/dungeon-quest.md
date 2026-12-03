@@ -18,7 +18,7 @@ A step-by-step dungeon crawl that strings the simulations' quizzes together as l
 There are two kinds, both from a shared question bank:
 
 - **Interactive**: the real piece of a simulation, embedded in a room, for example the balancer with its scale, Predict's ion builder or the orbital boxes. Used for rooms, where a slower, richer challenge fits.
-- **Quick**: multiple choice or a short typed answer, generated from the same cited data, for example "Which element is in group 17, period 3?" or "What phase is benzene at 2 °C?". Used for boss hits, so a fight keeps moving.
+- **Quick**: multiple choice or a short typed answer, generated from the same cited data, for example "Which element is in group 17, period 3?" or "How do the particles of liquid benzene move?". Used for boss hits, so a fight keeps moving.
 
 ### The question bank
 
@@ -61,7 +61,7 @@ A chamber takes **about 5 minutes**: a story wall of a few lines, 2 rooms and a 
 | 1 | Periodic Table | Element riddles, trend puzzles | The Element Sphinx |
 | 2 | Electron Configurations | Fill the orbital boxes, write the notation | The Orbital Lich |
 | 3 | Lewis Structures | Valence electrons, draw a molecule | The Bond Weaver |
-| 4 | States of Matter | Phase at a temperature, heating-curve reading | The Frost Wyrm |
+| 4 | States of Matter | How particles move in each state, what a heating curve's flat and sloped parts mean (changed 3 Dec 2026, from recalling melting and boiling points) | The Frost Wyrm |
 | 5 | Reaction Balancing | Balance the bridge, the door seal | The Unbalanced Golem |
 | 6 | Chemical Reactions | Sort a reaction, predict the products | The Precipitate Slime |
 | 7 | Gas Laws (from Balloon Riser, 20 Nov 2026) | A one-law calculation, a combined or ideal calculation | The Pressure Djinn |
