@@ -306,6 +306,43 @@ export const HAIR_STYLES: Record<string, HairStyle> = {
       5: '...KHHHSSSSSSHHHK...',
     },
   },
+  spaceBuns: {
+    id: 'spaceBuns',
+    name: 'Space buns',
+    front: {
+      0: '.KKK.KKKKKKKKKK.KKK.', // a round bun high on each side,
+      1: 'KHHhKHHHHhhHHHHKhHHK', // outlined apart from the hair, and
+      2: 'KHhHKHHHHhhHHHHKHhHK', // out past the goggles
+      3: 'KhHKHHHHhHHhHHHHKHhK', // parted down the middle
+      4: '.KKKHHHhHHHHhHHHKKK.',
+      5: '...KHHhSSSSSShHHK...',
+    },
+  },
+  braids: {
+    id: 'braids',
+    name: 'Braids',
+    front: {
+      1: '....KHHHHhhHHHHK....', // parted in the middle
+      2: '...KHHHHHhhHHHHHK...',
+      3: '...KHHHHhHHhHHHHK...',
+      4: '...KHHHhHHHHhHHHK...',
+      5: '...KHHhSSSSSShHHK...',
+      6: '..KHH..........HHK..',
+      7: '..KHH..........HHK..',
+      8: '..KHH..........HHK..',
+      9: '..KHh..........hHK..', // two braids, plaited, over the shoulders
+      10: '..KhH..........HhK..',
+      11: '..KHh..........hHK..',
+      12: '..KhH..........HhK..',
+      13: '..KHh..........hHK..',
+      14: '..KhH..........HhK..',
+      15: '..KHh..........hHK..',
+      16: '..KhH..........HhK..',
+      17: '..KHh..........hHK..',
+      18: '..KhH..........HhK..',
+      19: '...KK..........KK...',
+    },
+  },
   spiky: {
     id: 'spiky',
     name: 'Spiky',

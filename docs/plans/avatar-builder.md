@@ -23,17 +23,17 @@ Everything here is a creative choice (art, wording, rules), so nothing needs a s
 
 All parts are drawn on the first Guide's 20 × 30 grid with its palette letters, so every outfit that already exists still fits: the wet labs' goggles down, the quest's cloak and lantern, the referee's shirt and flag, the balloon's flight jacket.
 
-| Choice          | Options                                                    | Colour slots it fills                                                      |
-| --------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Body type       | 3 builds                                                   | Outline `K`, legs `P`, shoes `F`                                           |
-| Face shape      | 3 (classic, round, pointed)                                | Outline `K`, skin `S`                                                      |
-| Skin tone       | 8 human tones, plus purple, green and blue for fun         | `S`, `s` (shadow)                                                          |
-| Hair            | 9 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
-| Eye colour      | 6 natural, plus violet, red and gold for fun               | `E`                                                                        |
-| Facial hair     | None, stubble, mustache, goatee, full beard                | `b`, in a shade of the hair colour (not `H`, which the quest's hood hides) |
-| Shirt colour    | 7 (pink added after review)                                | `R`, `r` (the colours the first Guide's flannel used)                                |
-| Lab coat colour | 6                                                          | `C`, `c`                                                                   |
-| Goggles         | 3 kinds (classic, round, visor)                            | `G`, `g`, `L`; up on the head, down over the eyes in wet labs              |
+| Choice          | Options                                                     | Colour slots it fills                                                      |
+| --------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Body type       | 3 builds                                                    | Outline `K`, legs `P`, shoes `F`                                           |
+| Face shape      | 3 (classic, round, pointed)                                 | Outline `K`, skin `S`                                                      |
+| Skin tone       | 8 human tones, plus purple, green and blue for fun          | `S`, `s` (shadow)                                                          |
+| Hair            | 11 styles and bald, in 8 colours (6 natural, pink and blue) | `H`, `h`                                                                   |
+| Eye colour      | 6 natural, plus violet, red and gold for fun                | `E`                                                                        |
+| Facial hair     | None, stubble, mustache, goatee, full beard                 | `b`, in a shade of the hair colour (not `H`, which the quest's hood hides) |
+| Shirt colour    | 7 (pink added after review)                                 | `R`, `r` (the colours the first Guide's flannel used)                      |
+| Lab coat colour | 6                                                           | `C`, `c`                                                                   |
+| Goggles         | 3 kinds (classic, round, visor)                             | `G`, `g`, `L`; up on the head, down over the eyes in wet labs              |
 
 - The eyes' shape, the brows and the mouth are drawn the same for everyone, in one friendly style, so the blink and talk frames work on every combination.
 - Each combination is checked by tests: it fits the grid, the eyes show against every skin tone, and every outfit lays over it cleanly.
@@ -115,7 +115,7 @@ Each step is test-first, and each art step is reviewed from screenshots before g
 3. **The design screen** and the header button (done, 3 Dec 2026), then made non-blocking: a random Guide on the first visit, and an introduction that says it can be changed.
 4. **The student's Guide takes the first Guide's place in the art** (done, 3 Dec 2026): the corner, Tug of Bonds' referee, Balloon Riser's basket and radio, the quest's cloak, the wet labs.
 5. **The rename** (done, 3 Dec 2026): copy, accessible names, identifiers and file names, pronouns reworded, then the code review.
-6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair), and a medium style added after review (Seth, 3 Dec 2026).
+6. ~~**The other 6 hair styles**~~: drawn early, in step 1 (all 8 styles and bald, and all 4 kinds of facial hair), and a medium style added after review (Seth, 3 Dec 2026). Space buns and braids added for more feminine choices (Seth, 3 Dec 2026).
 
 After each step: the TODO and the ChemEd guide brought up to date, then commit and deploy. Steps 4 and 5 should ship together, so the live site never shows a Guide in the art while the copy still uses the old name.
 

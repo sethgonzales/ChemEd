@@ -54,9 +54,11 @@ const shapes: GuideLook[] = ids(BUILDS).flatMap((build) =>
 );
 
 describe('the Guide’s choices', () => {
-  it('offers 9 hair styles and bald, and 4 kinds of facial hair and none', () => {
-    expect(ids(HAIR_STYLES)).toHaveLength(10);
+  it('offers 11 hair styles and bald, and 4 kinds of facial hair and none', () => {
+    expect(ids(HAIR_STYLES)).toHaveLength(12);
     expect(ids(HAIR_STYLES)).toContain('medium');
+    expect(HAIR_STYLES.spaceBuns.name).toBe('Space buns');
+    expect(HAIR_STYLES.braids.name).toBe('Braids');
     expect(ids(HAIR_STYLES)).toContain('bald');
     expect(ids(FACIAL_HAIR)).toHaveLength(5);
     expect(ids(FACIAL_HAIR)).toContain('none');
