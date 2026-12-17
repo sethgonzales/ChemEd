@@ -15,7 +15,7 @@ type Simulation = {
 export const SITE = {
   name: 'ChemEd',
   url: 'https://chem-ed.com',
-  title: 'ChemEd: Free Chemistry Simulations and Games',
+  title: 'ChemEd: Chemistry Simulations and Games',
   summary:
     'Free, interactive chemistry simulations and games for General Chemistry and AP Chemistry: titrations and pH curves, Lewis structures, electron configurations, balancing equations, gas laws, electrochemistry, the periodic table and more.',
 };

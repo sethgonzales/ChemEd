@@ -1,11 +1,9 @@
 import Card from '~/components/card';
-import { GAMES, SIMULATIONS, SITE } from '~/constants';
+import { GAMES, SIMULATIONS } from '~/constants';
 
 export default function Home() {
   return (
     <div className="flex flex-col gap-6">
-      {/* what ChemEd is, in the words people search for */}
-      <p className="max-w-3xl text-sm text-white">{SITE.summary}</p>
       {/* the games first, wide doors: two to a row, three on wide screens */}
       <section
         aria-label="Games"

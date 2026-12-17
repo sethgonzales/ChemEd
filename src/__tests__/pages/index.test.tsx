@@ -5,9 +5,10 @@ import Home from '~/pages/index';
 jest.mock('~/utils/sounds', () => ({ useDoorSound: () => jest.fn() }));
 
 describe('Home page', () => {
-  it('says what ChemEd is, for students and search engines alike', () => {
+  // the site's summary is for search engines, in the head (page-head.tsx)
+  it('shows only the doors, not the search summary', () => {
     render(<Home />);
-    expect(screen.getByText(SITE.summary)).toBeInTheDocument();
+    expect(screen.queryByText(SITE.summary)).toBeNull();
   });
 
   it('puts the games first, apart from the simulations', () => {

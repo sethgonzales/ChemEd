@@ -105,9 +105,9 @@ export const SECTIONS: Section[] = [
     title: 'Around the app',
     part: 'The whole app',
     about: [
-      `The home page is a map of doors: the games first, then the simulations, under one line saying what ChemEd is: “${SITE.summary}” Each door is a link to its page. The header stays at the top of every page, and the Guide, the character each student designs, stands in the bottom-right corner on screens at least 768 px wide.`,
+      `The home page is a map of doors: the games first, then the simulations. Each door is a link to its page. The header stays at the top of every page, and the Guide, the character each student designs, stands in the bottom-right corner on screens at least 768 px wide.`,
       'Every simulation has a title, one line about it, tabs or pickers, a main picture with its readouts, a row of buttons, and settings last. Its sources are at the bottom of the page.',
-      `Every page has its own title, for the browser tab and search results, and its own summary for search results (both in the table of doors below). Shared links use them too. The home page’s are “${SITE.title}” and the line above its doors. The site is at ${SITE.url}; a sitemap lists every built page for search engines.`,
+      `Every page has its own title, for the browser tab and search results, and its own summary for search results (both in the table of doors below). Shared links use them too. The home page’s are “${SITE.title}” and “${SITE.summary}”, which aren’t shown on the page itself. The site is at ${SITE.url}; a sitemap lists every built page for search engines.`,
       'The browser remembers the theme, the font, the volume and mute, the Guide’s look and whether it’s hidden, the Dungeon Quest’s setup and stars, and Balloon Riser’s stars. There are no accounts.',
     ],
     controls: [
