@@ -9,6 +9,9 @@ export default function Document() {
         {/* iPhones otherwise turn numbers like a citation's pages (2832–2838)
             into phone links before React loads, and hydration breaks */}
         <meta name="format-detection" content="telephone=no" />
+        {/* an 8-bit atom; the .ico, the same atom drawn smooth, for older browsers */}
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
         {/* sets the theme's colors before the first paint, so a refresh
             doesn't flash white while React loads */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />

@@ -2,7 +2,7 @@
 // from the app's own code and data; only the descriptions of what things do
 // are written here, and a test checks that every control named still exists.
 
-import { GAMES, SIMULATIONS, SITE } from '~/constants';
+import { GAMES, INFO_PAGES, SIMULATIONS, SITE } from '~/constants';
 import { GENERAL_TIPS, PAGE_TIPS } from '~/constants/guide-tips';
 import { CHAMBERS } from '~/constants/quest-chambers';
 import {
@@ -12,6 +12,7 @@ import {
   POLAR_LINES,
 } from '~/constants/tug-lines';
 import { THEME } from '~/styles/theme';
+import { MAX_FORMS } from '~/utils/lewis-editor';
 import {
   BUILDS,
   EYE_COLORS,
@@ -54,7 +55,7 @@ export interface Control {
 
 export interface Section {
   title: string;
-  part: 'The whole app' | 'Simulations' | 'Games';
+  part: 'The whole app' | 'Featured simulations' | 'Simulations';
   about: string[];
   controls: { title: string; items: Control[] }[];
   answers?: () => string;
@@ -105,12 +106,20 @@ export const SECTIONS: Section[] = [
     title: 'Around the app',
     part: 'The whole app',
     about: [
-      `The home page is a map of doors: the games first, then the simulations. Each door is a link to its page. The header stays at the top of every page, and the Guide, the character each student designs, stands in the bottom-right corner on screens at least 768 px wide.`,
+      `The home page is a map of doors: the featured simulations first (Dungeon Quest, Balloon Riser and Tug of Bonds), then the rest. Each door is a link to its page. The header stays at the top of every page, and the Guide, the character each student designs, stands in the bottom-right corner on screens at least 768 px wide.`,
       'Every simulation has a title, one line about it, tabs or pickers, a main picture with its readouts, a row of buttons, and settings last. Its sources are at the bottom of the page.',
-      `Every page has its own title, for the browser tab and search results, and its own summary for search results (both in the table of doors below). Shared links use them too. The home page’s are “${SITE.title}” and “${SITE.summary}”, which aren’t shown on the page itself. The site is at ${SITE.url}; a sitemap lists every built page for search engines.`,
+      `Every page has its own title, for the browser tab and search results, and its own summary for search results (both in the table of doors below). Shared links use them too. The home page’s are “${SITE.title}” and “${SITE.summary}”, which aren’t shown on the page itself. The site is at ${SITE.url}; a sitemap lists every built page for search engines. The tab’s icon is an 8-bit atom: three crossing orbits around a nucleus, each with an electron.`,
       'The browser remembers the theme, the font, the volume and mute, the Guide’s look and whether it’s hidden, the Dungeon Quest’s setup and stars, and Balloon Riser’s stars. There are no accounts.',
+      `At the bottom of every page, links open About (what ChemEd is, a link to every simulation, and the contact email, ${SITE.contact}) and the Privacy Policy (no accounts, what stays in the browser, and what Google Analytics counts, with its sources). Their search titles are “${INFO_PAGES.map((p) => `${p.searchTitle} | ${SITE.name}`).join('” and “')}”.`,
     ],
     controls: [
+      {
+        title: 'Footer',
+        items: [
+          { name: 'About', does: 'Opens the About page.' },
+          { name: 'Privacy Policy', does: 'Opens the privacy policy.' },
+        ],
+      },
       {
         title: 'Header',
         items: [
@@ -197,7 +206,7 @@ export const SECTIONS: Section[] = [
           {
             name: 'Back arrow',
             find: 'Back to simulations',
-            does: 'Goes back to the home page. In a game it goes back one step.',
+            does: 'Goes back to the home page. In a featured simulation it goes back one step.',
           },
         ],
       },
@@ -222,7 +231,7 @@ export const SECTIONS: Section[] = [
         [
           ...GAMES.map((g) => [
             g.title,
-            'Game',
+            'Featured simulation',
             `${g.searchTitle} | ${SITE.name}`,
             g.summary,
           ]),
@@ -247,6 +256,9 @@ export const SECTIONS: Section[] = [
       component('card', 'Doors'),
       component('container', 'Page header'),
       component('sources', 'Sources footer'),
+      component('site-footer', 'Footer'),
+      page('about', 'About page'),
+      page('privacy', 'Privacy page'),
       util('guide', 'Everything the Guide says about a student’s work'),
     ],
   },
@@ -333,7 +345,7 @@ export const SECTIONS: Section[] = [
     title: 'Lewis Structures',
     part: 'Simulations',
     about: [
-      'Draw is a free drawing board that checks any structure. Quiz sets a molecule or ion from five levels and marks the drawing against its best structure, formal charges and resonance included.',
+      'Draw is a free drawing board that checks any structure. Quiz sets a molecule or ion from five levels and marks the drawing against its best structure, resonance included. Formal charges aren’t marked: Hints shows them, and an ion needs only its overall charge, on its brackets. Any δ marks a student adds must be on the right ends.',
     ],
     controls: [
       {
@@ -402,7 +414,7 @@ export const SECTIONS: Section[] = [
         items: [
           {
             name: 'Add resonance form',
-            does: 'Adds another form, with its own tab.',
+            does: `Adds another form, with its own tab, up to ${MAX_FORMS} (enough for sulfate, which has the most). At ${MAX_FORMS} it’s disabled.`,
           },
           { name: 'Remove form', does: 'Removes the form on show.' },
           {
@@ -441,7 +453,7 @@ export const SECTIONS: Section[] = [
     answers: () =>
       h(4, 'Quiz') +
       p(
-        'The best structure for each molecule, with the formal charges and brackets a student has to mark. For resonance, every form is shown.',
+        'The best structure for each molecule, with its formal charges (for reference: students don’t have to mark them) and the brackets a student has to draw. For resonance, every form is shown.',
       ) +
       lewisKey(),
     dialogue: () =>
@@ -869,7 +881,7 @@ export const SECTIONS: Section[] = [
   },
   {
     title: 'Dungeon Quest',
-    part: 'Games',
+    part: 'Featured simulations',
     about: [
       'A dungeon of chambers, one for each topic. Pick topics and a course at the gate, then a chamber on the map. Each has a story, two or three rooms to solve, and a boss with 5 HP.',
       'Rooms cost nothing to get wrong. At the boss, each right answer takes 1 HP and each wrong one costs a heart, of three. Win for one star per heart left. Lose, and the boss starts over with new questions while the rooms stay solved.',
@@ -1028,7 +1040,7 @@ export const SECTIONS: Section[] = [
   },
   {
     title: 'Balloon Riser',
-    part: 'Games',
+    part: 'Featured simulations',
     about: [
       'The Guide flies a helium balloon from platform to platform, and the student works out the one number it needs. The values aren’t in the question: they’re read off the instruments. The balloon then flies on the answer, right or wrong.',
       'Each level is one gas law and three legs, except Free flight, which mixes laws over five. No misses earns three stars, one or two earns two, and more earns one. Free flight also scores a point a coin and five for each leg landed first time.',
@@ -1119,7 +1131,7 @@ export const SECTIONS: Section[] = [
   },
   {
     title: 'Tug of Bonds',
-    part: 'Games',
+    part: 'Featured simulations',
     about: [
       'Two element bros pull on a rope with a shared pair of electrons in the middle. The student calls the bond first, then watches where the pair goes: it stays in the middle (nonpolar), leans (polar) or is taken (ionic).',
       'Under 0.4 in ΔEN is nonpolar and over 1.8 is ionic. Only clean matches are offered: never two metals, and never a metal and nonmetal that ΔEN alone would call covalent.',

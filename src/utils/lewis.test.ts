@@ -617,6 +617,7 @@ describe('bestStructures', () => {
   });
 });
 
+// formal charges are for the hints: a student marks only an ion's overall charge
 describe('assessStructure, leaving formal-charge marks ungraded', () => {
   const hydronium = MOLECULES.find((m) => m.id === 'hydronium')!;
   const drawn = (bracket: boolean): LewisStructure => ({
@@ -624,20 +625,29 @@ describe('assessStructure, leaving formal-charge marks ungraded', () => {
     ...(bracket ? { bracket: { charge: 1 } } : {}),
   });
 
-  it('asks for the O’s +1 mark by default', () => {
-    expect(assessStructure(drawn(true), hydronium).verdict).toBe('valid');
+  it('passes the right structure without the O’s +1 mark', () => {
+    expect(assessStructure(drawn(true), hydronium).verdict).toBe('best');
   });
 
-  it('passes the right structure without it when marks are off', () => {
-    expect(
-      assessStructure(drawn(true), hydronium, { chargeMarks: false }).verdict,
-    ).toBe('best');
+  it('doesn’t mind a formal-charge mark either', () => {
+    const marked = withMarks(drawn(true), { 0: { charge: 1 } });
+    expect(assessStructure(marked, hydronium).verdict).toBe('best');
   });
 
   it('still wants an ion in brackets with its overall charge', () => {
+    expect(assessStructure(drawn(false), hydronium).verdict).toBe('valid');
+  });
+
+  it('still corrects a δ mark on the wrong end of a polar bond', () => {
+    const backwards = withMarks(drawn(true), { 0: { partial: '+' } });
+    expect(assessStructure(backwards, hydronium).verdict).toBe('valid');
+  });
+
+  it('leaves δ marks to the quest’s own rules when they’re off', () => {
+    const backwards = withMarks(drawn(true), { 0: { partial: '+' } });
     expect(
-      assessStructure(drawn(false), hydronium, { chargeMarks: false }).verdict,
-    ).toBe('valid');
+      assessStructure(backwards, hydronium, { partialMarks: false }).verdict,
+    ).toBe('best');
   });
 });
 
@@ -725,15 +735,10 @@ describe('assessStructure', () => {
     expect(result.feedback[0].message).toBe(sulfurDioxide.note);
   });
 
-  it('asks for formal charge marks on an otherwise correct structure', () => {
+  it('asks an otherwise correct ion only for its brackets, not formal charges', () => {
     const result = assessStructure(nitrate, nitrateMolecule);
     expect(result.verdict).toBe('valid');
-    expect(result.feedback.map((f) => f.kind)).toEqual([
-      'charge-mark',
-      'charge-mark',
-      'charge-mark',
-      'bracket',
-    ]);
+    expect(result.feedback.map((f) => f.kind)).toEqual(['bracket']);
   });
 
   it('passes on checkStructure problems as invalid', () => {

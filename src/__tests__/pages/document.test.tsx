@@ -18,6 +18,16 @@ jest.mock('next/document', () => ({
 }));
 
 describe('the page head', () => {
+  it('gives the tab ChemEd’s icon, with the old one for browsers without SVG icons', () => {
+    const html = renderToStaticMarkup(<Document />);
+    expect(html).toContain(
+      '<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>',
+    );
+    expect(html).toContain(
+      '<link rel="icon" href="/favicon.ico" sizes="any"/>',
+    );
+  });
+
   it('stops phones turning numbers into phone links, which breaks hydration', () => {
     // Safari on iPhone linked a citation's page range (2832–2838) before React
     // loaded, so the page no longer matched what React expected

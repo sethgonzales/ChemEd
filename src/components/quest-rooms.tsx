@@ -219,8 +219,8 @@ function LewisRoom({ seed, course, room, onSolve, onMiss }: RoomProps) {
       key={here.molecule.id}
       molecule={here.molecule}
       start="empty"
-      // the structure's the puzzle; marking formal charges on top is fiddly
-      chargeMarks={false}
+      // the structure's the puzzle; δ marks on top are fiddly
+      partialMarks={false}
       settings={settings}
       onSettings={(change) => setSettings((now) => ({ ...now, ...change }))}
       onCheck={(verdict) => (lewisOpens(verdict) ? onSolve() : onMiss?.())}

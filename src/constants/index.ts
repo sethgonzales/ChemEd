@@ -1,24 +1,46 @@
 import type { DoorArtName } from '~/constants/door-art';
 
-type Simulation = {
+type Page = {
   title: string;
   path: string;
-  art: DoorArtName; // the picture inside its door on the home page
-  color: string; // its own color, like potions on a shelf
-  ready: boolean; // unbuilt ones get a sealed door
   // what search results show: the heading (before " | ChemEd") and summary
   searchTitle: string;
   summary: string;
+};
+
+type Simulation = Page & {
+  art: DoorArtName; // the picture inside its door on the home page
+  color: string; // its own color, like potions on a shelf
+  ready: boolean; // unbuilt ones get a sealed door
 };
 
 // The whole site, as search results show its home page
 export const SITE = {
   name: 'ChemEd',
   url: 'https://chem-ed.com',
-  title: 'ChemEd: Chemistry Simulations and Games',
+  title: 'ChemEd: Interactive Chemistry Simulations',
   summary:
-    'Free, interactive chemistry simulations and games for General Chemistry and AP Chemistry: titrations and pH curves, Lewis structures, electron configurations, balancing equations, gas laws, electrochemistry, the periodic table and more.',
+    'Free, interactive chemistry simulations for General Chemistry and AP Chemistry: titrations and pH curves, Lewis structures, electron configurations, balancing equations, gas laws, electrochemistry, the periodic table and more.',
+  contact: 'sethgonzales157@gmail.com',
 };
+
+// About and Privacy, linked from the bottom of every page
+export const INFO_PAGES: Page[] = [
+  {
+    title: 'About',
+    path: '/about',
+    searchTitle: 'About ChemEd',
+    summary:
+      'What ChemEd is, who it’s for, where its facts come from, and how to get in touch.',
+  },
+  {
+    title: 'Privacy',
+    path: '/privacy',
+    searchTitle: 'Privacy Policy',
+    summary:
+      'ChemEd has no accounts and asks for no personal information. What it keeps in your browser, and what Google Analytics counts.',
+  },
+];
 
 export const SIMULATIONS: Simulation[] = [
   {
@@ -49,7 +71,7 @@ export const SIMULATIONS: Simulation[] = [
     ready: true,
     searchTitle: 'Lewis Structure Drawing Tool and Practice',
     summary:
-      'Draw Lewis structures with atoms, bonds and lone pairs and check them, or practice with a quiz that marks formal charges and resonance.',
+      'Draw Lewis structures with atoms, bonds and lone pairs and check them, or practice with a quiz on ions, resonance and formal charge.',
   },
   {
     title: 'Electron Configurations',
@@ -112,9 +134,9 @@ export const GAMES: Simulation[] = [
     art: 'dungeon',
     color: '#64748b', // slate, like the dungeon's stone
     ready: true,
-    searchTitle: 'Dungeon Quest: Chemistry Dungeon Game',
+    searchTitle: 'Dungeon Quest: Chemistry Dungeon Simulation',
     summary:
-      'A chemistry dungeon game: solve rooms and beat bosses with questions on the periodic table, Lewis structures, gas laws, titrations, electrochemistry and more, for General Chemistry or AP.',
+      'A chemistry dungeon simulation: solve rooms and beat bosses with questions on the periodic table, Lewis structures, gas laws, titrations, electrochemistry and more, for General Chemistry or AP.',
   },
   {
     title: 'Balloon Riser',
@@ -122,9 +144,9 @@ export const GAMES: Simulation[] = [
     art: 'balloon',
     color: '#0ea5e9', // sky
     ready: true,
-    searchTitle: 'Balloon Riser: Gas Laws Game',
+    searchTitle: 'Balloon Riser: Gas Laws Simulation',
     summary:
-      'A gas laws game: read a balloon’s instruments and work out Boyle’s, Charles’s, Gay-Lussac’s, Avogadro’s, combined, ideal gas or Dalton’s law to fly it from platform to platform.',
+      'A gas laws simulation: read a balloon’s instruments and work out Boyle’s, Charles’s, Gay-Lussac’s, Avogadro’s, combined, ideal gas or Dalton’s law to fly it from platform to platform.',
   },
   {
     title: 'Tug of Bonds',
@@ -132,8 +154,8 @@ export const GAMES: Simulation[] = [
     art: 'tug',
     color: '#84cc16', // lime, like fluorine
     ready: true,
-    searchTitle: 'Tug of Bonds: Electronegativity and Bond Polarity Game',
+    searchTitle: 'Tug of Bonds: Electronegativity and Bond Polarity Simulation',
     summary:
-      'A bond polarity game: call the bond between two atoms (nonpolar covalent, polar covalent or ionic) from their electronegativity difference, then watch where the shared electrons go.',
+      'A bond polarity simulation: call the bond between two atoms (nonpolar covalent, polar covalent or ionic) from their electronegativity difference, then watch where the shared electrons go.',
   },
 ];

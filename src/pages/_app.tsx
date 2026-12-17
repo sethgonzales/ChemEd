@@ -5,6 +5,7 @@ import { GA_ID, analyticsOn, analyticsScript } from '~/utils/analytics';
 import ClickSounds from '~/components/click-sounds';
 import { GuideProvider } from '~/components/guide';
 import PageHead from '~/components/page-head';
+import SiteFooter from '~/components/site-footer';
 import { ThemeProvider } from '~/styles/theme-provider';
 import '~/styles/globals.css';
 
@@ -52,6 +53,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
             {/* on desktop, room at the bottom so pages can scroll clear of the Guide */}
             <div className="p-6 sm:p-10 md:pb-36 text-secondary-500">
               <Component {...pageProps} />
+              <SiteFooter />
             </div>
           </Suspense>
         </GuideProvider>

@@ -3,6 +3,7 @@ import {
   editorReducer,
   emptyEditor,
   formsReducer,
+  MAX_FORMS,
   skeletonEditor,
 } from './lewis-editor';
 import { electronsUsed } from './lewis';
@@ -364,6 +365,17 @@ describe('formsReducer', () => {
     expect(s.forms[1].structure.atoms[0].lonePairs).toBe(1);
     expect(s.forms[1].structure.arrows ?? []).toEqual([]);
     expect(s.forms[1].history).toEqual([]);
+  });
+
+  // six covers every quiz molecule: sulfate has the most best forms, six
+  it('stops adding forms at six', () => {
+    let s = one;
+    for (let i = 0; i < 8; i++) s = formsReducer(s, { type: 'addForm' });
+    expect(s.forms).toHaveLength(MAX_FORMS);
+    expect(MAX_FORMS).toBe(6);
+    expect(
+      Math.max(...MOLECULES.map((m) => m.answers.length)),
+    ).toBeLessThanOrEqual(MAX_FORMS);
   });
 
   it('switches between forms', () => {

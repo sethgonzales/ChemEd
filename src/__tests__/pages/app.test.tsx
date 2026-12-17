@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import type { AppProps } from 'next/app';
 import App from '~/pages/_app';
 import { pageMeta } from '~/utils/seo';
@@ -22,5 +22,17 @@ describe('App', () => {
     } as unknown as AppProps;
     render(<App {...props} />);
     expect(document.title).toBe(pageMeta('/titrations').title);
+  });
+
+  it('links to About and the privacy policy at the bottom of every page', () => {
+    const props = {
+      Component: () => <p>A page</p>,
+      pageProps: {},
+      router: { pathname: '/titrations' },
+    } as unknown as AppProps;
+    render(<App {...props} />);
+    expect(
+      screen.getByRole('link', { name: 'Privacy Policy' }),
+    ).toHaveAttribute('href', '/privacy');
   });
 });

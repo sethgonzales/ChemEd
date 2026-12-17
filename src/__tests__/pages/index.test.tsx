@@ -11,9 +11,9 @@ describe('Home page', () => {
     expect(screen.queryByText(SITE.summary)).toBeNull();
   });
 
-  it('puts the games first, apart from the simulations', () => {
+  it('puts the featured simulations first, apart from the rest', () => {
     render(<Home />);
-    const games = screen.getByRole('region', { name: 'Games' });
+    const games = screen.getByRole('region', { name: 'Featured simulations' });
     const sims = screen.getByRole('region', { name: 'Simulations' });
     expect(
       games.compareDocumentPosition(sims) & Node.DOCUMENT_POSITION_FOLLOWING,

@@ -224,7 +224,7 @@ describe('the Lewis Structures rooms', () => {
       screen.getByRole('button', { name: 'Check your work' }),
     );
     expect(assessed).toHaveBeenCalled();
-    expect(assessed.mock.calls.at(-1)![2]).toEqual({ chargeMarks: false });
+    expect(assessed.mock.calls.at(-1)![2]).toEqual({ partialMarks: false });
   });
 
   describe('AP’s last room: the best structure by formal charge', () => {

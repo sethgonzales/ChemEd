@@ -6,7 +6,7 @@ export default function Home() {
     <div className="flex flex-col gap-6">
       {/* the games first, wide doors: two to a row, three on wide screens */}
       <section
-        aria-label="Games"
+        aria-label="Featured simulations"
         className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
       >
         {GAMES.map((game) => (

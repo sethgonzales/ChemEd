@@ -440,22 +440,21 @@ describe('Lewis Structures page: quiz', () => {
       expect(screen.queryByRole('button', { name: /^Marks on/ })).toBeNull();
     });
 
-    it('asks for formal charges and brackets on an ion', async () => {
+    // formal charges are in the hints; only the ion's overall charge is marked
+    it('asks for brackets on an ion, but not its formal charges', async () => {
       renderQuiz();
       await pick('3', 'ammonium');
       const feedback = await checkWork();
       expect(feedback).toHaveTextContent('Almost');
-      expect(feedback).toHaveTextContent("Mark N's formal charge (+1).");
+      expect(feedback).not.toHaveTextContent('formal charge');
       expect(feedback).toHaveTextContent(
         'Draw a polyatomic ion in brackets with its overall charge (+).',
       );
     });
 
-    it('marks an ion correct once its charges and brackets are right', async () => {
+    it('marks an ion correct once its brackets are right', async () => {
       renderQuiz();
       await pick('3', 'ammonium');
-      await userEvent.click(tool('Positive charge'));
-      await userEvent.click(atom('N'));
       await userEvent.click(tool('Ion brackets'));
       await userEvent.click(drawing());
       await userEvent.click(tool('Positive charge'));
@@ -572,6 +571,16 @@ describe('Lewis Structures page: quiz', () => {
         screen.getByRole('tablist', { name: 'Resonance forms' }),
       ).getByRole('tab', { name });
     const ooBonds = () => screen.getAllByRole('button', { name: /^O–O/ });
+
+    it('stops at six forms, and says so by disabling Add resonance form', async () => {
+      renderQuiz();
+      const add = screen.getByRole('button', {
+        name: 'Add resonance form',
+      });
+      for (let i = 0; i < 5; i++) await userEvent.click(add);
+      expect(tab('Form 6')).toBeInTheDocument();
+      expect(add).toBeDisabled();
+    });
 
     /** Ozone form 1: O=O–O⁻ with the central O⁺ (atom 0 central, 1 and 2 outer) */
     async function ozoneFormOne() {

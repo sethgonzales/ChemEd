@@ -1,6 +1,6 @@
-import { GAMES, SIMULATIONS, SITE } from '~/constants';
+import { GAMES, INFO_PAGES, SIMULATIONS, SITE } from '~/constants';
 
-const PAGES = [...GAMES, ...SIMULATIONS];
+const PAGES = [...GAMES, ...SIMULATIONS, ...INFO_PAGES];
 
 type Meta = {
   title: string;
@@ -29,7 +29,9 @@ export function pageMeta(path: string): Meta {
 export function sitemapXml() {
   const urls = [
     `${SITE.url}/`,
-    ...PAGES.filter((p) => p.ready).map((p) => `${SITE.url}${p.path}`),
+    ...PAGES.filter((p) => !('ready' in p) || p.ready).map(
+      (p) => `${SITE.url}${p.path}`,
+    ),
   ];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

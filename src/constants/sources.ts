@@ -289,6 +289,26 @@ const ALL = {
     url: 'https://www.bipm.org/en/publications/si-brochure',
     accessed: '2026-11-18',
   },
+  gaDataCollection: {
+    topic:
+      'What Google Analytics collects by default (number of users, session statistics, approximate location, browser and device), and its random client ID in a first-party cookie named _ga',
+    author: 'Google',
+    year: 2026,
+    title: 'Data collection',
+    publisher: 'Analytics Help',
+    url: 'https://support.google.com/analytics/answer/11593727',
+    accessed: '2026-12-16',
+  },
+  gaSafeguarding: {
+    topic:
+      'Google Analytics does not log or store IP addresses, and visitors may disable or delete its cookies',
+    author: 'Google',
+    year: 2026,
+    title: 'Safeguarding your data',
+    publisher: 'Analytics Help',
+    url: 'https://support.google.com/analytics/answer/6004245',
+    accessed: '2026-12-16',
+  },
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof ALL;

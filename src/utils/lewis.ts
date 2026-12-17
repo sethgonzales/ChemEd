@@ -573,15 +573,18 @@ const showCharge = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 
 /**
  * Problems with the charge and δ marks a student wrote: charges must match
- * the formal charges, and δ− goes on the more electronegative end of a polar
- * bond. δ marks are optional.
+ * the formal charges (unless formalCharges is off), and δ− goes on the more
+ * electronegative end of a polar bond. δ marks are optional.
  */
-export function checkMarks(s: LewisStructure): Feedback[] {
+export function checkMarks(
+  s: LewisStructure,
+  { formalCharges = true }: { formalCharges?: boolean } = {},
+): Feedback[] {
   const feedback: Feedback[] = [];
   for (const atom of s.atoms) {
     const written = atom.marks?.charge ?? 0;
     const actual = formalCharge(s, atom.id);
-    if (written !== actual) {
+    if (formalCharges && written !== actual) {
       const message =
         actual === 0
           ? `${atom.symbol}'s formal charge is 0, so it needs no charge mark.`
@@ -656,13 +659,13 @@ export function checkBrackets(s: LewisStructure, charge: number): Feedback[] {
 
 /** How a student's structure compares with a molecule's accepted answers. */
 export interface AssessOptions {
-  chargeMarks?: boolean; // grade the atoms' formal-charge marks (default true)
+  partialMarks?: boolean; // grade any δ marks written (default true)
 }
 
 export function assessStructure(
   s: LewisStructure,
   molecule: Molecule,
-  { chargeMarks = true }: AssessOptions = {},
+  { partialMarks = true }: AssessOptions = {},
 ): { verdict: Verdict; feedback: Feedback[] } {
   const problems = checkStructure(s, molecule);
   const answers = molecule.answers.map((a) => fromAnswer(molecule.skeleton, a));
@@ -687,9 +690,10 @@ export function assessStructure(
 
   if (problems.length) return { verdict: 'invalid', feedback: problems };
 
-  // a correct structure still needs its charges (and any δ marks) right
+  // a correct structure still needs its overall charge (and any δ marks)
+  // right; formal charges are for the hints, so they're never required
   const markProblems = [
-    ...(chargeMarks ? checkMarks(s) : []),
+    ...(partialMarks ? checkMarks(s, { formalCharges: false }) : []),
     ...checkBrackets(s, molecule.charge),
   ];
   const isBest = answers.some((a) => sameStructure(s, a));

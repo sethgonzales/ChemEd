@@ -308,6 +308,9 @@ export function editorReducer(
   };
 }
 
+// enough for every quiz molecule (sulfate has the most best forms, six)
+export const MAX_FORMS = 6;
+
 /** Several resonance forms, each with its own undo history */
 export type FormsState = { forms: EditorState[]; active: number };
 
@@ -333,6 +336,7 @@ export function formsReducer(
       };
     }
     case 'addForm': {
+      if (forms.length >= MAX_FORMS) return state;
       // a new form starts as a copy, ready for the student to move electrons
       const current = forms[active];
       const copy = { ...current.structure };

@@ -21,6 +21,7 @@ import {
   type EditorAction,
   type EditorState,
   type FormsState,
+  MAX_FORMS,
 } from '~/utils/lewis-editor';
 import { nextAtomPosition } from '~/utils/lewis-layout';
 import {
@@ -288,6 +289,7 @@ export default function LewisBuilder({
             setArrowSource(null);
             dispatchForms({ type: 'addForm' });
           }}
+          disabled={state.forms.length >= MAX_FORMS}
         >
           Add resonance form
         </Button>

@@ -1,7 +1,8 @@
-import { GAMES, SIMULATIONS, SITE } from '~/constants';
+import { GAMES, INFO_PAGES, SIMULATIONS, SITE } from '~/constants';
 import { pageMeta, robotsTxt, sitemapXml } from './seo';
 
 const pages = [...GAMES, ...SIMULATIONS];
+const all = [...pages, ...INFO_PAGES];
 
 describe('pageMeta: what search results show for a page', () => {
   it('gives the home page the site’s own title, summary and address', () => {
@@ -21,11 +22,19 @@ describe('pageMeta: what search results show for a page', () => {
   });
 
   it('gives every page its own summary', () => {
-    const summaries = ['/', ...pages.map((p) => p.path)].map(
+    const summaries = ['/', ...all.map((p) => p.path)].map(
       (path) => pageMeta(path).description,
     );
     for (const summary of summaries) expect(summary).toBeTruthy();
     expect(new Set(summaries).size).toBe(summaries.length);
+  });
+
+  it('gives About and Privacy their own titles and addresses', () => {
+    expect(pageMeta('/about')).toMatchObject({
+      title: 'About ChemEd | ChemEd',
+      url: 'https://chem-ed.com/about',
+    });
+    expect(pageMeta('/privacy').url).toBe('https://chem-ed.com/privacy');
   });
 
   it('points every page at its address on chem-ed.com, not the Firebase one', () => {
@@ -48,6 +57,8 @@ describe('sitemapXml', () => {
       ...pages
         .filter((p) => p.ready)
         .map((p) => `https://chem-ed.com${p.path}`),
+      'https://chem-ed.com/about',
+      'https://chem-ed.com/privacy',
     ]);
     expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>/);
     expect(xml).toContain(
