@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "deploy": "next build && firebase deploy --only hosting",
+    "postbuild": "node scripts/seo.mjs",
+    "deploy": "npm run build && firebase deploy --only hosting",
     "start": "next start",
     "lint": "eslint src",
+    "guide": "node scripts/review-guide/build.mjs",
     "test": "jest",
     "test:watch": "jest --watch"
   },

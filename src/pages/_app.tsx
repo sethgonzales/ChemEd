@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { GA_ID, analyticsOn, analyticsScript } from '~/utils/analytics';
 import ClickSounds from '~/components/click-sounds';
 import { GuideProvider } from '~/components/guide';
+import PageHead from '~/components/page-head';
 import { ThemeProvider } from '~/styles/theme-provider';
 import '~/styles/globals.css';
 
@@ -30,6 +31,7 @@ const pixel = localFont({
 export default function App({ Component, pageProps, router }: AppProps) {
   return (
     <ThemeProvider>
+      <PageHead path={router.pathname} />
       {analyticsOn() && (
         <>
           <Script

@@ -144,11 +144,11 @@ describe('the sounds each control makes', () => {
         color="#3b82f6"
         art="lewis"
         ready
-        onClick={jest.fn()}
+        href="/lewis-structures"
       />,
     );
     await userEvent.click(
-      screen.getByRole('button', { name: 'Lewis Structures' }),
+      screen.getByRole('link', { name: 'Lewis Structures' }),
     );
     expect(heard()).toEqual(['door']);
   });

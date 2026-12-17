@@ -1,4 +1,4 @@
-// Electrochemistry questions for the Dungeon Quest, from the galvanic cell's
+// Electrochemistry questions for the Dungeon Quest, from the voltaic cell's
 // metals and their cited standard reduction potentials.
 
 import { COUPLES, type Couple } from '~/constants/electrochemistry';
@@ -63,8 +63,8 @@ export function electronFlowQuestion(rng: Rng): Paired {
   const { anode, cathode, pair } = twoMetals(rng);
   const from = (x: Couple, y: Couple) => `From ${x.metal} to ${y.metal}`;
   return {
-    prompt: `In a ${cellName(pair)} galvanic cell, which way do electrons flow through the wire?`,
-    about: 'Galvanic cells',
+    prompt: `In a ${cellName(pair)} voltaic cell, which way do electrons flow through the wire?`,
+    about: 'Voltaic cells',
     ...textChoices(rng, from(anode, cathode), [
       from(cathode, anode),
       'Both ways at once',
@@ -81,7 +81,7 @@ export function cellPotentialQuestion(rng: Rng): Paired {
   const right = cathode.eStandard - anode.eStandard;
   const volts = (v: number) => `${formatPotential(v)} V`;
   return {
-    prompt: `What is E°cell for a ${cellName(pair)} galvanic cell?`,
+    prompt: `What is E°cell for a ${cellName(pair)} voltaic cell?`,
     about: potentials([anode, cathode]),
     ...numberChoices(
       rng,

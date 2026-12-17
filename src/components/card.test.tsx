@@ -15,7 +15,9 @@ const door = {
 
 describe('Card (a chamber door)', () => {
   it('draws its door art in the app’s 4px pixels, like everything else', () => {
-    const { container } = render(<Card {...door} ready onClick={jest.fn()} />);
+    const { container } = render(
+      <Card {...door} ready href="/lewis-structures" />,
+    );
     const art = container.querySelector('svg[viewBox]')!;
     const [, , cols, rows] = art
       .getAttribute('viewBox')!
@@ -25,35 +27,33 @@ describe('Card (a chamber door)', () => {
     expect(art).toHaveAttribute('height', String(rows * 4));
   });
 
-  it('opens when clicked', async () => {
-    const onClick = jest.fn();
-    render(<Card {...door} ready onClick={onClick} />);
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Lewis Structures' }),
-    );
-    expect(onClick).toHaveBeenCalled();
+  // a real link, so search engines can follow it to the page
+  it('is a link to its page, and thuds open when clicked', async () => {
+    render(<Card {...door} ready href="/lewis-structures" />);
+    const link = screen.getByRole('link', { name: 'Lewis Structures' });
+    expect(link).toHaveAttribute('href', '/lewis-structures');
+    await userEvent.click(link);
     expect(mockDoorSound).toHaveBeenCalled();
   });
 
   it('shows the simulation’s art', () => {
-    render(<Card {...door} ready onClick={jest.fn()} />);
+    render(<Card {...door} ready href="/lewis-structures" />);
     expect(
       screen
-        .getByRole('button', { name: 'Lewis Structures' })
+        .getByRole('link', { name: 'Lewis Structures' })
         .querySelector('svg rect'),
     ).not.toBeNull();
   });
 
   it('is sealed, saying coming soon, when the simulation isn’t built', async () => {
-    const onClick = jest.fn();
-    render(<Card {...door} ready={false} onClick={onClick} />);
+    render(<Card {...door} ready={false} href="/lewis-structures" />);
     const sealed = screen.getByRole('button', {
       name: 'Lewis Structures (coming soon)',
     });
     expect(sealed).toHaveAttribute('aria-disabled', 'true');
     expect(sealed).toHaveTextContent('Coming soon');
+    expect(screen.queryByRole('link')).toBeNull();
     await userEvent.click(sealed);
-    expect(onClick).not.toHaveBeenCalled();
     expect(mockDoorSound).not.toHaveBeenCalled();
   });
 });

@@ -42,7 +42,7 @@
 
 ## Curriculum
 
-- [ ] **The ChemEd guide (PDF)**: one app-wide guide to every feature and aspect of ChemEd, nothing left out, kept up to date with every change (see CLAUDE.md). It covers:
+- [x] **The ChemEd guide (PDF)** (10 Dec 2026; `npm run guide` writes `docs/guide/chemed-guide.pdf`): one app-wide guide to every feature and aspect of ChemEd, nothing left out, kept up to date with every change (see CLAUDE.md). It covers:
   - Every page, simulation and game, with all of its controls (buttons, tabs, dropdowns, settings, keyboard and touch input) and the header's theme, font and sound buttons.
   - An answer key for every question a student is asked, across the simulations, Dungeon Quest, Balloon Riser and Tug of Bonds.
   - All of the text used in the app for review: the Guide's tips, hints, cheers, briefings and verdicts, the quest's story walls, the bros' lines, and the page copy.
@@ -60,7 +60,7 @@
 
 ## Integrations and accounts
 
-- [ ] **Set up Firebase** in the `chemed-app` project. Hosting is live at https://chemed-app.web.app (`npm run deploy`, a static export). Firestore exists (nam5) with locked rules; Auth is still to come. (`chemed-6a31a` is the archived original ChemEd: don't deploy there.)
+- [ ] **Set up Firebase** in the `chemed-app` project. Hosting is live at https://chem-ed.com and https://chemed-app.web.app (`npm run deploy`, a static export). Firestore exists (nam5) with locked rules; Auth is still to come. (`chemed-6a31a` is the archived original ChemEd: don't deploy there.)
   - [x] **Hosting**: static export (`output: 'export'`) served from `out/`
   - [ ] **Student logins** (Firebase Auth), with each student's progress saved (Firestore).
 - [x] **Design your Guide** (3 Dec 2026): each visit brings a Guide at random (about half with a feminine lean, so few have facial hair), kept only once the student makes it theirs from the header (nothing blocks the way in), and it's the Guide everywhere: in the corner, the games and all copy. Choices: body type, face shape, skin tone (human tones plus a few fun ones), hair, shirt color, lab coat color and goggles, stored in the browser as a few short ids. Called "Guide" for now, built so it can be named later. No achievements for now ([plan](docs/plans/avatar-builder.md)).

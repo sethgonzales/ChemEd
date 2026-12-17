@@ -1,12 +1,11 @@
-import { useRouter } from 'next/router';
 import Card from '~/components/card';
-import { GAMES, SIMULATIONS } from '~/constants';
+import { GAMES, SIMULATIONS, SITE } from '~/constants';
 
 export default function Home() {
-  const router = useRouter();
-
   return (
     <div className="flex flex-col gap-6">
+      {/* what ChemEd is, in the words people search for */}
+      <p className="max-w-3xl text-sm text-white">{SITE.summary}</p>
       {/* the games first, wide doors: two to a row, three on wide screens */}
       <section
         aria-label="Games"
@@ -20,7 +19,7 @@ export default function Home() {
             color={game.color}
             art={game.art}
             ready={game.ready}
-            onClick={() => router.push(game.path)}
+            href={game.path}
           />
         ))}
       </section>
@@ -35,7 +34,7 @@ export default function Home() {
             color={simulation.color}
             art={simulation.art}
             ready={simulation.ready}
-            onClick={() => router.push(simulation.path)}
+            href={simulation.path}
           />
         ))}
       </section>

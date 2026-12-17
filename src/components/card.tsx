@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import Link from 'next/link';
 import { IconLock } from '@tabler/icons-react';
 import PixelArt from '~/components/pixel-art';
 import { DOOR_ART, type DoorArtName } from '~/constants/door-art';
@@ -11,7 +12,7 @@ interface Props {
   art: DoorArtName;
   ready: boolean; // false: a sealed door that says "Coming soon"
   wide?: boolean; // a game's door: short and wide, its name beside the art
-  onClick: () => void;
+  href: string; // its page
 }
 
 /** A simulation's chamber door on the home page */
@@ -21,28 +22,20 @@ export default function Card({
   art,
   ready,
   wide = false,
-  onClick,
+  href,
 }: Props) {
   const playDoor = useDoorSound();
-  const open = () => {
-    playDoor();
-    onClick();
+  const door = {
+    'data-sound': 'none', // it thuds instead
+    className: cn(
+      'stone-wall pixel-frame torchlight flex p-3 gap-3 focus-visible:outline-none',
+      wide ? 'h-44 flex-row items-stretch' : 'h-78 flex-col',
+      ready ? 'cursor-pointer' : 'cursor-not-allowed',
+    ),
+    style: { '--door': color } as CSSProperties,
   };
-
-  return (
-    <button
-      type="button"
-      onClick={ready ? open : undefined}
-      data-sound="none" // it thuds instead
-      aria-disabled={!ready || undefined}
-      aria-label={ready ? undefined : `${title} (coming soon)`}
-      className={cn(
-        'stone-wall pixel-frame torchlight flex p-3 gap-3 focus-visible:outline-none',
-        wide ? 'h-44 flex-row items-stretch' : 'h-78 flex-col',
-        ready ? 'cursor-pointer' : 'cursor-not-allowed',
-      )}
-      style={{ '--door': color } as CSSProperties}
-    >
+  const inside = (
+    <>
       {/* the archway, dark inside and lit in the simulation's color */}
       <span
         className={cn(
@@ -76,6 +69,22 @@ export default function Card({
       >
         {title}
       </span>
+    </>
+  );
+
+  // a real link when it's open, so search engines can follow it to the page
+  return ready ? (
+    <Link href={href} onClick={playDoor} {...door}>
+      {inside}
+    </Link>
+  ) : (
+    <button
+      type="button"
+      aria-disabled="true"
+      aria-label={`${title} (coming soon)`}
+      {...door}
+    >
+      {inside}
     </button>
   );
 }
